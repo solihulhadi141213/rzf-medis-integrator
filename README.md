@@ -46,7 +46,7 @@ Berikut istilah SATUSEHAT yang digunakan pada project ini:
 
 ---
 
-# Fitur
+# Fitur Aktif
 
 Saat ini aplikasi telah memiliki fitur berikut.
 
@@ -95,6 +95,8 @@ Proxy digunakan agar file tidak diakses secara langsung dari folder storage.
 - API Key Validation: memastikan request datang dari aplikasi yang terdaftar.
 - Token Authentication: memeriksa token aktif untuk setiap panggilan API.
 - Rate Limiter: membatasi jumlah request per interval waktu untuk mencegah penyalahgunaan.
+- Installation Wizard: menyiapkan `.env`, database, skema, level Admin, dan akun administrator awal.
+- Halaman utama menampilkan dokumentasi lokal dari `README.md`.
 - Helper Validation: sanitasi input dan validasi data request.
 - Permission Access: memastikan akun hanya mengakses fitur yang diizinkan.
 
@@ -103,13 +105,13 @@ Proxy digunakan agar file tidak diakses secara langsung dari folder storage.
 Beberapa endpoint API yang tersedia di folder `_API`:
 
 - `_API/Token/get_token.php`: mendapatkan token akses dari `client_id` dan `client_key`.
-- `_API/ApiKey/CreatApiKey.php`: membuat API Key baru.
+- `_API/ApiKey/CreateApiKey.php`: membuat API Key baru.
 - `_API/ApiKey/ListApiKey.php`: menampilkan daftar API Key.
 - `_API/ApiKey/UpdateApiKey.php`: memperbarui API Key.
 - `_API/ApiKey/DeleteApiKey.php`: menghapus API Key.
 - `_API/Account/Login.php`: login user.
 - `_API/Account/Logout.php`: logout user.
-- `_API/Account/CreatAccount.php`: membuat akun baru.
+- `_API/Account/CreateAccount.php`: membuat akun baru.
 - `_API/Account/UpdateAccount.php`: memperbarui data akun.
 - `_API/Account/UpdateAccountPassword.php`: mengubah password akun.
 - `_API/Account/UpdateAccountPermission.php`: mengelola hak akses akun.
@@ -136,13 +138,14 @@ Setiap endpoint dapat digunakan untuk mengakses data referensi dan manajemen API
 
 | Komponen | Versi |
 |----------|--------|
-| PHP | 8.1 |
+| PHP | 8.5 |
 | Apache | 2.4.62.1 |
-| MySQL | 9.1.0 |
+| MySQL | 8.4.7 |
+| Composer | 2.10.3 |
 
 ## Bahasa
 
-- PHP 8.1
+- PHP 8.5
 - SQL
 - JSON
 - REST API
@@ -161,7 +164,7 @@ rzf-medis-integrator
 |   struktur.txt
 |   
 +---DB
-|       default.sql
+|       schema.sql
 |       
 +---Storage
 |   +---DICOM
@@ -176,7 +179,7 @@ rzf-medis-integrator
 |       \---Patient
 +---_API
 |   +---Account
-|   |       CreatAccount.php
+|   |       CreateAccount.php
 |   |       DeleteAccount.php
 |   |       DetailAccount.php
 |   |       ListAccount.php
@@ -190,7 +193,7 @@ rzf-medis-integrator
 |   |       UpdateAccountPhoto.php
 |   |       
 |   +---ApiKey
-|   |       CreatApiKey.php
+|   |       CreateApiKey.php
 |   |       DeleteApiKey.php
 |   |       ListApiKey.php
 |   |       UpdateApiKey.php
@@ -210,7 +213,7 @@ rzf-medis-integrator
 |   |           Vilage.php
 |   |           
 |   +---Satusehat
-|   |       CreatCredential.php
+|   |       CreateCredential.php
 |   |       CredentialStatus.php
 |   |       DeleteCredential.php
 |   |       DetailCredential.php
@@ -222,7 +225,9 @@ rzf-medis-integrator
 |           
 +---_Config
 |       Connection.php
+|       Environment.php
 |       Helper.php
+|       Installer.php
 |       RateLimiter.php
 |       
 \---_Proxy
@@ -233,7 +238,7 @@ rzf-medis-integrator
 
 ---
 # Database
-Secara default, database terdiri dari struktur dan data basic yang akan dimuat pada pertama kali aplikassi digunakan.
+`DB/schema.sql` berisi struktur database dasar untuk instalasi baru. Installation Wizard membuat database sesuai `DB_NAME`, lalu mengimpor skema hanya ketika database kosong. Wizard tidak menghapus atau menimpa tabel yang sudah ada.
 
 
 | No | Tabel                       | Structure  | Default Data   |
@@ -248,15 +253,26 @@ Secara default, database terdiri dari struktur dan data basic yang akan dimuat p
 
 Sebelum instalasi pastikan telah tersedia:
 
-- PHP 8.1 atau lebih baru
+- PHP 8.5
 - Apache Web Server
-- MySQL Server
-- php_mysqli
+- MySQL Server 8.4.7
+- Composer 2.10.3
+- Ekstensi PHP `pdo_mysql`
 - php_openssl
 - php_curl
 - php_json
 - php_mbstring
 - php_fileinfo
+- Hak database untuk membuat database dan tabel saat instalasi
+
+## Dependensi
+
+Dependensi aplikasi yang dikelola Composer:
+
+- `vlucas/phpdotenv`: membaca konfigurasi dari `.env`.
+- `erusev/parsedown`: merender dokumentasi Markdown pada halaman utama.
+
+Dependensi pengembangan dan pemeriksaan kualitas tersedia pada `require-dev` di `composer.json`.
 
 ---
 
@@ -288,43 +304,53 @@ C:\xampp\htdocs\rzf-medis-integrator
 
 ---
 
-## 3. Membuat Database
+## 3. Pasang Dependensi Composer
 
-Masuk ke MySQL.
+Jalankan dari root project menggunakan Composer 2.10.3.
 
-```sql
-CREATE DATABASE rzf_medis;
+```bash
+composer install
 ```
 
-Kemudian import file
-
-```
-DB/default.sql
-```
+Perintah ini memasang Dotenv untuk membaca konfigurasi lokal dan Parsedown untuk menampilkan README pada halaman utama.
 
 ---
 
-## 4. Konfigurasi Database
+## 4. Jalankan Installation Wizard
 
-Buka
+Buka alamat project pada browser. Jika konfigurasi atau instalasi belum siap, halaman utama menampilkan tautan **Installation Wizard**. Isi URL aplikasi, koneksi database, batas rate limit, serta nama, email, dan password administrator awal.
 
+Wizard membuat `.env`, membuat database yang ditentukan pada `DB_NAME`, mengimpor `DB/schema.sql` hanya pada database kosong, lalu membuat level `Admin` dan menautkan akun yang diisi ke level tersebut. Pengguna database harus memiliki izin `CREATE DATABASE`, `CREATE TABLE`, `ALTER`, `SELECT`, dan `INSERT`. Password administrator minimal 12 karakter. Wizard tidak membuat pengaturan profil fasilitas.
+
+Jika database tujuan sudah berisi tabel, wizard menghentikan proses tanpa menghapus atau menimpa data. Pilih database baru yang kosong. File `.env` berisi kredensial dan tidak boleh dimasukkan ke Git.
+
+Untuk database lama yang masih menggunakan kolom `creatAt`, `creatBy`, atau `datetime_creat`, buat cadangan terlebih dahulu, lalu jalankan migrasi dari root project setelah `.env` tersedia:
+
+```bash
+php DB/migrate_legacy_creation_columns.php
 ```
-_Config/Connection.php
-```
 
-Sesuaikan konfigurasi.
-
-```php
-private $host     = 'localhost';
-private $username = 'root';
-private $password = '';
-private $database = 'rzf_medis';
-private $port     = 3306;
-```
+Nama file endpoint `Creat...` telah diubah menjadi `Create...`; client yang memakai URL lama perlu memperbarui path endpoint.
 
 ---
 
-## 5. Permission Folder
+## 5. Konfigurasi Environment dan Rate Limit
+
+`.env.example` mencantumkan variabel environment yang digunakan aplikasi. Installation Wizard membuat `.env` lokal. Jika mengatur rate limit secara manual, gunakan:
+
+```env
+RATE_LIMIT_MAX_HIT=5
+RATE_LIMIT_WINDOW=60
+```
+
+- `RATE_LIMIT_MAX_HIT`: jumlah maksimum request dari satu alamat IP ke endpoint yang sama dalam satu jendela waktu.
+- `RATE_LIMIT_WINDOW`: panjang jendela waktu dalam detik. Batas dihitung per interval waktu Unix.
+
+Jika request melewati batas, API mengembalikan HTTP `429` dengan `retry_after`. Nilai wajib berupa bilangan bulat positif. Environment server digunakan lebih dahulu, lalu file `.env` menjadi sumber konfigurasi lokal.
+
+---
+
+## 6. Permission Folder
 
 Pastikan folder berikut dapat ditulis oleh web server.
 
@@ -340,7 +366,7 @@ Storage/Img/
 
 ---
 
-## 6. Jalankan
+## 7. Jalankan
 
 Buka browser
 
@@ -349,6 +375,15 @@ http://localhost/rzf-medis-integrator/
 ```
 
 Jika instalasi berhasil maka aplikasi siap digunakan.
+
+---
+
+## Zona Waktu, Logging, dan Rate Limit
+
+- Timestamp database disimpan dalam UTC dan koneksi PDO mengatur zona waktu sesi MySQL ke UTC.
+- Saat login, client dapat mengirim `local_timezone_user` dengan nama zona waktu PHP yang valid, misalnya `Asia/Jakarta`. Nilainya disimpan bersama token akun. Request datetime tanpa offset dianggap memakai zona waktu pengguna lalu dinormalisasi ke UTC. Datetime response menggunakan format `YYYY-mm-dd HH:ii:ss T` pada zona waktu akun. Jika tidak ada zona waktu valid, aplikasi menggunakan UTC.
+- Setiap request API dan proxy yang memuat helper dicatat pada `Logs/DD-MM-YYYY.json` dalam UTC. Catatan memuat request ID, endpoint, method, IP, status HTTP, durasi, dan ringkasan error fatal. Kredensial dan isi request tidak dicatat. Pastikan folder `Logs/` dapat ditulis oleh web server; akses HTTP langsung diblokir.
+- Rate limit dihitung per alamat IP, endpoint, dan jendela waktu.
 
 ---
 

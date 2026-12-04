@@ -20,9 +20,15 @@ Options -MultiViews
 </FilesMatch>
 
 # Blok file konfigurasi PHP tertentu
-<FilesMatch "^(Connection|Helper|RateLimiter)\.php$">
+<FilesMatch "^(Connection|Helper|RateLimiter|Cors|Environment|Installer)\.php$">
     Require all denied
 </FilesMatch>
+
+# Lindungi dependency dan alat pemeriksaan kualitas dari akses web langsung.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(vendor|quality|tests|Logs?)/ - [F,L,NC]
+</IfModule>
 
 # Blok file hidden
 RedirectMatch 403 /\..*$

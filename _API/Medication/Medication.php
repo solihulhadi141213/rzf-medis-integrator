@@ -27,7 +27,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_medication", 10, 60);
+    $Limiter->check("list_medication");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -147,7 +147,7 @@
         'medicationFormName', 'medicationFormCode', 'medicationFormDisplay', 'medicationFormSystem',
         'medicationType', 'manufacturerId', 'manufacturerName',
         'CostPrice', 'ActualStock', 'MinimumStock', 'medicationStatus',
-        'creatAt', 'updateAt', 'creatBy', 'updateBy'
+        'createAt', 'updateAt', 'createBy', 'updateBy'
     ];
 
     // --- 10. Validasi order_by ---
@@ -229,14 +229,14 @@
                     m.ActualStock,
                     m.MinimumStock,
                     m.medicationStatus,
-                    m.creatAt,
+                    m.createAt,
                     m.updateAt,
-                    m.creatBy,
+                    m.createBy,
                     cAccount.name AS createdName,
                     m.updateBy,
                     uAccount.name AS updatedName
                 FROM medication m
-                LEFT JOIN account cAccount ON m.creatBy = cAccount.accountId
+                LEFT JOIN account cAccount ON m.createBy = cAccount.accountId
                 LEFT JOIN account uAccount ON m.updateBy = uAccount.accountId
                 " . $where;
         $sql .= " ORDER BY m.`{$order_by}` {$short_by} LIMIT {$offset}, {$limit}";
@@ -254,7 +254,7 @@
             $row['CostPrice'] = $row['CostPrice'] !== null ? (float) $row['CostPrice'] : null;
             $row['ActualStock'] = $row['ActualStock'] !== null ? (float) $row['ActualStock'] : null;
             $row['MinimumStock'] = $row['MinimumStock'] !== null ? (float) $row['MinimumStock'] : null;
-            $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+            $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
             $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
 
             // Hapus null names
@@ -276,7 +276,7 @@
                 "page" => $page,
                 "total_pages" => $totalPages,
                 "offset" => $offset,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $rows
         ]);

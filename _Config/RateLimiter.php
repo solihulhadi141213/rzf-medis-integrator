@@ -1,21 +1,40 @@
 <?php
+require_once __DIR__ . DIRECTORY_SEPARATOR . 'Environment.php';
+
     class RateLimiter {
         private PDO $Conn;
+        private int $maxHit;
+        private int $window;
 
         public function __construct(PDO $Conn)
         {
             $this->Conn = $Conn;
+            $this->maxHit = $this->getPositiveIntegerConfig('RATE_LIMIT_MAX_HIT');
+            $this->window = $this->getPositiveIntegerConfig('RATE_LIMIT_WINDOW');
+        }
+
+        /**
+         * Membaca konfigurasi dari environment server atau file .env di root project.
+         */
+        private function getPositiveIntegerConfig(string $name): int
+        {
+            $value = getProjectEnvironmentValue($name);
+
+            if ($value === null || filter_var($value, FILTER_VALIDATE_INT) === false || (int) $value < 1) {
+                throw new RuntimeException("{$name} must be a positive integer environment setting.");
+            }
+
+            return (int) $value;
         }
 
         /**
          * Membatasi jumlah request
          *
          * @param string $endpoint Nama endpoint (misal: get_token)
-         * @param int    $maxHit   Maksimal request
-         * @param int    $window   Window dalam detik
          */
-        public function check(string $endpoint, int $maxHit = 5, int $window = 60): void
-        {
+        public function check(string $endpoint): void {
+            $maxHit = $this->maxHit;
+            $window = $this->window;
             $ip = $this->getClientIP();
 
             // waktu dibulatkan sesuai window
@@ -74,7 +93,7 @@
 
                 echo json_encode([
                     "response" => [
-                        "message" => "Terlalu banyak permintaan. Silakan coba beberapa saat lagi.",
+                        "message" => "Too many requests. Please try again later.",
                         "code" => 429
                     ],
                     "metadata" => [

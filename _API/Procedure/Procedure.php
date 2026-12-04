@@ -27,7 +27,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_procedure", 10, 60);
+    $Limiter->check("list_procedure");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -146,7 +146,7 @@
         'procedureId', 'patientId', 'encounterId', 'satusehatCode',
         'procedureStart', 'procedureEnd', 'procedureReferenceId',
         'resonReference', 'resonCode', 'resonDisplay',
-        'postProcedure', 'creatAt', 'updateAt', 'creatBy', 'updateBy'
+        'postProcedure', 'createAt', 'updateAt', 'createBy', 'updateBy'
     ];
 
     // --- 10. Validasi order_by ---
@@ -232,9 +232,9 @@
                     pe.resonCode,
                     pe.resonDisplay,
                     pe.postProcedure,
-                    pe.creatAt,
+                    pe.createAt,
                     pe.updateAt,
-                    pe.creatBy,
+                    pe.createBy,
                     cAccount.name AS createdName,
                     pe.updateBy,
                     uAccount.name AS updatedName
@@ -242,7 +242,7 @@
                 LEFT JOIN patient pat ON pe.patientId = pat.patientId
                 LEFT JOIN encounter e ON pe.encounterId = e.encounterId
                 LEFT JOIN procedure_reference pr ON pe.procedureReferenceId = pr.procedureReferenceId
-                LEFT JOIN account cAccount ON pe.creatBy = cAccount.accountId
+                LEFT JOIN account cAccount ON pe.createBy = cAccount.accountId
                 LEFT JOIN account uAccount ON pe.updateBy = uAccount.accountId
                 " . $where;
         $sql .= " ORDER BY pe.`{$order_by}` {$short_by} LIMIT {$offset}, {$limit}";
@@ -260,7 +260,7 @@
             $row['patientId'] = (int) $row['patientId'];
             $row['encounterId'] = (int) $row['encounterId'];
             $row['procedureReferenceId'] = (int) $row['procedureReferenceId'];
-            $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+            $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
             $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
 
             // Hapus null values
@@ -295,7 +295,7 @@
                 "page" => $page,
                 "total_pages" => $totalPages,
                 "offset" => $offset,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $rows
         ]);

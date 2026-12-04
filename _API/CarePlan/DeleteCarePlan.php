@@ -27,7 +27,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("delete_care_plan", 5, 60);
+    $Limiter->check("delete_care_plan");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
@@ -144,7 +144,7 @@
             ],
             "metadata" => [
                 "carePlanId" => $carePlanId,
-                "deleted_at" => $nowUtc . ' GMT'
+                "deleted_at" => $nowUtc 
             ]
         ]);
 

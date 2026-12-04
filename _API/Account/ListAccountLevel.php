@@ -16,7 +16,7 @@
     require "../../_Config/RateLimiter.php";
 
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_account_level", 5, 60);
+    $Limiter->check("list_account_level");
 
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
         http_response_code(405);
@@ -79,7 +79,7 @@
             ],
             "metadata" => [
                 "total" => count($rows),
-                "retrieved_at" => gmdate('Y-m-d H:i:s') . ' GMT'
+                "retrieved_at" => gmdate('Y-m-d H:i:s') 
             ],
             "data" => $rows
         ]);

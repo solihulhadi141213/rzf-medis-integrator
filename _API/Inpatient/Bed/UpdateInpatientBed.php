@@ -34,7 +34,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_inpatient_bed", 5, 60);
+    $Limiter->check("update_inpatient_bed");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -237,7 +237,7 @@
 
     // --- 9. Ambil dan Decode Body JSON ---
     $rawInput = file_get_contents('php://input');
-    $input = json_decode($rawInput, true);
+    $input = decodeApiRequestBody($rawInput);
     if (json_last_error() !== JSON_ERROR_NONE) {
         http_response_code(400);
         echo json_encode([
@@ -433,7 +433,7 @@
             $response = curl_exec($ch);
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
             $curlError = curl_error($ch);
-            curl_close($ch);
+            unset($ch);
 
             if ($response === false) {
                 http_response_code(500);
@@ -522,7 +522,7 @@
             "metadata" => [
                 "inpatientBedId" => $inpatientBedId,
                 "satuSehatCode" => $satuSehatCode,
-                "updated_at" => $updatedDate . ' GMT'
+                "updated_at" => $updatedDate 
             ],
             "data" => [
                 "inpatientBedId" => $inpatientBedId,
@@ -533,8 +533,8 @@
                 "genderPolicy" => $genderPolicy,
                 "status" => $status,
                 "status_display" => $status === 1 ? 'Aktif' : 'Tidak Aktif',
-                "creatBy" => (int) $existingData['creatBy'],
-                "creatAt" => $existingData['creatAt'],
+                "createBy" => (int) $existingData['createBy'],
+                "createAt" => $existingData['createAt'],
                 "updateBy" => $loggedInAccountId,
                 "updateAt" => $updatedDate
             ]

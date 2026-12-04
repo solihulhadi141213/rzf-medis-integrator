@@ -41,7 +41,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_procedure", 5, 60);
+    $Limiter->check("update_procedure");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -148,7 +148,7 @@
 
     // --- 9. Parse JSON Body ---
     $rawInput = file_get_contents('php://input');
-    $input = json_decode($rawInput, true);
+    $input = decodeApiRequestBody($rawInput);
     if (json_last_error() !== JSON_ERROR_NONE) {
         http_response_code(400);
         echo json_encode(["response" => ["message" => "Invalid JSON payload", "code" => 400], "metadata" => []]);
@@ -428,7 +428,7 @@
                         $response = curl_exec($ch);
                         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
                         $curlError = curl_error($ch);
-                        curl_close($ch);
+                        unset($ch);
 
                         if ($response === false) {
                             $satusehatMessage = 'Curl error: ' . $curlError;
@@ -503,7 +503,7 @@
             LEFT JOIN patient p ON pe.patientId = p.patientId
             LEFT JOIN encounter e ON pe.encounterId = e.encounterId
             LEFT JOIN procedure_reference pr ON pe.procedureReferenceId = pr.procedureReferenceId
-            LEFT JOIN account ca ON pe.creatBy = ca.accountId
+            LEFT JOIN account ca ON pe.createBy = ca.accountId
             LEFT JOIN account ua ON pe.updateBy = ua.accountId
             WHERE pe.procedureId = :id LIMIT 1
         ");
@@ -515,7 +515,7 @@
             $updatedData['patientId'] = (int) $updatedData['patientId'];
             $updatedData['encounterId'] = (int) $updatedData['encounterId'];
             $updatedData['procedureReferenceId'] = (int) $updatedData['procedureReferenceId'];
-            $updatedData['creatBy'] = $updatedData['creatBy'] !== null ? (int) $updatedData['creatBy'] : null;
+            $updatedData['createBy'] = $updatedData['createBy'] !== null ? (int) $updatedData['createBy'] : null;
             $updatedData['updateBy'] = $updatedData['updateBy'] !== null ? (int) $updatedData['updateBy'] : null;
             if ($updatedData['patientName'] === null) unset($updatedData['patientName']);
             if ($updatedData['EncounterCode'] === null) unset($updatedData['EncounterCode']);
@@ -544,7 +544,7 @@
                 "message" => $satusehatMessage,
                 "error_detail" => $satusehatErrorDetail
             ],
-            "updated_at" => $nowUtc . ' GMT'
+            "updated_at" => $nowUtc 
         ],
         "data" => $updatedData
     ]);

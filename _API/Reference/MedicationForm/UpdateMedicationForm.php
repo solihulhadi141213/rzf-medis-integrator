@@ -36,7 +36,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_medication_form", 5, 60);
+    $Limiter->check("update_medication_form");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -142,7 +142,7 @@
 
     // --- 9. Parse JSON Body ---
     $rawInput = file_get_contents('php://input');
-    $input = json_decode($rawInput, true);
+    $input = decodeApiRequestBody($rawInput);
     if (json_last_error() !== JSON_ERROR_NONE) {
         http_response_code(400);
         echo json_encode(["response" => ["message" => "Invalid JSON payload", "code" => 400], "metadata" => []]);
@@ -232,7 +232,7 @@
             ],
             "metadata" => [
                 "medicationFormId" => $medicationFormId,
-                "updated_at" => $nowUtc . ' GMT'
+                "updated_at" => $nowUtc 
             ],
             "data" => $updatedData
         ]);

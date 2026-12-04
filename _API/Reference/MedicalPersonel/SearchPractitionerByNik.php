@@ -19,7 +19,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("search_practitioner", 5, 60);
+    $Limiter->check("search_practitioner");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -148,7 +148,7 @@
         $response  = curl_exec($ch);
         $httpCode  = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $curlError = curl_error($ch);
-        curl_close($ch);
+        unset($ch);
 
         echo $response;
         echo $searchUrl;

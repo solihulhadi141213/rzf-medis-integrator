@@ -19,7 +19,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("logout", 5, 60);
+    $Limiter->check("logout");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {

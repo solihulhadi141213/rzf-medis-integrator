@@ -26,7 +26,7 @@ require "../../../_Config/RateLimiter.php";
 
 // --- 3. Rate Limiter ---
 $Limiter = new RateLimiter($Conn);
-$Limiter->check("list_procedure_reference", 10, 60);
+$Limiter->check("list_procedure_reference");
 
 // --- 4. Validasi Method ---
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -145,7 +145,7 @@ $allowedColumns = [
     'procedureCategoryDipsplay', 'procedureCategorySystem', 'procedureName',
     'procedureCode', 'procedureDisplay', 'procedureSystem',
     'bodySiteName', 'bodySiteCode', 'bodySiteDisplay', 'bodySiteSystem',
-    'icd9Code', 'icd9Description', 'status', 'creatAt', 'updateAt', 'creatBy', 'updateBy'
+    'icd9Code', 'icd9Description', 'status', 'createAt', 'updateAt', 'createBy', 'updateBy'
 ];
 
 // --- 10. Validasi order_by ---
@@ -223,14 +223,14 @@ try {
                 pr.icd9Code,
                 pr.icd9Description,
                 pr.status,
-                pr.creatAt,
+                pr.createAt,
                 pr.updateAt,
-                pr.creatBy,
+                pr.createBy,
                 cAccount.name AS createdName,
                 pr.updateBy,
                 uAccount.name AS updatedName
             FROM procedure_reference pr
-            LEFT JOIN account cAccount ON pr.creatBy = cAccount.accountId
+            LEFT JOIN account cAccount ON pr.createBy = cAccount.accountId
             LEFT JOIN account uAccount ON pr.updateBy = uAccount.accountId
             " . $where;
     $sql .= " ORDER BY pr.`{$order_by}` {$short_by} LIMIT {$offset}, {$limit}";
@@ -246,7 +246,7 @@ try {
     foreach ($rows as &$row) {
         $row['procedureReferenceId'] = (int) $row['procedureReferenceId'];
         $row['status'] = (int) $row['status'];
-        $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+        $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
         $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
         // Hapus null names
         if ($row['createdName'] === null) unset($row['createdName']);
@@ -267,7 +267,7 @@ try {
             "page" => $page,
             "total_pages" => $totalPages,
             "offset" => $offset,
-            "retrieved_at" => $nowUtc . ' GMT'
+            "retrieved_at" => $nowUtc 
         ],
         "data" => $rows
     ]);

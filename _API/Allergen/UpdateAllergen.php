@@ -35,7 +35,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_allergen", 5, 60);
+    $Limiter->check("update_allergen");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -141,7 +141,7 @@
 
     // --- 9. Parse JSON Body ---
     $rawInput = file_get_contents('php://input');
-    $input = json_decode($rawInput, true);
+    $input = decodeApiRequestBody($rawInput);
     if (json_last_error() !== JSON_ERROR_NONE) {
         http_response_code(400);
         echo json_encode(["response" => ["message" => "Invalid JSON payload", "code" => 400], "metadata" => []]);
@@ -228,7 +228,7 @@
         $stmt = $Conn->prepare("
             SELECT a.*, cAccount.name AS createdName, uAccount.name AS updatedName
             FROM allergen a
-            LEFT JOIN account cAccount ON a.creatBy = cAccount.accountId
+            LEFT JOIN account cAccount ON a.createBy = cAccount.accountId
             LEFT JOIN account uAccount ON a.updateBy = uAccount.accountId
             WHERE a.AllergenId = :id LIMIT 1
         ");
@@ -238,7 +238,7 @@
         // --- 16. Format response ---
         if ($updatedData) {
             $updatedData['AllergenId'] = (int) $updatedData['AllergenId'];
-            $updatedData['creatBy'] = $updatedData['creatBy'] !== null ? (int) $updatedData['creatBy'] : null;
+            $updatedData['createBy'] = $updatedData['createBy'] !== null ? (int) $updatedData['createBy'] : null;
             $updatedData['updateBy'] = $updatedData['updateBy'] !== null ? (int) $updatedData['updateBy'] : null;
             if ($updatedData['createdName'] === null) unset($updatedData['createdName']);
             if ($updatedData['updatedName'] === null) unset($updatedData['updatedName']);
@@ -253,7 +253,7 @@
             ],
             "metadata" => [
                 "AllergenId" => $allergenId,
-                "updated_at" => $updatedDate . ' GMT'
+                "updated_at" => $updatedDate 
             ],
             "data" => $updatedData
         ]);

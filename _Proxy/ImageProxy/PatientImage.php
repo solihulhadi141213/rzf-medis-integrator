@@ -16,7 +16,7 @@
     require "../../_Config/RateLimiter.php";
 
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("medical_personel_image", 5, 60);
+    $Limiter->check("medical_personel_image");
 
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
         http_response_code(405);
@@ -144,7 +144,7 @@
                 "filename" => $filename,
                 "mime" => $mime,
                 "base64" => $base64,
-                "retrieved_at" => gmdate('Y-m-d H:i:s') . ' GMT'
+                "retrieved_at" => gmdate('Y-m-d H:i:s') 
             ]
         ]);
 

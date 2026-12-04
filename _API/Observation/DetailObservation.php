@@ -26,7 +26,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("detail_observation", 10, 60);
+    $Limiter->check("detail_observation");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -192,9 +192,9 @@
                     rng.normalResult AS rangeNormal,
                     rng.groupGender AS rangeGender,
                     o.OtherDetail,
-                    o.creatAt,
+                    o.createAt,
                     o.updateAt,
-                    o.creatBy,
+                    o.createBy,
                     cAccount.name AS createdName,
                     o.updateBy,
                     uAccount.name AS updatedName
@@ -206,7 +206,7 @@
                 LEFT JOIN observation_reference_age age ON o.InterpertationByAge = age.observationReferenceAgeId
                 LEFT JOIN observation_reference_coded coded ON o.InterpertationByCoded = coded.observationReferenceCodedId
                 LEFT JOIN observation_reference_range rng ON o.InterpertationByRange = rng.observationResultRangeId
-                LEFT JOIN account cAccount ON o.creatBy = cAccount.accountId
+                LEFT JOIN account cAccount ON o.createBy = cAccount.accountId
                 LEFT JOIN account uAccount ON o.updateBy = uAccount.accountId
                 WHERE o.observationResumeId = :id
                 LIMIT 1";
@@ -233,7 +233,7 @@
         $row['InterpertationByAge'] = $row['InterpertationByAge'] !== null ? (int) $row['InterpertationByAge'] : null;
         $row['InterpertationByCoded'] = $row['InterpertationByCoded'] !== null ? (int) $row['InterpertationByCoded'] : null;
         $row['InterpertationByRange'] = $row['InterpertationByRange'] !== null ? (int) $row['InterpertationByRange'] : null;
-        $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+        $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
         $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
         $row['resultNumeric'] = $row['resultNumeric'] !== null ? (int) $row['resultNumeric'] : null;
         $row['resultDecimal'] = $row['resultDecimal'] !== null ? (float) $row['resultDecimal'] : null;
@@ -275,7 +275,7 @@
             ],
             "metadata" => [
                 "observationResumeId" => $observationResumeId,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $row
         ]);

@@ -10,7 +10,7 @@
      * - Validasi polyclinicId aktif (status=1).
      * - timeStart harus < timeFinish.
      * - Tidak boleh ada irisan jadwal dengan data lain (tenaga medis & poli yang sama).
-     * - Menjaga creatAt, creatBy, dan mengupdate updateAt, updateBy.
+     * - Menjaga createAt, createBy, dan mengupdate updateAt, updateBy.
      */
 
     // --- 1. Response Header ---
@@ -32,7 +32,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_schedule", 5, 60);
+    $Limiter->check("update_schedule");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -138,7 +138,7 @@
 
     // --- 9. Parse JSON Body ---
     $rawInput = file_get_contents('php://input');
-    $input = json_decode($rawInput, true);
+    $input = decodeApiRequestBody($rawInput);
     if (json_last_error() !== JSON_ERROR_NONE) {
         http_response_code(400);
         echo json_encode(["response" => ["message" => "Invalid JSON payload", "code" => 400], "metadata" => []]);
@@ -320,7 +320,7 @@
             FROM schedule s
             LEFT JOIN medical_personel mp ON s.medicalPersonelId = mp.medicalPersonelId
             LEFT JOIN polyclinic p ON s.polyclinicId = p.polyclinicId
-            LEFT JOIN account ca ON s.creatBy = ca.accountId
+            LEFT JOIN account ca ON s.createBy = ca.accountId
             LEFT JOIN account ua ON s.updateBy = ua.accountId
             WHERE s.scheduleId = :id
             LIMIT 1
@@ -335,7 +335,7 @@
             $updatedData['polyclinicId'] = (int) $updatedData['polyclinicId'];
             $updatedData['quotaAssurance'] = $updatedData['quotaAssurance'] !== null ? (int) $updatedData['quotaAssurance'] : null;
             $updatedData['quotaGeneral'] = $updatedData['quotaGeneral'] !== null ? (int) $updatedData['quotaGeneral'] : null;
-            $updatedData['creatBy'] = $updatedData['creatBy'] !== null ? (int) $updatedData['creatBy'] : null;
+            $updatedData['createBy'] = $updatedData['createBy'] !== null ? (int) $updatedData['createBy'] : null;
             $updatedData['updateBy'] = $updatedData['updateBy'] !== null ? (int) $updatedData['updateBy'] : null;
 
             if ($updatedData['medicalPersonelName'] === null) unset($updatedData['medicalPersonelName']);
@@ -353,7 +353,7 @@
             ],
             "metadata" => [
                 "scheduleId" => $scheduleId,
-                "updated_at" => $updatedDate . ' GMT'
+                "updated_at" => $updatedDate 
             ],
             "data" => $updatedData
         ]);

@@ -25,7 +25,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_inpatient_class", 10, 60); // Maks 10 request per menit
+    $Limiter->check("list_inpatient_class"); // Maks 10 request per menit
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -181,14 +181,14 @@
                     ic.satuSehatCode,
                     ic.inpatientClassName,
                     ic.status,
-                    ic.creatBy,
+                    ic.createBy,
                     ca.name AS createdName,
-                    ic.creatAt,
+                    ic.createAt,
                     ic.updateBy,
                     ua.name AS updatedName,
                     ic.updatedAt
                 FROM inpatient_class ic
-                LEFT JOIN account ca ON ic.creatBy = ca.accountId
+                LEFT JOIN account ca ON ic.createBy = ca.accountId
                 LEFT JOIN account ua ON ic.updateBy = ua.accountId
                 ORDER BY ic.inpatientClassName ASC";
 
@@ -201,7 +201,7 @@
             $row['inpatientClassId'] = (int) $row['inpatientClassId'];
             $row['status'] = (int) $row['status'];
             $row['status_display'] = $row['status'] === 1 ? 'Aktif' : 'Tidak Aktif';
-            $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+            $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
             $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
 
             // Hapus null values untuk createdName dan updatedName
@@ -225,7 +225,7 @@
             ],
             "metadata" => [
                 "total" => $total,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $rows
         ]);

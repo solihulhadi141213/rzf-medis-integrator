@@ -30,7 +30,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_medication", 5, 60);
+    $Limiter->check("update_medication");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -129,7 +129,7 @@
 
     // --- 9. Parse JSON Body ---
     $rawInput = file_get_contents('php://input');
-    $input = json_decode($rawInput, true);
+    $input = decodeApiRequestBody($rawInput);
     if (json_last_error() !== JSON_ERROR_NONE) {
         http_response_code(400);
         echo json_encode(["response" => ["message" => "Invalid JSON payload", "code" => 400], "metadata" => []]);
@@ -523,7 +523,7 @@
                 $response = curl_exec($ch);
                 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
                 $curlError = curl_error($ch);
-                curl_close($ch);
+                unset($ch);
 
                 if ($response === false) {
                     $satusehatMessage = 'Curl error: ' . $curlError;
@@ -587,7 +587,7 @@
                 ca.name AS createdName,
                 ua.name AS updatedName
             FROM medication m
-            LEFT JOIN account ca ON m.creatBy = ca.accountId
+            LEFT JOIN account ca ON m.createBy = ca.accountId
             LEFT JOIN account ua ON m.updateBy = ua.accountId
             WHERE m.medicationId = :id
         ");
@@ -625,7 +625,7 @@
             $row['CostPrice'] = $row['CostPrice'] !== null ? (float) $row['CostPrice'] : null;
             $row['ActualStock'] = $row['ActualStock'] !== null ? (float) $row['ActualStock'] : null;
             $row['MinimumStock'] = $row['MinimumStock'] !== null ? (float) $row['MinimumStock'] : null;
-            $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+            $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
             $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
             if ($row['createdName'] === null) unset($row['createdName']);
             if ($row['updatedName'] === null) unset($row['updatedName']);
@@ -650,7 +650,7 @@
                 "message" => $satusehatMessage,
                 "error_detail" => $satusehatErrorDetail
             ],
-            "updated_at" => $nowUtc . ' GMT'
+            "updated_at" => $nowUtc 
         ],
         "data" => $row
     ]);

@@ -29,7 +29,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("detail_encounter", 10, 60);
+    $Limiter->check("detail_encounter");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -145,9 +145,9 @@
                     e.emergencyContactName,
                     e.emergencyContactPhone,
                     e.status,
-                    e.creatAt,
+                    e.createAt,
                     e.updateAt,
-                    e.creatBy,
+                    e.createBy,
                     ca.name AS createdName,
                     e.updateBy,
                     ua.name AS updatedName
@@ -157,7 +157,7 @@
                 LEFT JOIN inpatient_class ic ON e.inpatientClassId = ic.inpatientClassId
                 LEFT JOIN inpatient_room ir ON e.inpatientRoomId = ir.inpatientRoomId
                 LEFT JOIN inpatient_bed ib ON e.inpatientBedId = ib.inpatientBedId
-                LEFT JOIN account ca ON e.creatBy = ca.accountId
+                LEFT JOIN account ca ON e.createBy = ca.accountId
                 LEFT JOIN account ua ON e.updateBy = ua.accountId
                 WHERE e.encounterId = :id LIMIT 1";
 
@@ -179,7 +179,7 @@
         $encounter['inpatientRoomId'] = $encounter['inpatientRoomId'] !== null ? (int) $encounter['inpatientRoomId'] : null;
         $encounter['inpatientBedId'] = $encounter['inpatientBedId'] !== null ? (int) $encounter['inpatientBedId'] : null;
         $encounter['assurance'] = (int) $encounter['assurance'];
-        $encounter['creatBy'] = $encounter['creatBy'] !== null ? (int) $encounter['creatBy'] : null;
+        $encounter['createBy'] = $encounter['createBy'] !== null ? (int) $encounter['createBy'] : null;
         $encounter['updateBy'] = $encounter['updateBy'] !== null ? (int) $encounter['updateBy'] : null;
 
         // Hapus null values
@@ -267,7 +267,7 @@
             "code" => 200
         ],
         "metadata" => [
-            "retrieved_at" => $nowUtc . ' GMT'
+            "retrieved_at" => $nowUtc 
         ],
         "data" => [
             "encounter" => $encounter,

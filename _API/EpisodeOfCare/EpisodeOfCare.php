@@ -27,7 +27,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_episode_of_care", 10, 60);
+    $Limiter->check("list_episode_of_care");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -146,7 +146,7 @@
         'patientId', 'diagnosisId', 'medicalPersonelId',
         'episodeOfCareTypeSystem', 'episodeOfCareTypeCode', 'episodeOfCareTypeDisplay',
         'episodeOfCareStatus', 'episodeOfCareStart', 'episodeOfCareEnd',
-        'creatAt', 'updateAt', 'creatBy', 'updateBy'
+        'createAt', 'updateAt', 'createBy', 'updateBy'
     ];
 
     // --- 10. Validasi order_by ---
@@ -225,9 +225,9 @@
                     eoc.episodeOfCareStatus,
                     eoc.episodeOfCareStart,
                     eoc.episodeOfCareEnd,
-                    eoc.creatAt,
+                    eoc.createAt,
                     eoc.updateAt,
-                    eoc.creatBy,
+                    eoc.createBy,
                     cAccount.name AS createdName,
                     eoc.updateBy,
                     uAccount.name AS updatedName,
@@ -236,7 +236,7 @@
                 LEFT JOIN patient p ON eoc.patientId = p.patientId
                 LEFT JOIN diagnosis d ON eoc.diagnosisId = d.diagnosisId
                 LEFT JOIN medical_personel mp ON eoc.medicalPersonelId = mp.medicalPersonelId
-                LEFT JOIN account cAccount ON eoc.creatBy = cAccount.accountId
+                LEFT JOIN account cAccount ON eoc.createBy = cAccount.accountId
                 LEFT JOIN account uAccount ON eoc.updateBy = uAccount.accountId
                 LEFT JOIN episode_of_care_details eod ON eoc.episodeOfCareId = eod.episodeOfCareId
                 " . $where . "
@@ -257,7 +257,7 @@
             $row['patientId'] = (int) $row['patientId'];
             $row['diagnosisId'] = (int) $row['diagnosisId'];
             $row['medicalPersonelId'] = (int) $row['medicalPersonelId'];
-            $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+            $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
             $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
             // Ubah encounterIds dari string menjadi array
             if (!empty($row['encounterIds'])) {
@@ -290,7 +290,7 @@
                 "page" => $page,
                 "total_pages" => $totalPages,
                 "offset" => $offset,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $rows
         ]);

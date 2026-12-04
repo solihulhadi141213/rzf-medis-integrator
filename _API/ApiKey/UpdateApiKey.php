@@ -16,7 +16,7 @@
     require "../../_Config/RateLimiter.php";
 
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_api_key", 5, 60);
+    $Limiter->check("update_api_key");
 
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
         http_response_code(405);
@@ -59,7 +59,7 @@
     }
 
     $raw = file_get_contents('php://input');
-    $requestBody = json_decode($raw, true);
+    $requestBody = decodeApiRequestBody($raw);
 
     if (!is_array($requestBody)) {
         http_response_code(400);

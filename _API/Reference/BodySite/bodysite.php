@@ -19,7 +19,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("get_bodysite", 5, 60);
+    $Limiter->check("get_bodysite");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {

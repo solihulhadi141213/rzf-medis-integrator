@@ -26,7 +26,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_episode_of_care_reference", 10, 60);
+    $Limiter->check("list_episode_of_care_reference");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -240,7 +240,7 @@
                 "page" => $page,
                 "total_pages" => $totalPages,
                 "offset" => $offset,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $rows
         ]);

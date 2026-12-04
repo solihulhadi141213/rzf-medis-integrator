@@ -16,7 +16,7 @@
     require "../../_Config/RateLimiter.php";
 
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_account", 5, 60);
+    $Limiter->check("list_account");
 
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
         http_response_code(405);
@@ -173,7 +173,7 @@
             "response" => ["message" => "List account berhasil diambil","code" => 200],
             "metadata" => [
                 "total" => $total,
-                "retrieved_at" => gmdate('Y-m-d H:i:s') . ' GMT'
+                "retrieved_at" => gmdate('Y-m-d H:i:s') 
             ],
             "data" => $rows
         ]);

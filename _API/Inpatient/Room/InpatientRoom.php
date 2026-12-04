@@ -25,7 +25,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_inpatient_room", 10, 60);
+    $Limiter->check("list_inpatient_room");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -224,15 +224,15 @@
                     ir.satuSehatCode,
                     ir.inpatientRoomName,
                     ir.status,
-                    ir.creatBy,
+                    ir.createBy,
                     ca.name AS createdName,
-                    ir.creatAt,
+                    ir.createAt,
                     ir.updateBy,
                     ua.name AS updatedName,
                     ir.updateAt,
                     ic.inpatientClassName
                 FROM inpatient_room ir
-                LEFT JOIN account ca ON ir.creatBy = ca.accountId
+                LEFT JOIN account ca ON ir.createBy = ca.accountId
                 LEFT JOIN account ua ON ir.updateBy = ua.accountId
                 LEFT JOIN inpatient_class ic ON ir.inpatientClassId = ic.inpatientClassId
                 WHERE ir.inpatientClassId = :classId
@@ -248,7 +248,7 @@
             $row['inpatientClassId'] = (int) $row['inpatientClassId'];
             $row['status'] = (int) $row['status'];
             $row['status_display'] = $row['status'] === 1 ? 'Aktif' : 'Tidak Aktif';
-            $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+            $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
             $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
 
             // Hapus null values untuk createdName dan updatedName
@@ -273,7 +273,7 @@
             "metadata" => [
                 "inpatientClassId" => $inpatientClassId,
                 "total" => $total,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $rows
         ]);

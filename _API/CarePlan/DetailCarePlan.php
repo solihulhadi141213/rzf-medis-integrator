@@ -31,7 +31,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("detail_care_plan", 10, 60);
+    $Limiter->check("detail_care_plan");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -162,9 +162,9 @@
                     cp.carePlanCategoryDisplay,
                     cp.carePlanCategorySystem,
                     cp.carePlaneDescription,
-                    cp.creatAt,
+                    cp.createAt,
                     cp.updateAt,
-                    cp.creatBy,
+                    cp.createBy,
                     cAccount.name AS createdName,
                     cp.updateBy,
                     uAccount.name AS updatedName
@@ -172,7 +172,7 @@
                 LEFT JOIN patient p ON cp.patientId = p.patientId
                 LEFT JOIN encounter e ON cp.encounterId = e.encounterId
                 LEFT JOIN medical_personel mp ON cp.medicalPersonelId = mp.medicalPersonelId
-                LEFT JOIN account cAccount ON cp.creatBy = cAccount.accountId
+                LEFT JOIN account cAccount ON cp.createBy = cAccount.accountId
                 LEFT JOIN account uAccount ON cp.updateBy = uAccount.accountId
                 WHERE cp.carePlanId = :id
                 LIMIT 1";
@@ -195,7 +195,7 @@
         $data['patientId'] = (int) $data['patientId'];
         $data['encounterId'] = (int) $data['encounterId'];
         $data['medicalPersonelId'] = (int) $data['medicalPersonelId'];
-        $data['creatBy'] = $data['creatBy'] !== null ? (int) $data['creatBy'] : null;
+        $data['createBy'] = $data['createBy'] !== null ? (int) $data['createBy'] : null;
         $data['updateBy'] = $data['updateBy'] !== null ? (int) $data['updateBy'] : null;
 
         // Hapus null values untuk field opsional
@@ -221,7 +221,7 @@
             ],
             "metadata" => [
                 "carePlanId" => $carePlanId,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $data
         ]);

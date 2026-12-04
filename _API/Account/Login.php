@@ -22,7 +22,7 @@
     $Limiter = new RateLimiter($Conn);
 
     // Maksimal 5 request setiap 60 detik
-    $Limiter->check("account_login",5,60);
+    $Limiter->check("account_login");
 
     // Validasi Method
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -54,7 +54,7 @@
 
     // Ambil Body JSON
     $raw = file_get_contents('php://input');
-    $requestBody = json_decode($raw, true);
+    $requestBody = decodeApiRequestBody($raw);
 
     if (!is_array($requestBody)) {
         http_response_code(400);
@@ -95,6 +95,15 @@
 
     $email    = validateAndSanitizeInput($requestBody['email']);
     $password = validateAndSanitizeInput($requestBody['password']);
+    $localTimezoneUser = trim((string) ($requestBody['local_timezone_user'] ?? 'UTC'));
+
+    try {
+        $userTimezone = new DateTimeZone($localTimezoneUser);
+    } catch (Throwable $exception) {
+        $localTimezoneUser = 'UTC';
+        $userTimezone = new DateTimeZone('UTC');
+    }
+    $GLOBALS['API_USER_TIMEZONE'] = $userTimezone;
 
     try {
         // Validasi token API
@@ -169,9 +178,8 @@
         }
 
         $accountToken = bin2hex(random_bytes(32));
-        $datetimeCreat = gmdate('Y-m-d H:i:s');
+        $datetimeCreate = gmdate('Y-m-d H:i:s');
         $datetimeExpired = gmdate('Y-m-d H:i:s', time() + 86400);
-        $datetimeExpiredLabel = $datetimeExpired . ' GMT';
 
         $Conn->beginTransaction();
 
@@ -179,11 +187,12 @@
         $stmt = $Conn->prepare("DELETE FROM account_token WHERE accountId = :accountId");
         $stmt->execute([':accountId' => $account['accountId']]);
 
-        $stmt = $Conn->prepare("INSERT INTO account_token (accountId, account_token, datetime_creat, datetime_expired) VALUES (:accountId, :account_token, :datetime_creat, :datetime_expired)");
+        $stmt = $Conn->prepare("INSERT INTO account_token (accountId, account_token, local_timezone_user, datetime_create, datetime_expired) VALUES (:accountId, :account_token, :local_timezone_user, :datetime_create, :datetime_expired)");
         $stmt->execute([
             ':accountId' => $account['accountId'],
             ':account_token' => $accountToken,
-            ':datetime_creat' => $datetimeCreat,
+            ':local_timezone_user' => $localTimezoneUser,
+            ':datetime_create' => $datetimeCreate,
             ':datetime_expired' => $datetimeExpired
         ]);
 
@@ -207,7 +216,7 @@
                 "phone" => $account['phone'],
                 "status" => $account['status'],
                 "account_token" => $accountToken,
-                "expired_at" => $datetimeExpiredLabel
+                "expired_at" => $datetimeExpired
             ]
         ]);
 

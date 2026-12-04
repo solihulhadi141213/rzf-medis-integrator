@@ -26,7 +26,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_inpatient_bed", 10, 60);
+    $Limiter->check("list_inpatient_bed");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -281,16 +281,16 @@
                     ib.satuSehatCode,
                     ib.genderPolicy,
                     ib.status,
-                    ib.creatBy,
+                    ib.createBy,
                     ca.name AS createdName,
-                    ib.creatAt,
+                    ib.createAt,
                     ib.updateBy,
                     ua.name AS updatedName,
                     ib.updateAt
                 FROM inpatient_bed ib
                 LEFT JOIN inpatient_class ic ON ib.inpatientClassId = ic.inpatientClassId
                 LEFT JOIN inpatient_room ir ON ib.inpatientRoomId = ir.inpatientRoomId
-                LEFT JOIN account ca ON ib.creatBy = ca.accountId
+                LEFT JOIN account ca ON ib.createBy = ca.accountId
                 LEFT JOIN account ua ON ib.updateBy = ua.accountId
                 $whereClause
                 ORDER BY ir.inpatientRoomName ASC, ib.inpatientBedCode ASC";
@@ -309,7 +309,7 @@
             $row['inpatientRoomId'] = (int) $row['inpatientRoomId'];
             $row['status'] = (int) $row['status'];
             $row['status_display'] = $row['status'] === 1 ? 'Aktif' : 'Tidak Aktif';
-            $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+            $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
             $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
 
             // Hapus null values untuk createdName dan updatedName
@@ -335,7 +335,7 @@
                 "inpatientClassId" => $inpatientClassId,
                 "inpatientRoomId" => $inpatientRoomId,
                 "total" => $total,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $rows
         ]);

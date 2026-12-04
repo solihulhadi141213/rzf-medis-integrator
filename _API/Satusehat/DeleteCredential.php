@@ -19,7 +19,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("delete_credential", 5, 60);
+    $Limiter->check("delete_credential");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {

@@ -19,7 +19,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("get_city", 5, 60);
+    $Limiter->check("get_city");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {

@@ -24,7 +24,7 @@ C:.
 |       \---Patient
 +---_API
 |   +---Account
-|   |       CreatAccount.php
+|   |       CreateAccount.php
 |   |       DeleteAccount.php
 |   |       DetailAccount.php
 |   |       ListAccount.php
@@ -38,7 +38,7 @@ C:.
 |   |       UpdateAccountPhoto.php
 |   |       
 |   +---ApiKey
-|   |       CreatApiKey.php
+|   |       CreateApiKey.php
 |   |       DeleteApiKey.php
 |   |       ListApiKey.php
 |   |       UpdateApiKey.php
@@ -58,7 +58,7 @@ C:.
 |   |           Vilage.php
 |   |           
 |   +---Satusehat
-|   |       CreatCredential.php
+|   |       CreateCredential.php
 |   |       CredentialStatus.php
 |   |       DeleteCredential.php
 |   |       DetailCredential.php

@@ -1,0 +1,15 @@
+parameters:
+    level: 0
+    paths:
+        - ../../index.php
+        - ../../_API
+        - ../../_Config
+        - ../../_Proxy
+        - ../../DB/migrate_legacy_creation_columns.php
+    bootstrapFiles:
+        - ../../vendor/autoload.php
+    excludePaths:
+        analyse:
+            - ../../vendor
+            - ../../quality
+    tmpDir: ../.phpstan.cache

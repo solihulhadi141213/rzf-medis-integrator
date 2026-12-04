@@ -32,7 +32,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_patient", 5, 60);
+    $Limiter->check("update_patient");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -148,7 +148,7 @@
 
     // --- 9. Ambil dan Decode Body JSON ---
     $rawInput = file_get_contents('php://input');
-    $input = json_decode($rawInput, true);
+    $input = decodeApiRequestBody($rawInput);
     if (json_last_error() !== JSON_ERROR_NONE) {
         http_response_code(400);
         echo json_encode(["response" => ["message" => "Invalid JSON payload: " . json_last_error_msg(), "code" => 400], "metadata" => []]);
@@ -557,7 +557,7 @@
             ],
             "metadata" => [
                 "patientId" => $patientId,
-                "updated_at" => $updatedDate . ' GMT'
+                "updated_at" => $updatedDate 
             ],
             "data" => [
                 "patientId" => $patientId,
@@ -592,8 +592,8 @@
                 "kkNumber" => empty($kkNumber) ? null : $kkNumber,
                 "kkName" => empty($kkName) ? null : $kkName,
                 "photo" => $photoFilename,
-                "creatBy" => (int) $existingData['creatBy'],
-                "creatAt" => $existingData['creatAt'],
+                "createBy" => (int) $existingData['createBy'],
+                "createAt" => $existingData['createAt'],
                 "updateBy" => $loggedInAccountId,
                 "updateAt" => $updatedDate
             ]

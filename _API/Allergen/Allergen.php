@@ -26,7 +26,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_allergen", 10, 60);
+    $Limiter->check("list_allergen");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -142,7 +142,7 @@
     // --- 9. Daftar kolom yang diizinkan untuk sorting dan filter ---
     $allowedColumns = [
         'AllergenId', 'allergenCategory', 'allergenName', 'allergenCode',
-        'allergenDisplay', 'allergenSystem', 'creatAt', 'updateAt', 'creatBy', 'updateBy'
+        'allergenDisplay', 'allergenSystem', 'createAt', 'updateAt', 'createBy', 'updateBy'
     ];
 
     // --- 10. Validasi order_by ---
@@ -196,14 +196,14 @@
                     a.allergenCode,
                     a.allergenDisplay,
                     a.allergenSystem,
-                    a.creatAt,
+                    a.createAt,
                     a.updateAt,
-                    a.creatBy,
+                    a.createBy,
                     cAccount.name AS createdName,
                     a.updateBy,
                     uAccount.name AS updatedName
                 FROM allergen a
-                LEFT JOIN account cAccount ON a.creatBy = cAccount.accountId
+                LEFT JOIN account cAccount ON a.createBy = cAccount.accountId
                 LEFT JOIN account uAccount ON a.updateBy = uAccount.accountId
                 " . $where;
         $sql .= " ORDER BY a.`{$order_by}` {$short_by} LIMIT {$offset}, {$limit}";
@@ -218,7 +218,7 @@
         // --- 16. Format response data ---
         foreach ($rows as &$row) {
             $row['AllergenId'] = (int) $row['AllergenId'];
-            $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+            $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
             $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
             // Hapus null names
             if ($row['createdName'] === null) unset($row['createdName']);
@@ -238,7 +238,7 @@
                 "limit" => $limit,
                 "page" => $page,
                 "offset" => $offset,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $rows
         ]);

@@ -3,4 +3,54 @@ Storage/DICOM
 Storage/Doc
 Storage/Img/Account
 Storage/Img/Patient
+/vendor/
+/quality/.phpunit.cache/
+/quality/.phpstan.cache/
+/.php-cs-fixer.cache
+
+# File konfigurasi lokal dan rahasia (contoh konfigurasi tetap boleh di-commit)
+.env
+.env.*
+!.env_example
+!.env.example
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+*.env
+!.env_example
+!.env.example
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+
+# Kunci privat, sertifikat, dan kredensial
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+id_rsa
+id_ed25519
+credentials.json
+service-account*.json
+secrets.json
+
+# Backup database dan dump yang berpotensi memuat data pasien
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.backup
+!DB/schema.sql
+
+# Log aplikasi yang dapat berisi data sensitif
+*.log
+Log/*
+!Log/.gitkeep
+Logs/*
+!Logs/.gitkeep
+
+# Agent
+.agent
 

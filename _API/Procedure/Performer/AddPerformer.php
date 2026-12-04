@@ -32,7 +32,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("add_procedure_performer", 5, 60);
+    $Limiter->check("add_procedure_performer");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -121,7 +121,7 @@
 
     // --- 8. Parse JSON Body ---
     $rawInput = file_get_contents('php://input');
-    $input = json_decode($rawInput, true);
+    $input = decodeApiRequestBody($rawInput);
     if (json_last_error() !== JSON_ERROR_NONE) {
         http_response_code(400);
         echo json_encode(["response" => ["message" => "Invalid JSON payload", "code" => 400], "metadata" => []]);
@@ -256,7 +256,7 @@
             "metadata" => [
                 "procedurePerformerId" => $newId,
                 "procedureId" => $procedureId,
-                "created_at" => $nowUtc . ' GMT'
+                "created_at" => $nowUtc 
             ],
             "data" => $newPerformer
         ]);

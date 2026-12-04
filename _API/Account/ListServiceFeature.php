@@ -20,7 +20,7 @@
     $Limiter = new RateLimiter($Conn);
 
     // Maksimal 5 request setiap 60 detik
-    $Limiter->check("list_service_feature",5,60);
+    $Limiter->check("list_service_feature");
 
 
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -64,7 +64,7 @@
     if ($limit > 100) $limit = 100;
     if ($page < 1) $page = 1;
 
-    $allowedColumns = ['id_service_feature','feature_name','feature_category','feature_description','datetime_creat'];
+    $allowedColumns = ['id_service_feature','feature_name','feature_category','feature_description','datetime_create'];
     if (!in_array($order_by, $allowedColumns, true)) {
         http_response_code(400);
         echo json_encode(["response"=>["message"=>"order_by tidak valid","code"=>400],"metadata"=>[]]);
@@ -139,7 +139,7 @@
                 "short_by" => $short_by,
                 "keyword_by" => $keyword_by,
                 "keyword" => $keyword,
-                "retrieved_at" => gmdate('Y-m-d H:i:s') . ' GMT'
+                "retrieved_at" => gmdate('Y-m-d H:i:s') 
             ],
             "data" => $rows
         ]);

@@ -28,7 +28,7 @@ require "../../_Config/RateLimiter.php";
 
 // --- 3. Rate Limiter ---
 $Limiter = new RateLimiter($Conn);
-$Limiter->check("search_manufacturer", 10, 60);
+$Limiter->check("search_manufacturer");
 
 // --- 4. Validasi Method ---
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -183,7 +183,7 @@ curl_setopt_array($ch, [
 $response = curl_exec($ch);
 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 $curlError = curl_error($ch);
-curl_close($ch);
+unset($ch);
 
 if ($response === false) {
     http_response_code(500);
@@ -232,7 +232,7 @@ echo json_encode([
     ],
     "metadata" => [
         "keyword" => $keyword,
-        "retrieved_at" => $nowUtc . ' GMT'
+        "retrieved_at" => $nowUtc 
     ],
     "data" => $result
 ]);

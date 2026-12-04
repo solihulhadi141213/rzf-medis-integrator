@@ -27,7 +27,7 @@ require "../../_Config/RateLimiter.php";
 
 // --- 3. Rate Limiter ---
 $Limiter = new RateLimiter($Conn);
-$Limiter->check("delete_diagnosis", 5, 60);
+$Limiter->check("delete_diagnosis");
 
 // --- 4. Validasi Method ---
 if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
@@ -144,7 +144,7 @@ try {
         ],
         "metadata" => [
             "diagnosisId" => $diagnosisId,
-            "deleted_at" => $nowUtc . ' GMT'
+            "deleted_at" => $nowUtc 
         ]
     ]);
 

@@ -27,7 +27,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("delete_inpatient_room", 5, 60);
+    $Limiter->check("delete_inpatient_room");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
@@ -282,7 +282,7 @@
             $response = curl_exec($ch);
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
             $curlError = curl_error($ch);
-            curl_close($ch);
+            unset($ch);
 
             if ($response === false) {
                 http_response_code(500);
@@ -352,7 +352,7 @@
             "metadata" => [
                 "inpatientRoomId" => $inpatientRoomId,
                 "satuSehatCode" => $satuSehatCode,
-                "deleted_at" => $nowUtc . ' GMT'
+                "deleted_at" => $nowUtc 
             ]
         ]);
 

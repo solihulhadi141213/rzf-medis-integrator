@@ -26,7 +26,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_patient", 10, 60);
+    $Limiter->check("list_patient");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -137,7 +137,7 @@
         'provinceId', 'cityId', 'districtId', 'villageId',
         'rt', 'rw', 'postalCode', 'address', 'medicalRecordStatus',
         'oldMedicalRecord', 'motherMedicalRecord', 'kkNumber', 'kkName',
-        'creatBy', 'creatAt', 'updateBy', 'updateAt'
+        'createBy', 'createAt', 'updateBy', 'updateAt'
     ];
 
     // --- 10. Validasi order_by ---
@@ -227,9 +227,9 @@
                     p.kkNumber,
                     p.kkName,
                     p.photo,
-                    p.creatBy,
-                    cAccount.name AS creatName,
-                    p.creatAt,
+                    p.createBy,
+                    cAccount.name AS createName,
+                    p.createAt,
                     p.updateBy,
                     uAccount.name AS updateName,
                     p.updateAt
@@ -238,7 +238,7 @@
                 LEFT JOIN region_city rc ON p.cityId = rc.cityId
                 LEFT JOIN region_district rd ON p.districtId = rd.districtId
                 LEFT JOIN region_village rv ON p.villageId = rv.villageId
-                LEFT JOIN account cAccount ON p.creatBy = cAccount.accountId
+                LEFT JOIN account cAccount ON p.createBy = cAccount.accountId
                 LEFT JOIN account uAccount ON p.updateBy = uAccount.accountId
                 " . $where;
         $sql .= " ORDER BY p.`{$order_by}` {$short_by} LIMIT {$offset}, {$limit}";
@@ -258,7 +258,7 @@
             $row['cityId'] = $row['cityId'] !== null ? (int) $row['cityId'] : null;
             $row['districtId'] = $row['districtId'] !== null ? (int) $row['districtId'] : null;
             $row['villageId'] = $row['villageId'] !== null ? (int) $row['villageId'] : null;
-            $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+            $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
             $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
 
             // Hapus null region names
@@ -267,8 +267,8 @@
             if ($row['districtName'] === null) unset($row['districtName']);
             if ($row['villageName'] === null) unset($row['villageName']);
 
-            // Hapus null creator/updater names
-            if ($row['creatName'] === null) unset($row['creatName']);
+            // Hapus nama pembuat atau pengubah yang bernilai null.
+            if ($row['createName'] === null) unset($row['createName']);
             if ($row['updateName'] === null) unset($row['updateName']);
         }
         unset($row);
@@ -285,7 +285,7 @@
                 "limit" => $limit,
                 "page" => $page,
                 "offset" => $offset,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $rows
         ]);

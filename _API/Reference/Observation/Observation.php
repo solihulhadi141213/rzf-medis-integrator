@@ -27,7 +27,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_observation_reference", 10, 60);
+    $Limiter->check("list_observation_reference");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -146,7 +146,7 @@
         'observationName', 'observationCode', 'observationDisplay', 'observationSystem',
         'unitName', 'unitCode', 'unitDisplay', 'unitSystem',
         'resultType', 'allowSex', 'allowAge', 'status',
-        'creatAt', 'updateAt', 'creatBy', 'updateBy'
+        'createAt', 'updateAt', 'createBy', 'updateBy'
     ];
 
     // --- 10. Validasi order_by ---
@@ -225,14 +225,14 @@
                     o.allowSex,
                     o.allowAge,
                     o.status,
-                    o.creatAt,
+                    o.createAt,
                     o.updateAt,
-                    o.creatBy,
+                    o.createBy,
                     cAccount.name AS createdName,
                     o.updateBy,
                     uAccount.name AS updatedName
                 FROM observation_reference o
-                LEFT JOIN account cAccount ON o.creatBy = cAccount.accountId
+                LEFT JOIN account cAccount ON o.createBy = cAccount.accountId
                 LEFT JOIN account uAccount ON o.updateBy = uAccount.accountId
                 " . $where;
         $sql .= " ORDER BY o.`{$order_by}` {$short_by} LIMIT {$offset}, {$limit}";
@@ -250,7 +250,7 @@
             $row['allowSex'] = (int) $row['allowSex'];
             $row['allowAge'] = (int) $row['allowAge'];
             $row['status'] = (int) $row['status'];
-            $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+            $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
             $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
 
             // Hapus null names
@@ -272,7 +272,7 @@
                 "page" => $page,
                 "total_pages" => $totalPages,
                 "offset" => $offset,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $rows
         ]);

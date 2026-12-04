@@ -27,7 +27,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_care_plan", 10, 60);
+    $Limiter->check("list_care_plan");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -145,7 +145,7 @@
         'carePlanId', 'patientId', 'encounterId', 'medicalPersonelId', 'satuSehatCode',
         'carePlanTitle', 'carePlanStatus', 'carePlanIntent',
         'carePlanCategoryName', 'carePlanCategoryCode', 'carePlanCategoryDisplay', 'carePlanCategorySystem',
-        'carePlaneDescription', 'creatAt', 'updateAt', 'creatBy', 'updateBy'
+        'carePlaneDescription', 'createAt', 'updateAt', 'createBy', 'updateBy'
     ];
 
     // --- 10. Validasi order_by ---
@@ -224,9 +224,9 @@
                     cp.carePlanCategoryDisplay,
                     cp.carePlanCategorySystem,
                     cp.carePlaneDescription,
-                    cp.creatAt,
+                    cp.createAt,
                     cp.updateAt,
-                    cp.creatBy,
+                    cp.createBy,
                     cAccount.name AS createdName,
                     cp.updateBy,
                     uAccount.name AS updatedName
@@ -234,7 +234,7 @@
                 LEFT JOIN patient p ON cp.patientId = p.patientId
                 LEFT JOIN encounter e ON cp.encounterId = e.encounterId
                 LEFT JOIN medical_personel mp ON cp.medicalPersonelId = mp.medicalPersonelId
-                LEFT JOIN account cAccount ON cp.creatBy = cAccount.accountId
+                LEFT JOIN account cAccount ON cp.createBy = cAccount.accountId
                 LEFT JOIN account uAccount ON cp.updateBy = uAccount.accountId
                 " . $where;
         $sql .= " ORDER BY cp.`{$order_by}` {$short_by} LIMIT {$offset}, {$limit}";
@@ -252,7 +252,7 @@
             $row['patientId'] = (int) $row['patientId'];
             $row['encounterId'] = (int) $row['encounterId'];
             $row['medicalPersonelId'] = (int) $row['medicalPersonelId'];
-            $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+            $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
             $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
 
             // Hapus null values untuk nama
@@ -278,7 +278,7 @@
                 "page" => $page,
                 "total_pages" => $totalPages,
                 "offset" => $offset,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $rows
         ]);

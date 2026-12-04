@@ -19,7 +19,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_account_permission", 5, 60);
+    $Limiter->check("update_account_permission");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -58,7 +58,7 @@
     }
 
     $raw = file_get_contents('php://input');
-    $requestBody = json_decode($raw, true);
+    $requestBody = decodeApiRequestBody($raw);
     if (!is_array($requestBody)) {
         http_response_code(400);
         echo json_encode(["response" => ["message" => "Format JSON tidak valid", "code" => 400], "metadata" => []]);

@@ -38,7 +38,7 @@ require "../../_Config/RateLimiter.php";
 
 // --- 3. Rate Limiter ---
 $Limiter = new RateLimiter($Conn);
-$Limiter->check("update_episode_of_care", 5, 60);
+$Limiter->check("update_episode_of_care");
 
 // --- 4. Validasi Method ---
 if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -163,7 +163,7 @@ try {
 
 // --- 10. Parse JSON Body ---
 $rawInput = file_get_contents('php://input');
-$input = json_decode($rawInput, true);
+$input = decodeApiRequestBody($rawInput);
 if (json_last_error() !== JSON_ERROR_NONE) {
     http_response_code(400);
     echo json_encode(["response" => ["message" => "Invalid JSON payload", "code" => 400], "metadata" => []]);
@@ -486,7 +486,7 @@ if (!empty($oldSatuSehatCode) && !empty($existing['patientSatuSehat']) && !empty
                 $response = curl_exec($ch);
                 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
                 $curlError = curl_error($ch);
-                curl_close($ch);
+                unset($ch);
 
                 if ($response === false) {
                     $satusehatMessage = 'Curl error: ' . $curlError;
@@ -553,7 +553,7 @@ try {
         LEFT JOIN patient p ON eoc.patientId = p.patientId
         LEFT JOIN diagnosis d ON eoc.diagnosisId = d.diagnosisId
         LEFT JOIN medical_personel mp ON eoc.medicalPersonelId = mp.medicalPersonelId
-        LEFT JOIN account ca ON eoc.creatBy = ca.accountId
+        LEFT JOIN account ca ON eoc.createBy = ca.accountId
         LEFT JOIN account ua ON eoc.updateBy = ua.accountId
         LEFT JOIN episode_of_care_details eod ON eoc.episodeOfCareId = eod.episodeOfCareId
         WHERE eoc.episodeOfCareId = :id
@@ -566,7 +566,7 @@ try {
         $data['patientId'] = (int) $data['patientId'];
         $data['diagnosisId'] = (int) $data['diagnosisId'];
         $data['medicalPersonelId'] = (int) $data['medicalPersonelId'];
-        $data['creatBy'] = $data['creatBy'] !== null ? (int) $data['creatBy'] : null;
+        $data['createBy'] = $data['createBy'] !== null ? (int) $data['createBy'] : null;
         $data['updateBy'] = $data['updateBy'] !== null ? (int) $data['updateBy'] : null;
         if (!empty($data['encounterIds'])) {
             $data['encounterIds'] = array_map('intval', explode(',', $data['encounterIds']));
@@ -599,7 +599,7 @@ echo json_encode([
             "message" => $satusehatMessage,
             "error_detail" => $satusehatErrorDetail
         ],
-        "updated_at" => $nowUtc . ' GMT'
+        "updated_at" => $nowUtc 
     ],
     "data" => $data
 ]);

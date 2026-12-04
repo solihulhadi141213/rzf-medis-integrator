@@ -147,7 +147,7 @@
         $response = curl_exec($ch);
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $curlError = curl_error($ch);
-        curl_close($ch);
+        unset($ch);
 
         if ($response === false) {
             return [
@@ -188,7 +188,7 @@
         $accessToken = (string) $result['access_token'];
         $expiresIn = !empty($result['expires_in']) ? (int) $result['expires_in'] : 3600;
         $expiredTimestamp = time() + $expiresIn;
-        $datetimeExpired = date('Y-m-d H:i:s', $expiredTimestamp);
+        $datetimeExpired = gmdate('Y-m-d H:i:s', $expiredTimestamp);
         $updatedDate = gmdate('Y-m-d H:i:s');
 
         $updateStmt = $Conn->prepare("UPDATE satusehat SET token = :token, tokenExpired = :tokenExpired, updatedDate = :updatedDate WHERE credentialId = :credentialId");
@@ -209,4 +209,199 @@
             'datetime_expired' => $datetimeExpired,
             'updatedDate' => $updatedDate
         ];
+    }
+
+    // Menetapkan zona waktu akun dari account_token untuk format waktu response.
+    function getApiUserTimezone(PDO $Conn): DateTimeZone
+    {
+        $accountToken = getRequestHeader('account_token');
+
+        if ($accountToken !== '') {
+            try {
+                $stmt = $Conn->prepare(
+                    'SELECT local_timezone_user FROM account_token WHERE account_token = :account_token LIMIT 1'
+                );
+                $stmt->execute([':account_token' => $accountToken]);
+                $timezoneName = $stmt->fetchColumn();
+
+                if (is_string($timezoneName) && $timezoneName !== '') {
+                    return new DateTimeZone($timezoneName);
+                }
+            } catch (Throwable $exception) {
+                // Permintaan tetap diproses dengan UTC jika token atau zona waktu tidak tersedia.
+            }
+        }
+
+        return new DateTimeZone('UTC');
+    }
+
+    // Ubah datetime yang diterima dari zona waktu pengguna ke UTC sebelum diproses endpoint.
+    function normalizeApiRequestDateTimes(mixed $value, ?DateTimeZone $timezone = null): mixed
+    {
+        $timezone ??= $GLOBALS['API_USER_TIMEZONE'] ?? new DateTimeZone('UTC');
+
+        if (is_array($value)) {
+            foreach ($value as $key => $item) {
+                $value[$key] = normalizeApiRequestDateTimes($item, $timezone);
+            }
+            return $value;
+        }
+
+        if (!is_string($value) || !preg_match(
+            '/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$/i',
+            $value
+        )) {
+            return $value;
+        }
+
+        try {
+            return (new DateTimeImmutable($value, $timezone))
+                ->setTimezone(new DateTimeZone('UTC'))
+                ->format('Y-m-d H:i:s');
+        } catch (Throwable $exception) {
+            return $value;
+        }
+    }
+
+    // Decode JSON body request serta normalisasi datetime yang dikirim client.
+    function decodeApiRequestBody(string $rawInput): mixed
+    {
+        $decoded = json_decode($rawInput, true);
+
+        return json_last_error() === JSON_ERROR_NONE
+            ? normalizeApiRequestDateTimes($decoded)
+            : null;
+    }
+
+    // Ubah datetime UTC pada JSON response ke zona waktu akun.
+    function formatApiResponseDateTimes(mixed $value): mixed
+    {
+        if (is_array($value)) {
+            foreach ($value as $key => $item) {
+                $value[$key] = formatApiResponseDateTimes($item);
+            }
+            return $value;
+        }
+
+        if (!is_string($value) || !preg_match(
+            '/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$/i',
+            $value
+        )) {
+            return $value;
+        }
+
+        try {
+            $timezone = $GLOBALS['API_USER_TIMEZONE'] ?? new DateTimeZone('UTC');
+            return (new DateTimeImmutable($value, new DateTimeZone('UTC')))
+                ->setTimezone($timezone)
+                ->format('Y-m-d H:i:s T');
+        } catch (Throwable $exception) {
+            return $value;
+        }
+    }
+
+    // Format response JSON sekali sebelum dikirim ke client.
+    function formatApiJsonResponse(string $buffer): string
+    {
+        $trimmed = ltrim($buffer);
+
+        if ($trimmed === '' || !in_array($trimmed[0], ['{', '['], true)) {
+            return $buffer;
+        }
+
+        $response = json_decode($buffer, true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            return $buffer;
+        }
+
+        return json_encode(
+            formatApiResponseDateTimes($response),
+            JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE
+        ) ?: $buffer;
+    }
+
+    // Catat setiap request API pada satu file JSON harian tanpa menyimpan kredensial.
+    function writeApiRequestLog(): void
+    {
+        $statusCode = http_response_code();
+        $statusCode = is_int($statusCode) && $statusCode > 0 ? $statusCode : 200;
+        $lastError = error_get_last();
+        $isFatal = $lastError !== null && in_array(
+            $lastError['type'],
+            [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR],
+            true
+        );
+        $statusCode = $isFatal && $statusCode < 500 ? 500 : $statusCode;
+        $requestId = $_SERVER['HTTP_X_REQUEST_ID'] ?? ('REQ-' . gmdate('Ymd') . '-' . strtoupper(bin2hex(random_bytes(4))));
+
+        if (!preg_match('/^[A-Za-z0-9._-]{1,80}$/', (string) $requestId)) {
+            $requestId = 'REQ-' . gmdate('Ymd') . '-' . strtoupper(bin2hex(random_bytes(4)));
+        }
+
+        $entry = [
+            'timestamp' => gmdate('Y-m-d\TH:i:s\Z'),
+            'level' => $statusCode >= 500 ? 'ERROR' : ($statusCode >= 400 ? 'WARNING' : 'INFO'),
+            'event' => $isFatal ? 'server_error' : 'api_request',
+            'request_id' => $requestId,
+            'service' => pathinfo((string) ($_SERVER['SCRIPT_NAME'] ?? 'unknown'), PATHINFO_FILENAME),
+            'method' => (string) ($_SERVER['REQUEST_METHOD'] ?? 'UNKNOWN'),
+            'endpoint' => (string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) ?? ''),
+            'ip' => (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
+            'status_code' => $statusCode,
+            'duration_ms' => (int) round((microtime(true) - ($GLOBALS['API_REQUEST_START'] ?? microtime(true))) * 1000),
+            'message' => $isFatal ? 'API request failed on the server.' : 'API request processed.',
+            'context' => $isFatal ? ['exception' => 'PHP fatal error'] : new stdClass(),
+        ];
+
+        $logDirectory = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'Logs';
+        $logPath = $logDirectory . DIRECTORY_SEPARATOR . gmdate('d-m-Y') . '.json';
+        $handle = @fopen($logPath, 'c+');
+
+        if ($handle === false || !flock($handle, LOCK_EX)) {
+            if (is_resource($handle)) {
+                fclose($handle);
+            }
+            error_log('API request log could not be written.');
+            return;
+        }
+
+        $existingContent = stream_get_contents($handle);
+        $logData = is_string($existingContent) && trim($existingContent) !== ''
+            ? json_decode($existingContent, true)
+            : ['logs' => []];
+
+        if (!is_array($logData) || !isset($logData['logs']) || !is_array($logData['logs'])) {
+            $logData = ['logs' => []];
+        }
+
+        $logData['logs'][] = $entry;
+        $encodedLog = json_encode($logData, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+        if (is_string($encodedLog)) {
+            rewind($handle);
+            ftruncate($handle, 0);
+            fwrite($handle, $encodedLog . PHP_EOL);
+            fflush($handle);
+        }
+
+        flock($handle, LOCK_UN);
+        fclose($handle);
+    }
+
+    // Aktifkan normalisasi waktu dan pencatatan hanya untuk endpoint API/proxy.
+    $scriptPath = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+    $isApiRequest = str_contains($scriptPath, '/_API/') || str_contains($scriptPath, '/_Proxy/');
+
+    if ($isApiRequest) {
+        $GLOBALS['API_REQUEST_START'] ??= microtime(true);
+        $GLOBALS['API_USER_TIMEZONE'] = isset($Conn) && $Conn instanceof PDO
+            ? getApiUserTimezone($Conn)
+            : new DateTimeZone('UTC');
+        $_POST = normalizeApiRequestDateTimes($_POST);
+        $_GET = normalizeApiRequestDateTimes($_GET);
+        ob_start('formatApiJsonResponse');
+        register_shutdown_function('writeApiRequestLog');
+
+        require_once __DIR__ . DIRECTORY_SEPARATOR . 'Cors.php';
+        applyCorsHeaders();
     }

@@ -25,7 +25,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_medical_personel", 5, 60);
+    $Limiter->check("update_medical_personel");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -189,7 +189,7 @@
 
     // --- 8. Ambil dan Decode Body JSON ---
     $rawInput = file_get_contents('php://input');
-    $input = json_decode($rawInput, true);
+    $input = decodeApiRequestBody($rawInput);
     if (json_last_error() !== JSON_ERROR_NONE) {
         http_response_code(400);
         echo json_encode([
@@ -649,7 +649,7 @@
             ],
             "metadata" => [
                 "medicalPersonelId" => $medicalPersonelId,
-                "updated_at" => $updatedDate . ' GMT'
+                "updated_at" => $updatedDate 
             ],
             "data" => [
                 "medicalPersonelId" => $medicalPersonelId,

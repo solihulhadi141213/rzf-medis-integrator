@@ -35,7 +35,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_allergy", 5, 60);
+    $Limiter->check("update_allergy");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -142,7 +142,7 @@
 
     // --- 9. Parse JSON Body ---
     $rawInput = file_get_contents('php://input');
-    $input = json_decode($rawInput, true);
+    $input = decodeApiRequestBody($rawInput);
     if (json_last_error() !== JSON_ERROR_NONE) {
         http_response_code(400);
         echo json_encode(["response" => ["message" => "Invalid JSON payload", "code" => 400], "metadata" => []]);
@@ -436,7 +436,7 @@
                         $response = curl_exec($ch);
                         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
                         $curlError = curl_error($ch);
-                        curl_close($ch);
+                        unset($ch);
 
                         if ($response === false) {
                             $satusehatMessage = 'Curl error: ' . $curlError;
@@ -475,7 +475,7 @@
                         $response = curl_exec($ch);
                         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
                         $curlError = curl_error($ch);
-                        curl_close($ch);
+                        unset($ch);
 
                         if ($response === false) {
                             $satusehatMessage = 'Curl error: ' . $curlError;
@@ -512,7 +512,7 @@
             LEFT JOIN patient p ON a.patientId = p.patientId
             LEFT JOIN encounter e ON a.encounterId = e.encounterId
             LEFT JOIN medical_personel mp ON a.medicalPersonelId = mp.medicalPersonelId
-            LEFT JOIN account ca ON a.creatBy = ca.accountId
+            LEFT JOIN account ca ON a.createBy = ca.accountId
             LEFT JOIN account ua ON a.updateBy = ua.accountId
             WHERE a.allergyId = :id LIMIT 1
         ");
@@ -524,7 +524,7 @@
             $updatedData['patientId'] = (int) $updatedData['patientId'];
             $updatedData['encounterId'] = (int) $updatedData['encounterId'];
             $updatedData['medicalPersonelId'] = $updatedData['medicalPersonelId'] !== null ? (int) $updatedData['medicalPersonelId'] : null;
-            $updatedData['creatBy'] = $updatedData['creatBy'] !== null ? (int) $updatedData['creatBy'] : null;
+            $updatedData['createBy'] = $updatedData['createBy'] !== null ? (int) $updatedData['createBy'] : null;
             $updatedData['updateBy'] = $updatedData['updateBy'] !== null ? (int) $updatedData['updateBy'] : null;
             if ($updatedData['patientName'] === null) unset($updatedData['patientName']);
             if ($updatedData['EncounterCode'] === null) unset($updatedData['EncounterCode']);
@@ -551,7 +551,7 @@
                 "status" => $satusehatSyncStatus,
                 "message" => $satusehatMessage
             ],
-            "updated_at" => $nowUtc . ' GMT'
+            "updated_at" => $nowUtc 
         ],
         "data" => $updatedData
     ]);

@@ -28,7 +28,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("delete_encounter", 5, 60);
+    $Limiter->check("delete_encounter");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
@@ -251,7 +251,7 @@
                     $response = curl_exec($ch);
                     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
                     $curlError = curl_error($ch);
-                    curl_close($ch);
+                    unset($ch);
 
                     if ($response === false) {
                         $satusehatMessage = 'Curl error: ' . $curlError;
@@ -297,7 +297,7 @@
                     "status" => $satusehatSyncStatus,
                     "message" => $satusehatMessage
                 ],
-                "deleted_at" => $nowUtc . ' GMT'
+                "deleted_at" => $nowUtc 
             ]
         ]);
 

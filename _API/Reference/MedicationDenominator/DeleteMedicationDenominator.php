@@ -26,7 +26,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("delete_medication_denominator", 5, 60);
+    $Limiter->check("delete_medication_denominator");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
@@ -143,7 +143,7 @@
             ],
             "metadata" => [
                 "medicationDenominatorId" => $medicationDenominatorId,
-                "deleted_at" => $nowUtc . ' GMT'
+                "deleted_at" => $nowUtc 
             ]
         ]);
 

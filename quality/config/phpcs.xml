@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="RZF Medis Integrator">
+    <description>Compatibility and basic source checks for PHP 8.5.</description>
+    <config name="testVersion" value="8.5" />
+    <arg name="extensions" value="php" />
+    <arg name="parallel" value="4" />
+    <file>../../index.php</file>
+    <file>../../_API</file>
+    <file>../../_Config</file>
+    <file>../../_Proxy</file>
+    <file>../../DB/migrate_legacy_creation_columns.php</file>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/quality/*</exclude-pattern>
+    <rule ref="PHPCompatibility" />
+    <rule ref="Generic.Files.ByteOrderMark" />
+</ruleset>

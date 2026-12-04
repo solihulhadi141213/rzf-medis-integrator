@@ -19,7 +19,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_medical_personel", 5, 60);
+    $Limiter->check("list_medical_personel");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -292,7 +292,7 @@
                 unset($row['villageName']);
             }
             
-            // Remove null creator/updater names
+            // Hapus nama pembuat atau pengubah yang bernilai null.
             if ($row['createdName'] === null) {
                 unset($row['createdName']);
             }
@@ -313,7 +313,7 @@
                 "limit" => $limit,
                 "page" => $page,
                 "offset" => $offset,
-                "retrieved_at" => gmdate('Y-m-d H:i:s') . ' GMT'
+                "retrieved_at" => gmdate('Y-m-d H:i:s') 
             ],
             "data" => $rows
         ]);

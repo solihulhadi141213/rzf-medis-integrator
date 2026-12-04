@@ -28,7 +28,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("search_encounter", 10, 60);
+    $Limiter->check("search_encounter");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -264,7 +264,7 @@
     $response = curl_exec($ch);
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $curlError = curl_error($ch);
-    curl_close($ch);
+    unset($ch);
 
     if ($response === false) {
         http_response_code(500);
@@ -289,7 +289,7 @@
             "metadata" => [
                 "satuSehatCode" => $satuSehatCode,
                 "total_found" => 0,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => null
         ]);
@@ -383,7 +383,7 @@
         "metadata" => [
             "satuSehatCode" => $satuSehatCode,
             "total_found" => 1,
-            "retrieved_at" => $nowUtc . ' GMT'
+            "retrieved_at" => $nowUtc 
         ],
         "data" => $encounterData
     ]);

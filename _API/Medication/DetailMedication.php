@@ -26,7 +26,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("detail_medication", 10, 60);
+    $Limiter->check("detail_medication");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -133,7 +133,7 @@
                     ca.name AS createdName,
                     ua.name AS updatedName
                 FROM medication m
-                LEFT JOIN account ca ON m.creatBy = ca.accountId
+                LEFT JOIN account ca ON m.createBy = ca.accountId
                 LEFT JOIN account ua ON m.updateBy = ua.accountId
                 WHERE m.medicationId = :id
                 LIMIT 1";
@@ -152,7 +152,7 @@
         $row['CostPrice'] = $row['CostPrice'] !== null ? (float) $row['CostPrice'] : null;
         $row['ActualStock'] = $row['ActualStock'] !== null ? (float) $row['ActualStock'] : null;
         $row['MinimumStock'] = $row['MinimumStock'] !== null ? (float) $row['MinimumStock'] : null;
-        $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+        $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
         $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
         // Decode medicationIngredient
         $row['medicationIngredient'] = $row['medicationIngredient'] ? json_decode($row['medicationIngredient'], true) : [];
@@ -191,7 +191,7 @@
             ],
             "metadata" => [
                 "medicationId" => $medicationId,
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $row
         ]);

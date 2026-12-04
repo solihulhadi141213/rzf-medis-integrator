@@ -31,7 +31,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("detail_procedure", 10, 60);
+    $Limiter->check("detail_procedure");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -169,9 +169,9 @@
                     pe.resonCode,
                     pe.resonDisplay,
                     pe.postProcedure,
-                    pe.creatAt,
+                    pe.createAt,
                     pe.updateAt,
-                    pe.creatBy,
+                    pe.createBy,
                     cAccount.name AS createdName,
                     pe.updateBy,
                     uAccount.name AS updatedName
@@ -179,7 +179,7 @@
                 LEFT JOIN patient pat ON pe.patientId = pat.patientId
                 LEFT JOIN encounter e ON pe.encounterId = e.encounterId
                 LEFT JOIN procedure_reference pr ON pe.procedureReferenceId = pr.procedureReferenceId
-                LEFT JOIN account cAccount ON pe.creatBy = cAccount.accountId
+                LEFT JOIN account cAccount ON pe.createBy = cAccount.accountId
                 LEFT JOIN account uAccount ON pe.updateBy = uAccount.accountId
                 WHERE pe.procedureId = :id
                 LIMIT 1";
@@ -202,7 +202,7 @@
         $procedure['patientId'] = (int) $procedure['patientId'];
         $procedure['encounterId'] = (int) $procedure['encounterId'];
         $procedure['procedureReferenceId'] = (int) $procedure['procedureReferenceId'];
-        $procedure['creatBy'] = $procedure['creatBy'] !== null ? (int) $procedure['creatBy'] : null;
+        $procedure['createBy'] = $procedure['createBy'] !== null ? (int) $procedure['createBy'] : null;
         $procedure['updateBy'] = $procedure['updateBy'] !== null ? (int) $procedure['updateBy'] : null;
 
         // Hapus null values yang tidak perlu
@@ -269,7 +269,7 @@
             "code" => 200
         ],
         "metadata" => [
-            "retrieved_at" => $nowUtc . ' GMT'
+            "retrieved_at" => $nowUtc 
         ],
         "data" => [
             "procedure" => $procedure,

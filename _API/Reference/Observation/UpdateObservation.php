@@ -43,7 +43,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_observation_reference", 5, 60);
+    $Limiter->check("update_observation_reference");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -149,7 +149,7 @@
 
     // --- 9. Parse JSON Body ---
     $rawInput = file_get_contents('php://input');
-    $input = json_decode($rawInput, true);
+    $input = decodeApiRequestBody($rawInput);
     if (json_last_error() !== JSON_ERROR_NONE) {
         http_response_code(400);
         echo json_encode(["response" => ["message" => "Invalid JSON payload", "code" => 400], "metadata" => []]);
@@ -299,7 +299,7 @@
         $updatedData['allowSex'] = (int) $updatedData['allowSex'];
         $updatedData['allowAge'] = (int) $updatedData['allowAge'];
         $updatedData['status'] = (int) $updatedData['status'];
-        $updatedData['creatBy'] = $updatedData['creatBy'] !== null ? (int) $updatedData['creatBy'] : null;
+        $updatedData['createBy'] = $updatedData['createBy'] !== null ? (int) $updatedData['createBy'] : null;
         $updatedData['updateBy'] = $updatedData['updateBy'] !== null ? (int) $updatedData['updateBy'] : null;
 
         // --- 17. Response Sukses ---
@@ -311,7 +311,7 @@
             ],
             "metadata" => [
                 "observationReferenceId" => $observationReferenceId,
-                "updated_at" => $updatedDate . ' GMT'
+                "updated_at" => $updatedDate 
             ],
             "data" => $updatedData
         ]);

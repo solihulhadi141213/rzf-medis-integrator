@@ -16,7 +16,7 @@
     require "../../_Config/RateLimiter.php";
 
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_api_key", 5, 60);
+    $Limiter->check("list_api_key");
 
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
         http_response_code(405);
@@ -88,7 +88,7 @@
             exit;
         }
 
-        $stmt = $Conn->prepare("SELECT id_api_key, api_name, api_description, client_id, expired_duration, datetime_creat, datetime_update, status FROM api_key ORDER BY id_api_key DESC");
+        $stmt = $Conn->prepare("SELECT id_api_key, api_name, api_description, client_id, expired_duration, datetime_create, datetime_update, status FROM api_key ORDER BY id_api_key DESC");
         $stmt->execute();
         $list = $stmt->fetchAll(PDO::FETCH_ASSOC);
 

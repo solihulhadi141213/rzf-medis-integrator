@@ -28,7 +28,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("delete_medication", 5, 60);
+    $Limiter->check("delete_medication");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
@@ -241,7 +241,7 @@
                         $response = curl_exec($ch);
                         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
                         $curlError = curl_error($ch);
-                        curl_close($ch);
+                        unset($ch);
 
                         if ($response === false) {
                             $satusehatMessage = 'Curl error: ' . $curlError;
@@ -311,7 +311,7 @@
                     "message" => $satusehatMessage,
                     "error_detail" => $satusehatErrorDetail
                 ],
-                "deleted_at" => $nowUtc . ' GMT'
+                "deleted_at" => $nowUtc 
             ]
         ]);
 

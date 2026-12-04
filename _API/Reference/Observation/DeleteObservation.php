@@ -28,7 +28,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("delete_observation_reference", 5, 60);
+    $Limiter->check("delete_observation_reference");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
@@ -146,7 +146,7 @@
             ],
             "metadata" => [
                 "observationReferenceId" => $observationReferenceId,
-                "deleted_at" => $nowUtc . ' GMT'
+                "deleted_at" => $nowUtc 
             ]
         ]);
 

@@ -30,7 +30,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_schedule", 10, 60);
+    $Limiter->check("list_schedule");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -187,16 +187,16 @@
                     s.timeFinish,
                     s.quotaAssurance,
                     s.quotaGeneral,
-                    s.creatBy,
+                    s.createBy,
                     ca.name AS createdName,
-                    s.creatAt,
+                    s.createAt,
                     s.updateBy,
                     ua.name AS updatedName,
                     s.updateAt
                 FROM schedule s
                 LEFT JOIN medical_personel mp ON s.medicalPersonelId = mp.medicalPersonelId
                 LEFT JOIN polyclinic p ON s.polyclinicId = p.polyclinicId
-                LEFT JOIN account ca ON s.creatBy = ca.accountId
+                LEFT JOIN account ca ON s.createBy = ca.accountId
                 LEFT JOIN account ua ON s.updateBy = ua.accountId
                 " . $where . "
                 ORDER BY 
@@ -217,7 +217,7 @@
             $row['polyclinicId'] = (int) $row['polyclinicId'];
             $row['quotaAssurance'] = $row['quotaAssurance'] !== null ? (int) $row['quotaAssurance'] : null;
             $row['quotaGeneral'] = $row['quotaGeneral'] !== null ? (int) $row['quotaGeneral'] : null;
-            $row['creatBy'] = $row['creatBy'] !== null ? (int) $row['creatBy'] : null;
+            $row['createBy'] = $row['createBy'] !== null ? (int) $row['createBy'] : null;
             $row['updateBy'] = $row['updateBy'] !== null ? (int) $row['updateBy'] : null;
 
             // Hapus null names
@@ -244,7 +244,7 @@
                     "polyclinicId" => $polyclinicId,
                     "dayName" => $dayName
                 ],
-                "retrieved_at" => $nowUtc . ' GMT'
+                "retrieved_at" => $nowUtc 
             ],
             "data" => $rows
         ]);

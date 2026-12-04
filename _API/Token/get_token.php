@@ -22,7 +22,7 @@
     $Limiter = new RateLimiter($Conn);
 
     // Maksimal 5 request setiap 60 detik
-    $Limiter->check("get_token",5,60);
+    $Limiter->check("get_token");
 
     // Validasi Method
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -39,7 +39,7 @@
 
     // Ambil Body JSON
     $raw     = file_get_contents("php://input");
-    $Tangkap = json_decode($raw,true);
+    $Tangkap = decodeApiRequestBody($raw);
 
     if(!is_array($Tangkap)){
         http_response_code(400);
@@ -122,7 +122,7 @@
 
         // Generate Token
         $token = bin2hex(random_bytes(32));
-        $datetime_creat = gmdate("Y-m-d H:i:s");
+        $datetime_create = gmdate("Y-m-d H:i:s");
         $datetime_expired = gmdate(
             "Y-m-d H:i:s T",
             time()+($ApiKey['expired_duration']*3600)
@@ -148,14 +148,14 @@
             (
                 id_api_key,
                 token,
-                datetime_creat,
+                datetime_create,
                 datetime_expired
             )
             VALUES
             (
                 :id_api_key,
                 :token,
-                :datetime_creat,
+                :datetime_create,
                 :datetime_expired
             )
         ");
@@ -163,7 +163,7 @@
         $stmt->execute([
             ':id_api_key'=>$ApiKey['id_api_key'],
             ':token'=>$token,
-            ':datetime_creat'=>$datetime_creat,
+            ':datetime_create'=>$datetime_create,
             ':datetime_expired'=>$datetime_expired
         ]);
 

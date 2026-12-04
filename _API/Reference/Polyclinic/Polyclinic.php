@@ -25,7 +25,7 @@ require "../../../_Config/RateLimiter.php";
 
 // --- 3. Rate Limiter ---
 $Limiter = new RateLimiter($Conn);
-$Limiter->check("list_polyclinic", 10, 60); // Maks 10 request per menit
+$Limiter->check("list_polyclinic"); // Maks 10 request per menit
 
 // --- 4. Validasi Method ---
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -225,7 +225,7 @@ try {
         ],
         "metadata" => [
             "total" => $total,
-            "retrieved_at" => $nowUtc . ' GMT'
+            "retrieved_at" => $nowUtc 
         ],
         "data" => $rows
     ]);

@@ -19,7 +19,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("get_province", 5, 60);
+    $Limiter->check("get_province");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {

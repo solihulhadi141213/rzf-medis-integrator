@@ -19,7 +19,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_credential", 5, 60);
+    $Limiter->check("list_credential");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {

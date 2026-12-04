@@ -31,7 +31,7 @@ require "../../../_Config/RateLimiter.php";
 
 // --- 3. Rate Limiter ---
 $Limiter = new RateLimiter($Conn);
-$Limiter->check("detail_observation_reference", 10, 60);
+$Limiter->check("detail_observation_reference");
 
 // --- 4. Validasi Method ---
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -160,14 +160,14 @@ try {
                 `o`.`allowSex`,
                 `o`.`allowAge`,
                 `o`.`status`,
-                `o`.`creatAt`,
+                `o`.`createAt`,
                 `o`.`updateAt`,
-                `o`.`creatBy`,
+                `o`.`createBy`,
                 `cAccount`.`name` AS `createdName`,
                 `o`.`updateBy`,
                 `uAccount`.`name` AS `updatedName`
             FROM `observation_reference` `o`
-            LEFT JOIN `account` `cAccount` ON `o`.`creatBy` = `cAccount`.`accountId`
+            LEFT JOIN `account` `cAccount` ON `o`.`createBy` = `cAccount`.`accountId`
             LEFT JOIN `account` `uAccount` ON `o`.`updateBy` = `uAccount`.`accountId`
             WHERE `o`.`observationReferenceId` = :id
             LIMIT 1";
@@ -190,7 +190,7 @@ try {
     $mainData['allowSex'] = (int) $mainData['allowSex'];
     $mainData['allowAge'] = (int) $mainData['allowAge'];
     $mainData['status'] = (int) $mainData['status'];
-    $mainData['creatBy'] = $mainData['creatBy'] !== null ? (int) $mainData['creatBy'] : null;
+    $mainData['createBy'] = $mainData['createBy'] !== null ? (int) $mainData['createBy'] : null;
     $mainData['updateBy'] = $mainData['updateBy'] !== null ? (int) $mainData['updateBy'] : null;
     if ($mainData['createdName'] === null) unset($mainData['createdName']);
     if ($mainData['updatedName'] === null) unset($mainData['updatedName']);
@@ -335,7 +335,7 @@ echo json_encode([
     ],
     "metadata" => [
         "observationReferenceId" => $observationReferenceId,
-        "retrieved_at" => $nowUtc . ' GMT'
+        "retrieved_at" => $nowUtc 
     ],
     "data" => [
         "observation_reference" => $mainData,

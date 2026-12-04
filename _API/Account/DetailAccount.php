@@ -19,7 +19,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("detail_account", 5, 60);
+    $Limiter->check("detail_account");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
