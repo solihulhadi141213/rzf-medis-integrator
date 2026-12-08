@@ -84,6 +84,55 @@ function installerImportSchema(PDO $connection): void
     }
 }
 
+// Ratakan kategori bertingkat dan turunkan kategori lengkap untuk setiap fitur.
+function installerFlattenServiceFeatures(array $entries, array $categoryPath = []): array
+{
+    $features = [];
+
+    foreach ($entries as $entry) {
+        if (!is_array($entry)) {
+            throw new RuntimeException('Data fitur pada DB/service_feature.json tidak valid.');
+        }
+
+        $currentPath = $categoryPath;
+        if (isset($entry['feature_category'])) {
+            if (!is_string($entry['feature_category']) || trim($entry['feature_category']) === '') {
+                throw new RuntimeException('feature_category pada DB/service_feature.json tidak valid.');
+            }
+            $category = trim($entry['feature_category']);
+            if ($currentPath === [] || end($currentPath) !== $category) {
+                $currentPath[] = $category;
+            }
+        }
+
+        if (array_key_exists('service_feature', $entry)) {
+            if (!is_array($entry['service_feature']) || $entry['service_feature'] === []) {
+                throw new RuntimeException('Kategori fitur pada DB/service_feature.json harus berisi daftar fitur.');
+            }
+            $features = array_merge($features, installerFlattenServiceFeatures($entry['service_feature'], $currentPath));
+            continue;
+        }
+
+        if (!isset($entry['feature_name'], $entry['feature_description'], $entry['endpoint'])
+            || !is_string($entry['feature_name'])
+            || trim($entry['feature_name']) === ''
+            || !is_string($entry['feature_description'])
+            || !is_string($entry['endpoint'])
+            || $currentPath === []
+        ) {
+            throw new RuntimeException('Data fitur pada DB/service_feature.json tidak lengkap atau tidak valid.');
+        }
+
+        $features[] = [
+            'feature_name' => trim($entry['feature_name']),
+            'feature_category' => implode(' ', $currentPath),
+            'feature_description' => trim($entry['feature_description']),
+        ];
+    }
+
+    return $features;
+}
+
 // Baca dan validasi daftar fitur standar yang disediakan bersama aplikasi.
 function installerReadServiceFeatures(): array
 {
@@ -104,23 +153,9 @@ function installerReadServiceFeatures(): array
         throw new RuntimeException('DB/service_feature.json harus berisi daftar fitur.');
     }
 
-    $featureIds = [];
-    foreach ($features as $feature) {
-        if (!is_array($feature)
-            || !isset($feature['id_service_feature'], $feature['feature_name'], $feature['feature_category'])
-            || !is_int($feature['id_service_feature'])
-            || $feature['id_service_feature'] < 1
-            || trim((string) $feature['feature_name']) === ''
-            || trim((string) $feature['feature_category']) === ''
-        ) {
-            throw new RuntimeException('Data fitur pada DB/service_feature.json tidak lengkap atau tidak valid.');
-        }
-
-        if (isset($featureIds[$feature['id_service_feature']])) {
-            throw new RuntimeException('id_service_feature pada DB/service_feature.json tidak boleh duplikat.');
-        }
-
-        $featureIds[$feature['id_service_feature']] = true;
+    $features = installerFlattenServiceFeatures($features);
+    if ($features === []) {
+        throw new RuntimeException('DB/service_feature.json harus berisi daftar fitur.');
     }
 
     return $features;
@@ -176,8 +211,8 @@ function installerCreateInitialAdmin(PDO $connection, string $name, string $emai
         $accountId = (int) $connection->lastInsertId();
 
         $featureStatement = $connection->prepare(
-            'INSERT INTO service_feature (id_service_feature, feature_name, feature_category, feature_description) ' .
-            'VALUES (:id_service_feature, :feature_name, :feature_category, :feature_description)'
+            'INSERT INTO service_feature (feature_name, feature_category, feature_description) ' .
+            'VALUES (:feature_name, :feature_category, :feature_description)'
         );
         $levelReferenceStatement = $connection->prepare(
             'INSERT INTO account_level_reference (id_account_level, id_service_feature) ' .
@@ -189,13 +224,12 @@ function installerCreateInitialAdmin(PDO $connection, string $name, string $emai
         );
 
         foreach ($features as $feature) {
-            $featureId = (int) $feature['id_service_feature'];
             $featureStatement->execute([
-                ':id_service_feature' => $featureId,
                 ':feature_name' => trim((string) $feature['feature_name']),
                 ':feature_category' => trim((string) $feature['feature_category']),
                 ':feature_description' => trim((string) ($feature['feature_description'] ?? '')),
             ]);
+            $featureId = (int) $connection->lastInsertId();
             $levelReferenceStatement->execute([
                 ':id_account_level' => $levelId,
                 ':id_service_feature' => $featureId,

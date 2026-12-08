@@ -1,352 +1,777 @@
 [
     {
-        "id_service_feature" : 1,
-        "feature_name"       : "Create Credential",
-        "feature_category"   : "Aplication Credential",
-        "feature_description": "Membuat API Key Baru",
-        "endpoint"           : "_API/ApiKey/CreateApiKey.php"
+        "feature_category": "Aplication Credential",
+        "service_feature" : [
+            {
+                "feature_name"       : "Create Credential",
+                "feature_description": "Membuat API Key Baru",
+                "endpoint"           : "_API/ApiKey/CreateApiKey.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Credential",
+                "feature_description": "Mengupdate API Key",
+                "endpoint"           : "_API/ApiKey/UpdateApiKey.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Credential",
+                "feature_description": "Menghapus API Key",
+                "endpoint"           : "_API/ApiKey/DeleteApiKey.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "List Credential",
+                "feature_category"   : "Aplication Credential",
+                "feature_description": "Menampilkan Daftar API Key",
+                "endpoint"           : "_API/ApiKey/ListApiKey.php",
+                "permission_access"  : true
+            }
+        ]
     },
     {
-        "id_service_feature" : 2,
-        "feature_name"       : "Update Credential",
-        "feature_category"   : "Aplication Credential",
-        "feature_description": "Mengupdate API Key",
-        "endpoint"           : "_API/ApiKey/UpdateApiKey.php"
+        "feature_category": "Account",
+        "service_feature" : [
+            {
+                "feature_name"       : "Detail Account",
+                "feature_description": "Menampilkan Detail Akun Pengguna",
+                "endpoint"           : "_API/Account/DetailAccount.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "List Account",
+                "feature_description": "Menampilkan Daftar Akun Pengguna",
+                "endpoint"           : "_API/Account/ListAccount.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Account",
+                "feature_description": "Membuat, Menambah Akun Pengguna Baru",
+                "endpoint"           : "_API/Account/CreateAccount.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Account",
+                "feature_description": "Mengupdate Akun Pengguna",
+                "endpoint"           : "_API/Account/UpdateAccount.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Password Account",
+                "feature_description": "Mengupdate Password Akun Pengguna",
+                "endpoint"           : "_API/Account/UpdatePasswordAccount.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Foto Account",
+                "feature_description": "Mengupdate Foto Akun Pengguna",
+                "endpoint"           : "_API/Account/UpdateFotoAccount.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Account Permission",
+                "feature_description": "Mengupdate Izin Akun Pengguna",
+                "endpoint"           : "_API/Account/UpdateAccountPermission.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Account Level",
+                "feature_description": "Mengupdate Level Akun Pengguna",
+                "endpoint"           : "_API/Account/UpdateAccountLevel.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Foto Account",
+                "feature_description": "Menghapus Foto Akun Pengguna",
+                "endpoint"           : "_API/Account/DeleteFotoAccount.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Account",
+                "feature_description": "Menghapus Akun Pengguna",
+                "endpoint"           : "_API/Account/DeleteAccount.php",
+                "permission_access"  : true
+            }
+        ]
     },
     {
-        "id_service_feature" : 3,
-        "feature_name"       : "Delete Credential",
-        "feature_category"   : "Aplication Credential",
-        "feature_description": "Menghapus API Key",
-        "endpoint"           : "_API/ApiKey/DeleteApiKey.php"
+        "feature_category": "Account Level",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Account Level",
+                "feature_description": "Menampilkan Daftar Level Akun",
+                "endpoint"           : "_API/AccountLevel/ListAccountLevel.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Account Level",
+                "feature_description": "Menampilkan Detail Level Akun",
+                "endpoint"           : "_API/AccountLevel/DetailAccountLevel.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Account Level",
+                "feature_description": "Membuat/menambah Level Akun Baru",
+                "endpoint"           : "_API/AccountLevel/CreateAccountLevel.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Account Level",
+                "feature_description": "Mengupdate Level Akun Pengguna",
+                "endpoint"           : "_API/AccountLevel/UpdateAccountLevel.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Account Level Reference",
+                "feature_description": "Mengupdate Referensi Ijin Akses Level Akun Pengguna",
+                "endpoint"           : "_API/AccountLevel/UpdateAccountLevelReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Account Level",
+                "feature_description": "Menghapus Level Akun Pengguna",
+                "endpoint"           : "_API/AccountLevel/DeleteAccountLevel.php",
+                "permission_access"  : true
+            }
+        ]
     },
     {
-        "id_service_feature" : 4,
-        "feature_name"       : "List Credential",
-        "feature_category"   : "Aplication Credential",
-        "feature_description": "Menampilkan Daftar API Key",
-        "endpoint"           : "_API/ApiKey/ListApiKey.php"
+        "feature_category": "Satusehat Credential",
+        "service_feature" : [
+            {
+                "feature_name"       : "Status Credential Satusehat",
+                "feature_description": "Mengetahui status koneksi dengan Satusehat API",
+                "endpoint"           : "_API/Satusehat/CredentialStatus.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Credential Satusehat",
+                "feature_description": "Menampilkan Detail Credential Satusehat",
+                "endpoint"           : "_API/Satusehat/DetailCredential.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "List Credential Satusehat",
+                "feature_description": "Menampilkan Data Credential Satusehat",
+                "endpoint"           : "_API/Satusehat/ListCredential.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Credential Satusehat",
+                "feature_description": "Membuat/menambah Data Credential Satusehat",
+                "endpoint"           : "_API/Satusehat/CreateCredential.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Credential Satusehat",
+                "feature_description": "Mengupdate Data Credential Satusehat",
+                "endpoint"           : "_API/Satusehat/UpdateCredential.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Credential Satusehat",
+                "feature_description": "Menghapus Data Credential Satusehat",
+                "endpoint"           : "_API/Satusehat/DeleteCredential.php",
+                "permission_access"  : true
+            }
+        ]
     },
     {
-        "id_service_feature" : 9,
-        "feature_name"       : "Detail Account",
-        "feature_category"   : "Account",
-        "feature_description": "Menampilkan Detail Akun Pengguna",
-        "endpoint"           : "_API/Account/DetailAccount.php"
+        "feature_category": "Reference",
+        "service_feature" : [
+            {
+                "feature_category": "Allergen",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Allergen",
+                        "feature_description": "Menampilkan Daftar Allergen",
+                        "endpoint"           : "_API/Reference/Allergen/Allergen.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Allergen",
+                        "feature_description": "Membuat/menambah Data Allergen",
+                        "endpoint"           : "_API/Reference/Allergen/CreateAllergen.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Allergen",
+                        "feature_description": "Mengupdate Data Allergen",
+                        "endpoint"           : "_API/Reference/Allergen/UpdateAllergen.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Allergen",
+                        "feature_description": "Menghapus Data Allergen",
+                        "endpoint"           : "_API/Reference/Allergen/DeleteAllergen.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "Province",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Province",
+                        "feature_description": "Menampilkan Daftar Provinsi",
+                        "endpoint"           : "_API/Reference/Region/Province/Province.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Province",
+                        "feature_description": "Membuat/menambah Data Provinsi",
+                        "endpoint"           : "_API/Reference/Region/Province/CreateProvince.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Province",
+                        "feature_description": "Mengupdate Data Provinsi",
+                        "endpoint"           : "_API/Reference/Region/Province/UpdateProvince.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Province",
+                        "feature_description": "Menghapus Data Provinsi",
+                        "endpoint"           : "_API/Reference/Region/Province/DeleteProvince.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "City",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List City",
+                        "feature_description": "Menampilkan Daftar Kota",
+                        "endpoint"           : "_API/Reference/Region/City/City.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create City",
+                        "feature_description": "Membuat/menambah Data Kota",
+                        "endpoint"           : "_API/Reference/Region/City/CreateCity.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update City",
+                        "feature_description": "Mengupdate Data Kota",
+                        "endpoint"           : "_API/Reference/Region/City/UpdateCity.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete City",
+                        "feature_description": "Menghapus Data Kota",
+                        "endpoint"           : "_API/Reference/Region/City/DeleteCity.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "District",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List District",
+                        "feature_description": "Menampilkan Daftar Kecamatan",
+                        "endpoint"           : "_API/Reference/Region/District/District.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create District",
+                        "feature_description": "Membuat/menambah Data Kecamatan",
+                        "endpoint"           : "_API/Reference/Region/District/CreateDistrict.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update District",
+                        "feature_description": "Mengupdate Data Kecamatan",
+                        "endpoint"           : "_API/Reference/Region/District/UpdateDistrict.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete District",
+                        "feature_description": "Menghapus Data Kecamatan",
+                        "endpoint"           : "_API/Reference/Region/District/DeleteDistrict.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "Vilage",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Vilage",
+                        "feature_description": "Menampilkan Daftar Kelurahan",
+                        "endpoint"           : "_API/Reference/Region/Vilage/Vilage.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Vilage",
+                        "feature_description": "Membuat/menambah Data Kelurahan",
+                        "endpoint"           : "_API/Reference/Region/Vilage/CreateVilage.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Vilage",
+                        "feature_description": "Mengupdate Data Kelurahan",
+                        "endpoint"           : "_API/Reference/Region/Vilage/UpdateVilage.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Vilage",
+                        "feature_description": "Menghapus Data Kelurahan",
+                        "endpoint"           : "_API/Reference/Region/Vilage/DeleteVilage.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "Body Site",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Body Site",
+                        "feature_description": "Menampilkan Daftar Referensi Lokasi Tubuh",
+                        "endpoint"           : "_API/Reference/BodySite/BodySite.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Body Site",
+                        "feature_description": "Menambahkan Data Referensi Lokasi Tubuh",
+                        "endpoint"           : "_API/Reference/BodySite/CreateBodySite.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Body Site",
+                        "feature_description": "Mengupdate Daftar Referensi Lokasi Tubuh",
+                        "endpoint"           : "_API/Reference/BodySite/UpdateBodySite.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Body Site",
+                        "feature_description": "Menghapus Data Referensi Lokasi Tubuh",
+                        "endpoint"           : "_API/Reference/BodySite/DeleteBodySite.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "ICD",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List ICD",
+                        "feature_description": "Menampilkan Daftar ICD",
+                        "endpoint"           : "_API/Reference/ICD/icd.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create ICD",
+                        "feature_description": "Membuat/menambah Data ICD",
+                        "endpoint"           : "_API/Reference/ICD/CreateICD.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update ICD",
+                        "feature_description": "Mengupdate Data ICD",
+                        "endpoint"           : "_API/Reference/ICD/UpdateICD.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete ICD",
+                        "feature_description": "Menghapus Data ICD",
+                        "endpoint"           : "_API/Reference/ICD/DeleteICD.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "Medical Personel",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "Search Medical Personel By NIK",
+                        "feature_description": "Pencarian Nakes Berdasarkan NIK dari Resource Satusehat",
+                        "endpoint"           : "_API/Reference/MedicalPersonel/SearchMedicalPersonelByNIK.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "List Medical Personel",
+                        "feature_description": "Menampilkan List Daftar Nakes Dari Database",
+                        "endpoint"           : "_API/Reference/MedicalPersonel/MedicalPersonel.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Medical Personel",
+                        "feature_description": "Menambah (Insert) Data Nakes Baru",
+                        "endpoint"           : "_API/Reference/MedicalPersonel/CreateMedicalPersonel.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Medical Personel",
+                        "feature_description": "Mengubah (Update) Data Nakes Baru",
+                        "endpoint"           : "_API/Reference/MedicalPersonel/UpdateMedicalPersonel.php",
+                        "permission_access"  : true
+                    },
+                     {
+                        "feature_name"       : "Update Medical Personel Photo",
+                        "feature_description": "Mengubah Foto Data Nakes",
+                        "endpoint"           : "_API/Reference/MedicalPersonel/UpdateMedicalPersonelPhoto.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Medical Personel",
+                        "feature_description": "Menghapus Data Nakes",
+                        "endpoint"           : "_API/Reference/MedicalPersonel/DeleteMedicalPersonel.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "Polyclinic",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Polyclinic",
+                        "feature_description": "Menampilkan List Daftar Poliklinik Dari Database",
+                        "endpoint"           : "_API/Reference/Polyclinic/Polyclinic.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Polyclinic",
+                        "feature_description": "Menambah (Insert) Data Polyclinic Baru",
+                        "endpoint"           : "_API/Reference/Polyclinic/CreatePolyclinic.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Polyclinic",
+                        "feature_description": "Mengubah (Update) Data Polyclinic Baru",
+                        "endpoint"           : "_API/Reference/Polyclinic/UpdatePolyclinic.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Polyclinic",
+                        "feature_description": "Menghapus Data Poliklinik",
+                        "endpoint"           : "_API/Reference/Polyclinic/DeletePolyclinic.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "Procedure ",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Procedure Reference",
+                        "feature_description": "Menampilkan List Daftar Referensi Procedure Dari Database",
+                        "endpoint"           : "_API/Reference/Procedure/ProcedureReference.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Procedure Reference",
+                        "feature_description": "Menambah (Insert) Data Referensi Procedure Baru",
+                        "endpoint"           : "_API/Reference/Procedure/CreateProcedureReference.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Procedure Reference",
+                        "feature_description": "Mengubah (Update) Data Referensi Procedure Baru",
+                        "endpoint"           : "_API/Reference/Procedure/UpdateProcedureReference.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Procedure Reference",
+                        "feature_description": "Menghapus Data Referensi Procedure",
+                        "endpoint"           : "_API/Reference/Procedure/DeleteProcedureReference.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "Observation",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Observation Reference",
+                        "feature_description": "Menampilkan List Daftar Referensi Observation Dari Database",
+                        "endpoint"           : "_API/Reference/Observation/Observation.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Detail Observation Reference",
+                        "feature_description": "Menampilkan Detail Referensi Observation Dari Database",
+                        "endpoint"           : "_API/Reference/Observation/DetailObservation.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Observation Reference",
+                        "feature_description": "Menambah (Insert) Data Referensi Observation Baru",
+                        "endpoint"           : "_API/Reference/Observation/CreateObservation.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Observation Reference",
+                        "feature_description": "Mengubah (Update) Data Referensi Observation Baru",
+                        "endpoint"           : "_API/Reference/Observation/UpdateObservation.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Observation Reference",
+                        "feature_description": "Menghapus Data Referensi Observation",
+                        "endpoint"           : "_API/Reference/Observation/DeleteObservation.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_category": "Age Group",
+                        "service_feature" : [
+                            {
+                                "feature_name"       : "List Age Group Reference",
+                                "feature_description": "Menampilkan List Daftar Referensi Age Group Dari Database",
+                                "endpoint"           : "_API/Reference/Observation/AgeGroup/AgeGroup.php",
+                                "permission_access"  : true
+                            },
+                            {
+                                "feature_name"       : "Create Age Group Reference",
+                                "feature_description": "Menambah (Insert) Data Referensi Age Group Baru",
+                                "endpoint"           : "_API/Reference/Observation/AgeGroup/CreateAgeGroup.php",
+                                "permission_access"  : true
+                            },
+                            {
+                                "feature_name"       : "Update Age Group Reference",
+                                "feature_description": "Mengubah (Update) Data Referensi Age Group Baru",
+                                "endpoint"           : "_API/Reference/Observation/AgeGroup/UpdateAgeGroup.php",
+                                "permission_access"  : true
+                            },
+                            {
+                                "feature_name"       : "Delete Age Group Reference",
+                                "feature_description": "Menghapus Data Referensi Age Group",
+                                "endpoint"           : "_API/Reference/Observation/AgeGroup/DeleteAgeGroup.php",
+                                "permission_access"  : true
+                            }
+                        ]
+                    },
+                    {
+                        "feature_category": "Coded",
+                        "service_feature" : [
+                            {
+                                "feature_name"       : "List Coded Reference",
+                                "feature_description": "Menampilkan List Daftar Referensi Coded Dari Database",
+                                "endpoint"           : "_API/Reference/Observation/Coded/AgeGroup.php",
+                                "permission_access"  : true
+                            },
+                            {
+                                "feature_name"       : "Create Coded Reference",
+                                "feature_description": "Menambah (Insert) Data Referensi Coded Baru",
+                                "endpoint"           : "_API/Reference/Observation/Coded/CreateCoded.php",
+                                "permission_access"  : true
+                            },
+                            {
+                                "feature_name"       : "Update Coded Reference",
+                                "feature_description": "Mengubah (Update) Data Referensi Coded Baru",
+                                "endpoint"           : "_API/Reference/Observation/Coded/UpdateCoded.php",
+                                "permission_access"  : true
+                            },
+                            {
+                                "feature_name"       : "Delete Coded Reference",
+                                "feature_description": "Menghapus Data Referensi Coded",
+                                "endpoint"           : "_API/Reference/Observation/Coded/DeleteCoded.php",
+                                "permission_access"  : true
+                            }
+                        ]
+                    },
+                    {
+                        "feature_category": "Range",
+                        "service_feature" : [
+                            {
+                                "feature_name"       : "List Range Reference",
+                                "feature_description": "Menampilkan List Daftar Referensi Range Dari Database",
+                                "endpoint"           : "_API/Reference/Observation/Range/ListRange.php",
+                                "permission_access"  : true
+                            },
+                            {
+                                "feature_name"       : "Create Range Reference",
+                                "feature_description": "Menambah (Insert) Data Referensi Range Baru",
+                                "endpoint"           : "_API/Reference/Observation/Range/CreateRange.php",
+                                "permission_access"  : true
+                            },
+                            {
+                                "feature_name"       : "Update Range Reference",
+                                "feature_description": "Mengubah (Update) Data Referensi Range Baru",
+                                "endpoint"           : "_API/Reference/Observation/Range/UpdateRange.php",
+                                "permission_access"  : true
+                            },
+                            {
+                                "feature_name"       : "Delete Range Reference",
+                                "feature_description": "Menghapus Data Referensi Range",
+                                "endpoint"           : "_API/Reference/Observation/Range/DeleteRange.php",
+                                "permission_access"  : true
+                            }
+                        ]
+                    }
+
+                ]
+            },
+            {
+                "feature_category": "Unit",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Unit Reference",
+                        "feature_description": "Menampilkan List Daftar Referensi Unit Dari Database",
+                        "endpoint"           : "_API/Reference/Unit/Unit.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Unit Reference",
+                        "feature_description": "Menambah (Insert) Data Referensi Unit Baru",
+                        "endpoint"           : "_API/Reference/Unit/CreateUnit.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Unit Reference",
+                        "feature_description": "Mengubah (Update) Data Referensi Unit Baru",
+                        "endpoint"           : "_API/Reference/Unit/UpdateUnit.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Unit Reference",
+                        "feature_description": "Menghapus Data Referensi Unit",
+                        "endpoint"           : "_API/Reference/Unit/DeleteUnit.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "Episode Of Care",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Episode Of Care Reference",
+                        "feature_description": "Menampilkan List Daftar Referensi Episode Of Care Dari Database",
+                        "endpoint"           : "_API/Reference/EpisodeOfCare/EpisodeOfCareReference.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Episode Of Care Reference",
+                        "feature_description": "Menambah (Insert) Data Referensi Episode Of Care Baru",
+                        "endpoint"           : "_API/Reference/EpisodeOfCare/CreateEpisodeOfCareReference.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Episode Of Care Reference",
+                        "feature_description": "Mengubah (Update) Data Referensi Episode Of Care Baru",
+                        "endpoint"           : "_API/Reference/EpisodeOfCare/UpdateEpisodeOfCareReference.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Episode Of Care Reference",
+                        "feature_description": "Menghapus Data Referensi Episode Of Care",
+                        "endpoint"           : "_API/Reference/EpisodeOfCare/DeleteEpisodeOfCareReference.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "Medication Form",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Medication Form",
+                        "feature_description": "Menampilkan List Daftar Referensi Medication Form Dari Database",
+                        "endpoint"           : "_API/Reference/MedicationForm/MedicationForm.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Medication Form",
+                        "feature_description": "Menambah (Insert) Data Referensi Medication Form Baru",
+                        "endpoint"           : "_API/Reference/MedicationForm/CreateMedicationForm.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Medication Form",
+                        "feature_description": "Mengubah (Update) Data Referensi Medication Form Baru",
+                        "endpoint"           : "_API/Reference/MedicationForm/UpdateMedicationForm.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Medication Form",
+                        "feature_description": "Menghapus Data Referensi Medication Form",
+                        "endpoint"           : "_API/Reference/MedicationForm/DeleteMedicationForm.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "Medication Denominator",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Medication Denominator",
+                        "feature_description": "Menampilkan List Daftar Referensi Medication Denominator Dari Database",
+                        "endpoint"           : "_API/Reference/MedicationDenominator/MedicationDenominator.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Medication Denominator",
+                        "feature_description": "Menambah (Insert) Data Referensi Medication Denominator Baru",
+                        "endpoint"           : "_API/Reference/MedicationDenominator/CreateMedicationDenominator.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Medication Denominator",
+                        "feature_description": "Mengubah (Update) Data Referensi Medication Denominator Baru",
+                        "endpoint"           : "_API/Reference/MedicationDenominator/UpdateMedicationDenominator.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Medication Denominator",
+                        "feature_description": "Menghapus Data Referensi Medication Denominator",
+                        "endpoint"           : "_API/Reference/MedicationDenominator/DeleteMedicationDenominator.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "Medication Numerator",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Medication Numerator",
+                        "feature_description": "Menampilkan List Daftar Referensi Medication Numerator Dari Database",
+                        "endpoint"           : "_API/Reference/MedicationNumerator/MedicationNumerator.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Medication Numerator",
+                        "feature_description": "Menambah (Insert) Data Referensi Medication Numerator Baru",
+                        "endpoint"           : "_API/Reference/MedicationNumerator/CreateMedicationNumerator.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Medication Numerator",
+                        "feature_description": "Mengubah (Update) Data Referensi Medication Numerator Baru",
+                        "endpoint"           : "_API/Reference/MedicationNumerator/UpdateMedicationNumerator.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Medication Numerator",
+                        "feature_description": "Menghapus Data Referensi Medication Numerator",
+                        "endpoint"           : "_API/Reference/MedicationNumerator/DeleteMedicationNumerator.php",
+                        "permission_access"  : true
+                    }
+                ]
+            }
+        ]
     },
     {
-        "id_service_feature" : 10,
-        "feature_name"       : "List Account",
-        "feature_category"   : "Account",
-        "feature_description": "Menampilkan Daftar Akun Pengguna",
-        "endpoint"           : "_API/Account/ListAccount.php"
-    },
-    {
-        "id_service_feature" : 11,
-        "feature_name"       : "Create Account",
-        "feature_category"   : "Account",
-        "feature_description": "Membuat, Menambah Akun Pengguna Baru",
-        "endpoint"           : "_API/Account/CreateAccount.php"
-    },
-    {
-        "id_service_feature" : 12,
-        "feature_name"       : "Update Account",
-        "feature_category"   : "Account",
-        "feature_description": "Mengupdate Akun Pengguna",
-        "endpoint"           : "_API/Account/UpdateAccount.php"
-    },
-    {
-        "id_service_feature" : 13,
-        "feature_name"       : "Update Password Account",
-        "feature_category"   : "Account",
-        "feature_description": "Mengupdate Password Akun Pengguna",
-        "endpoint"           : "_API/Account/UpdatePasswordAccount.php"
-    },
-    {
-        "id_service_feature" : 14,
-        "feature_name"       : "Update Foto Account",
-        "feature_category"   : "Account",
-        "feature_description": "Mengupdate Foto Akun Pengguna",
-        "endpoint"           : "_API/Account/UpdateFotoAccount.php"
-    },
-    {
-        "id_service_feature" : 15,
-        "feature_name"       : "Update Account Permission",
-        "feature_category"   : "Account",
-        "feature_description": "Mengupdate Izin Akun Pengguna",
-        "endpoint"           : "_API/Account/UpdateAccountPermission.php"
-    },
-    {
-        "id_service_feature" : 16,
-        "feature_name"       : "Update Account Level",
-        "feature_category"   : "Account",
-        "feature_description": "Mengupdate Level Akun Pengguna",
-        "endpoint"           : "_API/Account/UpdateAccountLevel.php"
-    },
-    {
-        "id_service_feature" : 17,
-        "feature_name"       : "Delete Foto Account",
-        "feature_category"   : "Account",
-        "feature_description": "Menghapus Foto Akun Pengguna",
-        "endpoint"           : "_API/Account/DeleteFotoAccount.php"
-    },
-    {
-        "id_service_feature" : 18,
-        "feature_name"       : "Delete Account",
-        "feature_category"   : "Account",
-        "feature_description": "Menghapus Akun Pengguna",
-        "endpoint"           : "_API/Account/DeleteAccount.php"
-    },
-    {
-        "id_service_feature" : 19,
-        "feature_name"       : "List Account Level",
-        "feature_category"   : "Account Level",
-        "feature_description": "Menampilkan Daftar Level Akun",
-        "endpoint"           : "_API/AccountLevel/ListAccountLevel.php"
-    },
-    {
-        "id_service_feature" : 19,
-        "feature_name"       : "Detail Account Level",
-        "feature_category"   : "Account Level",
-        "feature_description": "Menampilkan Detail Level Akun",
-        "endpoint"           : "_API/AccountLevel/DetailAccountLevel.php"
-    },
-    {
-        "id_service_feature" : 20,
-        "feature_name"       : "Create Account Level",
-        "feature_category"   : "Account Level",
-        "feature_description": "Membuat/menambah Level Akun Baru",
-        "endpoint"           : "_API/AccountLevel/CreateAccountLevel.php"
-    },
-    {
-        "id_service_feature" : 21,
-        "feature_name"       : "Update Account Level",
-        "feature_category"   : "Account Level",
-        "feature_description": "Mengupdate Level Akun Pengguna",
-        "endpoint"           : "_API/AccountLevel/UpdateAccountLevel.php"
-    },
-    {
-        "id_service_feature" : 22,
-        "feature_name"       : "Update Account Level Reference",
-        "feature_category"   : "Account Level",
-        "feature_description": "Mengupdate Referensi Ijin Akses Level Akun Pengguna",
-        "endpoint"           : "_API/AccountLevel/UpdateAccountLevelReference.php"
-    },
-    {
-        "id_service_feature" : 23,
-        "feature_name"       : "Delete Account Level",
-        "feature_category"   : "Account Level",
-        "feature_description": "Menghapus Level Akun Pengguna",
-        "endpoint"           : "_API/AccountLevel/DeleteAccountLevel.php"
-    },
-    {
-        "id_service_feature" : 24,
-        "feature_name"       : "Status Credential Satusehat",
-        "feature_category"   : "Satusehat Credential",
-        "feature_description": "Mengetahui status koneksi dengan Satusehat API"
-    },
-    {
-        "id_service_feature" : 25,
-        "feature_name"       : "Detail Credential Satusehat",
-        "feature_category"   : "Satusehat Credential",
-        "feature_description": "Menampilkan Detail Credential Satusehat"
-    },
-    {
-        "id_service_feature" : 26,
-        "feature_name"       : "List Credential Satusehat",
-        "feature_category"   : "Satusehat Credential",
-        "feature_description": "Menampilkan Data Credential Satusehat"
-    },
-    {
-        "id_service_feature" : 27,
-        "feature_name"       : "Create Credential Satusehat",
-        "feature_category"   : "Satusehat Credential",
-        "feature_description": "Membuat/menambah Data Credential Satusehat"
-    },
-     {
-        "id_service_feature" : 28,
-        "feature_name"       : "Update Credential Satusehat",
-        "feature_category"   : "Satusehat Credential",
-        "feature_description": "Mengupdate Data Credential Satusehat"
-    },
-    {
-        "id_service_feature" : 29,
-        "feature_name"       : "Delete Credential Satusehat",
-        "feature_category"   : "Satusehat Credential",
-        "feature_description": "Menghapus Data Credential Satusehat"
-    },
-    {
-        "id_service_feature" : 30,
-        "feature_name"       : "List Allergen",
-        "feature_category"   : "Reference Allergen",
-        "feature_description": "Menampilkan Daftar Allergen"
-    },
-    {
-        "id_service_feature" : 31,
-        "feature_name"       : "Create Allergen",
-        "feature_category"   : "Reference Allergen",
-        "feature_description": "Membuat/menambah Data Allergen"
-    },
-    {
-        "id_service_feature" : 32,
-        "feature_name"       : "Update Allergen",
-        "feature_category"   : "Reference Allergen",
-        "feature_description": "Mengupdate Data Allergen"
-    },
-    {
-        "id_service_feature" : 33,
-        "feature_name"       : "Delete Allergen",
-        "feature_category"   : "Reference Allergen",
-        "feature_description": "Menghapus Data Allergen"
-    },
-    {
-        "id_service_feature" : 34,
-        "feature_name"       : "List Province",
-        "feature_category"   : "Reference Province",
-        "feature_description": "Menampilkan Daftar Provinsi"
-    },
-    {
-        "id_service_feature" : 35,
-        "feature_name"       : "Create Province",
-        "feature_category"   : "Reference Province",
-        "feature_description": "Membuat/menambah Data Provinsi"
-    },
-    {
-        "id_service_feature" : 36,
-        "feature_name"       : "Update Province",
-        "feature_category"   : "Reference Province",
-        "feature_description": "Mengupdate Data Provinsi"
-    },
-    {
-        "id_service_feature" : 37,
-        "feature_name"       : "Delete Province",
-        "feature_category"   : "Reference Province",
-        "feature_description": "Menghapus Data Provinsi"
-    },
-    {
-        "id_service_feature" : 38,
-        "feature_name"       : "List City",
-        "feature_category"   : "Reference City",
-        "feature_description": "Menampilkan Daftar Kota"
-    },
-    {
-        "id_service_feature" : 39,
-        "feature_name"       : "Create City",
-        "feature_category"   : "Reference City",
-        "feature_description": "Membuat/menambah Data Kota"
-    },
-    {
-        "id_service_feature" : 40,
-        "feature_name"       : "Update City",
-        "feature_category"   : "Reference City",
-        "feature_description": "Mengupdate Data Kota"
-    },
-    {
-        "id_service_feature" : 41,
-        "feature_name"       : "Delete City",
-        "feature_category"   : "Reference City",
-        "feature_description": "Menghapus Data Kota"
-    },
-    {
-        "id_service_feature" : 42,
-        "feature_name"       : "List District",
-        "feature_category"   : "Reference District",
-        "feature_description": "Menampilkan Daftar Kecamatan"
-    },
-    {
-        "id_service_feature" : 43,
-        "feature_name"       : "Create District",
-        "feature_category"   : "Reference District",
-        "feature_description": "Membuat/menambah Data Kecamatan"
-    },
-    {
-        "id_service_feature" : 44,
-        "feature_name"       : "Update District",
-        "feature_category"   : "Reference District",
-        "feature_description": "Mengupdate Data Kecamatan"
-    },
-    {
-        "id_service_feature" : 45,
-        "feature_name"       : "Delete District",
-        "feature_category"   : "Reference District",
-        "feature_description": "Menghapus Data Kecamatan"
-    },
-    {
-        "id_service_feature" : 46,
-        "feature_name"       : "List Vilage",
-        "feature_category"   : "Reference Vilage",
-        "feature_description": "Menampilkan Daftar Kelurahan"
-    },
-    {
-        "id_service_feature" : 47,
-        "feature_name"       : "Create Vilage",
-        "feature_category"   : "Reference Vilage",
-        "feature_description": "Membuat/menambah Data Kelurahan"
-    },
-    {
-        "id_service_feature" : 48,
-        "feature_name"       : "Update Vilage",
-        "feature_category"   : "Reference Vilage",
-        "feature_description": "Mengupdate Data Kelurahan"
-    },
-    {
-        "id_service_feature" : 49,
-        "feature_name"       : "Delete Vilage",
-        "feature_category"   : "Reference Vilage",
-        "feature_description": "Menghapus Data Kelurahan"
-    },
-    {
-        "id_service_feature" : 50,
-        "feature_name"       : "List Body Site",
-        "feature_category"   : "Reference Body Site",
-        "feature_description": "Menampilkan Daftar Referensi Lokasi Tubuh"
-    },
-    {
-        "id_service_feature" : 51,
-        "feature_name"       : "Create Body Site",
-        "feature_category"   : "Reference Body Site",
-        "feature_description": "Menambahkan Data Referensi Lokasi Tubuh"
-    },
-    {
-        "id_service_feature" : 52,
-        "feature_name"       : "Update Body Site",
-        "feature_category"   : "Reference Body Site",
-        "feature_description": "Mengupdate Daftar Referensi Lokasi Tubuh"
-    },
-    {
-        "id_service_feature" : 53,
-        "feature_name"       : "Delete Body Site",
-        "feature_category"   : "Reference Body Site",
-        "feature_description": "Menghapus Data Referensi Lokasi Tubuh"
-    },
-    {
-        "id_service_feature" : 54,
-        "feature_name"       : "List ICD",
-        "feature_category"   : "Reference ICD",
-        "feature_description": "Menampilkan Daftar ICD"
-    },
-    {
-        "id_service_feature" : 55,
-        "feature_name"       : "Create ICD",
-        "feature_category"   : "Reference ICD",
-        "feature_description": "Membuat/menambah Data ICD"
-    },
-    {
-        "id_service_feature" : 56,
-        "feature_name"       : "Update ICD",
-        "feature_category"   : "Reference ICD",
-        "feature_description": "Mengupdate Data ICD"
-    },
-    {
-        "id_service_feature" : 57,
-        "feature_name"       : "Delete ICD",
-        "feature_category"   : "Reference ICD",
-        "feature_description": "Menghapus Data ICD"
-    },
-    {
-        "id_service_feature" : 58,
-        "feature_name"       : "Search Medical Personel By NIK",
-        "feature_category"   : "Reference Medical Personel",
-        "feature_description": "Pencarian Nakes Berdasarkan NIK dari Resource Satusehat"
+        "feature_category": "Proxy",
+        "service_feature" : [
+            {
+                "feature_name"       : "Account Image",
+                "feature_description": "Menampilkan Image Pengguna",
+                "endpoint"           : "_Proxy/ImageProxy/AccountImage.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Medical Personel Image",
+                "feature_description": "Menampilkan Image Nakes",
+                "endpoint"           : "_Proxy/ImageProxy/MedicalPersonelImage.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Patient Image",
+                "feature_description": "Menampilkan Image Pasien",
+                "endpoint"           : "_Proxy/ImageProxy/PatientImage.php",
+                "permission_access"  : true
+            }
+        ]
     }
 ]

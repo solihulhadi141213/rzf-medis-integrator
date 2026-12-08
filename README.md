@@ -137,6 +137,10 @@ Beberapa endpoint API yang tersedia di folder `_API`:
 - `_API/Reference/BodySite/bodysite.php`: referensi body site.
 - `_API/Reference/ICD/icd.php`: referensi ICD.
 - `_API/Reference/Region/Province.php`: referensi provinsi.
+- `_API/Reference/Region/Province/CreateProvince.php`: menambahkan provinsi dengan validasi nama dan kode BPS unik.
+- `_API/Reference/Region/Province/UpdateProvince.php`: memperbarui provinsi berdasarkan `provinceId` dengan validasi nama dan kode BPS unik.
+- `_API/Reference/Region/Province/DeleteProvince.php`: menghapus provinsi berdasarkan `provinceId`.
+- `_API/Reference/Observation/AgeGroup/AgeGroup.php`: menampilkan daftar age group pada `observation_reference_age` berdasarkan `observationReferenceId`.
 - `_API/Reference/Region/City.php`: referensi kabupaten/kota.
 - `_API/Reference/Region/District.php`: referensi kecamatan.
 - `_API/Reference/Region/Vilage.php`: referensi desa.
