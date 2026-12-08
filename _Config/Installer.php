@@ -127,16 +127,20 @@ function installerReadServiceFeatures(): array
 }
 
 // Buat level Admin serta akun administrator pertama pada database baru.
-function installerCreateInitialAdmin(PDO $connection, string $name, string $email, string $password): void
+function installerCreateInitialAdmin(PDO $connection, string $name, string $email, string $password, string $phone = ''): void
 {
     $name = trim($name);
     $email = trim($email);
+    $phone = trim($phone);
 
     if ($name === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
         throw new InvalidArgumentException('Nama administrator dan alamat email yang valid wajib diisi.');
     }
     if (mb_strlen($password) < 12) {
         throw new InvalidArgumentException('Password administrator minimal 12 karakter.');
+    }
+    if (mb_strlen($phone) > 15) {
+        throw new InvalidArgumentException('Nomor telepon administrator maksimal 15 karakter.');
     }
 
     $features = installerReadServiceFeatures();
@@ -158,13 +162,14 @@ function installerCreateInitialAdmin(PDO $connection, string $name, string $emai
         $levelId = (int) $connection->lastInsertId();
 
         $accountStatement = $connection->prepare(
-            "INSERT INTO account (id_account_level, name, email, password, status, createdDate)\n" .
-            "VALUES (:level_id, :name, :email, :password, '1', :created_date)"
+            "INSERT INTO account (id_account_level, name, email, phone, password, status, createdDate)\n" .
+            "VALUES (:level_id, :name, :email, :phone, :password, '1', :created_date)"
         );
         $accountStatement->execute([
             ':level_id' => $levelId,
             ':name' => $name,
             ':email' => $email,
+            ':phone' => $phone !== '' ? $phone : null,
             ':password' => password_hash($password, PASSWORD_DEFAULT),
             ':created_date' => gmdate('Y-m-d H:i:s'),
         ]);
@@ -280,6 +285,7 @@ function installerRun(array $formData): void
     $currentEnvironment = installerReadEnvironmentFile();
     $name = trim((string) ($formData['admin_name'] ?? ''));
     $email = trim((string) ($formData['admin_email'] ?? ''));
+    $phone = trim((string) ($formData['admin_phone'] ?? ''));
     $password = (string) ($formData['admin_password'] ?? '');
     $confirmPassword = (string) ($formData['admin_password_confirm'] ?? '');
     $host = trim((string) ($formData['db_host'] ?? $currentEnvironment['DB_HOST'] ?? ''));
@@ -364,7 +370,7 @@ function installerRun(array $formData): void
         installerImportSchema($connection);
     }
 
-    installerCreateInitialAdmin($connection, $name, $email, $password);
+    installerCreateInitialAdmin($connection, $name, $email, $password, $phone);
 }
 
 // Hitung jumlah kredensial api_key yang terdaftar saat ini.

@@ -1,4 +1,4 @@
-# RZF Medis Integrator
+# RZF Medis Integrator v1.0
 
 Backend API untuk integrasi Sistem Informasi Manajemen Rumah Sakit (SIMRS), Klinik, dan Puskesmas dengan Platform SATUSEHAT Kementerian Kesehatan Republik Indonesia.
 
@@ -99,6 +99,7 @@ Proxy digunakan agar file tidak diakses secara langsung dari folder storage.
 - Installation Wizard: menyiapkan `.env`, database, skema, level Admin, dan akun administrator awal.
 - API Key Setup pada `index.php`: formulir penambahan kredensial `api_key` awal yang hanya aktif ketika tabel `api_key` masih kosong (maksimal 1 kali dari halaman awal) dengan proteksi CSRF, verifikasi akun Administrator, hashing `client_key`, dan pencatatan waktu UTC.
 - Halaman utama menampilkan dokumentasi lokal dari `README.md`.
+- Dashboard `index.php` menyediakan status `APP_ENV`, navigasi section dengan outline pada section aktif, pengaturan awal API Key dan akun administrator, tautan Postman, serta README dalam mode preview dan Markdown; gaya dan interaksi halaman dimuat dari `assets/css/style.css` dan `assets/js/main.js`.
 - Helper Validation: sanitasi input dan validasi data request.
 - Permission Access: memastikan akun hanya mengakses fitur yang diizinkan.
 - Pengelolaan API Key memerlukan izin fitur `Create Credential`, `List Credential`, `Update Credential`, atau `Delete Credential` sesuai endpoint, berdasarkan data `account_permission`.
@@ -325,7 +326,7 @@ Perintah ini memasang Dotenv untuk membaca konfigurasi lokal dan Parsedown untuk
 
 Buka alamat project pada browser. Jika konfigurasi atau instalasi belum siap, halaman utama menampilkan tautan **Installation Wizard**. Isi URL aplikasi, koneksi database, batas rate limit, serta nama, email, dan password administrator awal.
 
-Wizard membuat `.env`, membuat database yang ditentukan pada `DB_NAME`, mengimpor `DB/schema.sql` hanya pada database kosong, lalu membuat level `Admin` dan akun administrator. Wizard memuat daftar fitur dari `DB/service_feature.json`, menghubungkan semua fitur ke level tersebut melalui `account_level_reference`, dan memberikan semua izin fitur itu kepada akun awal melalui `account_permission`. Pengguna database harus memiliki izin `CREATE DATABASE`, `CREATE TABLE`, `ALTER`, `SELECT`, dan `INSERT`. Password administrator minimal 12 karakter. Wizard tidak membuat pengaturan profil fasilitas.
+Wizard membuat `.env`, membuat database yang ditentukan pada `DB_NAME`, mengimpor `DB/schema.sql` hanya pada database kosong, lalu membuat level `Admin` dan akun administrator. Wizard memuat daftar fitur dari `DB/service_feature.json`, menghubungkan semua fitur ke level tersebut melalui `account_level_reference`, dan memberikan semua izin fitur itu kepada akun awal melalui `account_permission`. Pengguna database harus memiliki izin `CREATE DATABASE`, `CREATE TABLE`, `ALTER`, `SELECT`, dan `INSERT`. Password administrator minimal 12 karakter, dan nomor telepon bersifat opsional (maksimal 15 karakter). Wizard tidak membuat pengaturan profil fasilitas.
 
 Setelah instalasi selesai dan akun administrator tersedia, halaman utama `index.php` memeriksa apakah tabel `api_key` sudah memiliki kredensial. Jika belum ada kredensial, sistem menampilkan bagian **Kredensial API Key Awal** (`#api-key`) untuk menambahkan 1 kredensial awal (`client_key` minimal 8 karakter dan di-hash dengan `password_hash`, wajib diverifikasi email dan password Administrator aktif). Penambahan dari halaman awal hanya dapat dilakukan 1 kali; setelah kredensial awal terdaftar, pengelolaan API Key selanjutnya dilakukan melalui `POST /_API/ApiKey/CreateApiKey.php` dan klien dapat meminta token melalui `POST /_API/Token/get_token.php`.
 
