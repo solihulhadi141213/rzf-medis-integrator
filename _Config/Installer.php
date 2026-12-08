@@ -279,15 +279,10 @@ function installerGetStatus(): array
     }
 }
 
-// Proses pemasangan hanya pada database kosong dan hentikan proses bila skema sudah ada.
+// Simpan konfigurasi dan siapkan skema database tanpa membuat akun.
 function installerRun(array $formData): void
 {
     $currentEnvironment = installerReadEnvironmentFile();
-    $name = trim((string) ($formData['admin_name'] ?? ''));
-    $email = trim((string) ($formData['admin_email'] ?? ''));
-    $phone = trim((string) ($formData['admin_phone'] ?? ''));
-    $password = (string) ($formData['admin_password'] ?? '');
-    $confirmPassword = (string) ($formData['admin_password_confirm'] ?? '');
     $host = trim((string) ($formData['db_host'] ?? $currentEnvironment['DB_HOST'] ?? ''));
     $port = trim((string) ($formData['db_port'] ?? $currentEnvironment['DB_PORT'] ?? '3306'));
     $databaseName = trim((string) ($formData['db_name'] ?? $currentEnvironment['DB_NAME'] ?? ''));
@@ -300,15 +295,10 @@ function installerRun(array $formData): void
     }
     $appUrl = rtrim(trim((string) ($formData['app_url'] ?? $currentEnvironment['APP_URL'] ?? 'http://localhost')), '/');
     $allowedOrigins = trim((string) ($formData['cors_allowed_origins'] ?? $currentEnvironment['CORS_ALLOWED_ORIGINS'] ?? ''));
-    $maxHits = trim((string) ($formData['rate_limit_max_hit'] ?? '5'));
-    $window = trim((string) ($formData['rate_limit_window'] ?? '60'));
+    $maxHits = trim((string) ($formData['rate_limit_max_hit'] ?? $currentEnvironment['RATE_LIMIT_MAX_HIT'] ?? '5'));
+    $window = trim((string) ($formData['rate_limit_window'] ?? $currentEnvironment['RATE_LIMIT_WINDOW'] ?? '60'));
+    $appEnvironment = strtolower(trim((string) ($formData['app_env'] ?? $currentEnvironment['APP_ENV'] ?? 'production')));
 
-    if ($name === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-        throw new InvalidArgumentException('Nama administrator dan alamat email yang valid wajib diisi.');
-    }
-    if (mb_strlen($password) < 12 || $password !== $confirmPassword) {
-        throw new InvalidArgumentException('Password harus sama dengan konfirmasi dan minimal 12 karakter.');
-    }
     $validHost = filter_var($host, FILTER_VALIDATE_IP) !== false
         || preg_match('/^(?=.{1,253}$)[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?$/', $host) === 1;
 
@@ -324,10 +314,13 @@ function installerRun(array $formData): void
     if (!ctype_digit($maxHits) || (int) $maxHits < 1 || !ctype_digit($window) || (int) $window < 1) {
         throw new InvalidArgumentException('Batas request dan jendela waktu harus berupa bilangan bulat positif.');
     }
+    if (!in_array($appEnvironment, ['development', 'production'], true)) {
+        throw new InvalidArgumentException('APP_ENV harus bernilai development atau production.');
+    }
 
     $settings = [
-        'APP_ENV' => 'production',
-        'APP_DEBUG' => 'false',
+        'APP_ENV' => $appEnvironment,
+        'APP_DEBUG' => (string) ($currentEnvironment['APP_DEBUG'] ?? 'false'),
         'APP_URL' => $appUrl,
         'DB_HOST' => $host,
         'DB_PORT' => (string) (int) $port,
@@ -348,29 +341,26 @@ function installerRun(array $formData): void
         throw new RuntimeException('File .env tidak dapat ditulis oleh web server.');
     }
 
-    installerWriteEnvironmentFile($settings);
     $server->exec("CREATE DATABASE IF NOT EXISTS `{$databaseName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci");
     $tables = installerGetDatabaseTables($server, $databaseName);
 
     if ($tables !== []) {
-        $coreTables = ['account', 'account_level', 'service_feature'];
-        $schemaExists = count(array_intersect($coreTables, $tables)) === count($coreTables);
+        $requiredTables = ['account', 'account_level', 'account_level_reference', 'service_feature', 'account_permission', 'api_key'];
+        $schemaExists = count(array_intersect($requiredTables, $tables)) === count($requiredTables);
 
         if (!$schemaExists) {
-            throw new RuntimeException('Database tujuan tidak kosong atau skemanya tidak lengkap. Pilih database baru yang kosong.');
-        }
-
-        $connection = installerConnectToDatabase($settings);
-        if ((int) $connection->query('SELECT COUNT(*) FROM account')->fetchColumn() > 0) {
-            throw new RuntimeException('Database sudah memiliki akun. Wizard tidak akan menimpa instalasi yang ada.');
+            throw new RuntimeException('Database berisi tabel, tetapi skema aplikasi belum lengkap. Pilih database kosong atau periksa skema yang ada.');
         }
     } else {
-        $settings['APP_ENV'] = 'production';
-        $connection = installerConnectToDatabase($settings);
-        installerImportSchema($connection);
+        $schemaConnection = installerConnectToDatabase($settings);
+        installerImportSchema($schemaConnection);
     }
 
-    installerCreateInitialAdmin($connection, $name, $email, $password, $phone);
+    // Pastikan koneksi target tersedia sebelum menyimpan konfigurasi.
+    installerConnectToDatabase($settings);
+
+    // Tulis .env hanya setelah koneksi dan persiapan skema database berhasil.
+    installerWriteEnvironmentFile($settings);
 }
 
 // Hitung jumlah kredensial api_key yang terdaftar saat ini.
@@ -379,25 +369,13 @@ function installerCountApiKeys(PDO $connection): int
     return (int) $connection->query('SELECT COUNT(*) FROM api_key')->fetchColumn();
 }
 
-// Validasi akun administrator dan tambahkan kredensial baru pada tabel api_key.
+// Validasi input dan tambahkan API Key awal satu kali pada tabel api_key.
 function installerCreateApiKey(PDO $connection, array $formData): array
 {
-    // Validasi kredensial administrator untuk otorisasi pembuatan API Key.
-    $authEmail = trim((string) ($formData['auth_email'] ?? ''));
-    $authPassword = (string) ($formData['auth_password'] ?? '');
-
-    if ($authEmail === '' || filter_var($authEmail, FILTER_VALIDATE_EMAIL) === false || $authPassword === '') {
-        throw new InvalidArgumentException('Email dan password administrator yang valid wajib diisi untuk verifikasi.');
-    }
-
     // Validasi dan sanitasi input kredensial api_key sesuai standar endpoint token.
     $apiName = validateAndSanitizeInput((string) ($formData['api_name'] ?? ''));
     $apiDescription = validateAndSanitizeInput((string) ($formData['api_description'] ?? ''));
-    $clientId = validateAndSanitizeInput((string) ($formData['client_id'] ?? ''));
-    $clientKeyRaw = trim((string) ($formData['client_key'] ?? ''));
-    $clientKey = validateAndSanitizeInput($clientKeyRaw);
     $expiredDurationRaw = trim((string) ($formData['expired_duration'] ?? ''));
-    $statusRaw = trim((string) ($formData['api_status'] ?? '1'));
 
     if ($apiName === '' || mb_strlen($apiName) > 255) {
         throw new InvalidArgumentException('Nama API wajib diisi (maksimal 255 karakter).');
@@ -405,40 +383,12 @@ function installerCreateApiKey(PDO $connection, array $formData): array
     if ($apiDescription === '') {
         throw new InvalidArgumentException('Deskripsi singkat API wajib diisi.');
     }
-    if ($clientId === '' || mb_strlen($clientId) > 255) {
-        throw new InvalidArgumentException('Client ID wajib diisi (maksimal 255 karakter).');
-    }
-    if ($clientKey === '' || mb_strlen($clientKeyRaw) < 8) {
-        throw new InvalidArgumentException('Client Key minimal 8 karakter.');
-    }
     if (!ctype_digit($expiredDurationRaw) || (int) $expiredDurationRaw < 1) {
         throw new InvalidArgumentException('Durasi kedaluwarsa token harus berupa bilangan bulat positif (dalam jam).');
     }
-    if (!in_array($statusRaw, ['0', '1'], true)) {
-        throw new InvalidArgumentException('Status API Key harus bernilai aktif (1) atau nonaktif (0).');
-    }
 
     $expiredDuration = (int) $expiredDurationRaw;
-    $status = (int) $statusRaw;
-
-    // Verifikasi akun administrator melalui JOIN tabel account dan account_level.
-    $accountStatement = $connection->prepare(
-        'SELECT a.accountId, a.password, a.status, al.level_name ' .
-        'FROM account a ' .
-        'LEFT JOIN account_level al ON a.id_account_level = al.id_account_level ' .
-        'WHERE a.email = :email LIMIT 1'
-    );
-    $accountStatement->execute([':email' => $authEmail]);
-    $account = $accountStatement->fetch();
-
-    if (!$account || $account['status'] !== '1' || !password_verify($authPassword, (string) $account['password'])) {
-        throw new InvalidArgumentException('Email atau password administrator tidak valid atau akun tidak aktif.');
-    }
-
-    $levelName = strtolower(trim((string) ($account['level_name'] ?? '')));
-    if (!in_array($levelName, ['admin', 'administrator', 'super admin'], true)) {
-        throw new InvalidArgumentException('Hanya akun dengan level Administrator yang diizinkan menambahkan API Key.');
-    }
+    $status = 1;
 
     // Simpan kredensial api_key awal dalam transaksi; halaman awal hanya mengizinkan 1 kali penambahan.
     $connection->beginTransaction();
@@ -448,15 +398,25 @@ function installerCreateApiKey(PDO $connection, array $formData): array
             throw new InvalidArgumentException('Kredensial api_key sudah terdaftar. Penambahan melalui halaman awal hanya dapat dilakukan 1 kali.');
         }
 
+        // Buat Client ID acak berawalan clinet_ dan pastikan belum terpakai.
+        $clientId = '';
         $duplicateStatement = $connection->prepare(
             'SELECT id_api_key FROM api_key WHERE client_id = :client_id LIMIT 1'
         );
-        $duplicateStatement->execute([':client_id' => $clientId]);
-
-        if ($duplicateStatement->fetch()) {
-            throw new InvalidArgumentException('Client ID sudah digunakan. Gunakan Client ID lain.');
+        for ($attempt = 0; $attempt < 5; $attempt++) {
+            $candidateClientId = 'clinet_' . bin2hex(random_bytes(16));
+            $duplicateStatement->execute([':client_id' => $candidateClientId]);
+            if (!$duplicateStatement->fetch()) {
+                $clientId = $candidateClientId;
+                break;
+            }
+        }
+        if ($clientId === '') {
+            throw new RuntimeException('Client ID acak gagal dibuat. Silakan coba kembali.');
         }
 
+        // Buat Client Key acak untuk ditampilkan satu kali setelah penyimpanan.
+        $clientKey = bin2hex(random_bytes(32));
         $hashedClientKey = password_hash($clientKey, PASSWORD_DEFAULT);
         $datetimeNow = gmdate('Y-m-d H:i:s');
 
@@ -490,6 +450,7 @@ function installerCreateApiKey(PDO $connection, array $formData): array
             'id_api_key' => $insertId,
             'api_name' => $apiName,
             'client_id' => $clientId,
+            'client_key' => $clientKey,
             'expired_duration' => $expiredDuration,
             'status' => $status,
             'datetime_create' => $datetimeNow,

@@ -24,30 +24,6 @@
         "feature_description": "Menampilkan Daftar API Key"
     },
     {
-        "id_service_feature" : 5,
-        "feature_name"       : "Detail Account Profile",
-        "feature_category"   : "Profile",
-        "feature_description": "Menampilkan Detail Profile Pengguna"
-    },
-    {
-        "id_service_feature" : 6,
-        "feature_name"       : "Edit Account Profile",
-        "feature_category"   : "Profile",
-        "feature_description": "Mengupdate Nama, Email dan Kontak Profile Pengguna"
-    },
-    {
-        "id_service_feature" : 7,
-        "feature_name"       : "Edit Password Profile",
-        "feature_category"   : "Profile",
-        "feature_description": "Mengupdate Password Profile Pengguna"
-    },
-    {
-        "id_service_feature" : 8,
-        "feature_name"       : "Edit Foto Profile",
-        "feature_category"   : "Profile",
-        "feature_description": "Mengupdate Foto Profile Pengguna"
-    },
-    {
         "id_service_feature" : 9,
         "feature_name"       : "Detail Account",
         "feature_category"   : "Account",

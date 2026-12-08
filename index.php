@@ -18,10 +18,15 @@ if (empty($_SESSION['installer_csrf'])) {
 
 // Periksa status kesiapan instalasi aplikasi.
 $status = installerGetStatus();
+$environment = installerReadEnvironmentFile();
+$environmentKeysReady = array_diff(installerRequiredEnvironmentKeys(), array_keys($environment)) === [];
+$environmentConfigured = is_file(__DIR__ . DIRECTORY_SEPARATOR . '.env') && $environmentKeysReady;
+$databaseReady = $environmentConfigured && in_array($status['mode'], ['admin', 'complete'], true);
 $installError = '';
+$databaseError = '';
 $apiKeyError = '';
 
-// Proses permintaan POST untuk instalasi awal, pembuatan admin, atau penambahan API Key.
+// Proses penyimpanan database, pembuatan admin, atau penambahan API Key.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrfToken = (string) ($_POST['csrf_token'] ?? '');
     $setupMode = (string) ($_POST['setup_mode'] ?? 'install');
@@ -30,21 +35,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $csrfMessage = 'Sesi formulir tidak valid. Muat ulang halaman lalu coba kembali.';
         if ($setupMode === 'create_api_key') {
             $apiKeyError = $csrfMessage;
+        } elseif ($setupMode === 'save_database') {
+            $databaseError = $csrfMessage;
         } else {
             $installError = $csrfMessage;
         }
     } elseif ($setupMode === 'create_api_key') {
         try {
-            if (!$status['ready']) {
-                throw new InvalidArgumentException('Selesaikan instalasi database dan akun administrator terlebih dahulu.');
+            if (!$environmentConfigured || !$databaseReady) {
+                throw new InvalidArgumentException('Selesaikan pengaturan koneksi database terlebih dahulu.');
             }
 
-            $environment = installerReadEnvironmentFile();
             $connection = installerConnectToDatabase($environment);
             $createdApiKey = installerCreateApiKey($connection, $_POST);
 
             // Simpan Client Key sekali saja agar dapat ditampilkan pada modal sukses.
-            $createdApiKey['client_key'] = (string) ($_POST['client_key'] ?? '');
             $_SESSION['api_key_created'] = $createdApiKey;
             $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
             header('Location: index.php?api_key_created=1#api-key', true, 303);
@@ -56,15 +61,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 : 'Kredensial API Key gagal disimpan. Periksa koneksi database dan log server.';
             $status = installerGetStatus();
         }
+    } elseif ($setupMode === 'save_database') {
+        try {
+            installerRun($_POST);
+            $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
+            $_SESSION['database_setup_success'] = true;
+            header('Location: index.php?database_saved=1', true, 303);
+            exit;
+        } catch (Throwable $exception) {
+            error_log('[Database Setup] ' . $exception::class . ': ' . $exception->getMessage());
+            $databaseError = $exception instanceof InvalidArgumentException
+                ? $exception->getMessage()
+                : 'Pengaturan database gagal disimpan. Periksa koneksi, izin database, dan log server.';
+            $status = installerGetStatus();
+        }
     } else {
         try {
             if ($setupMode === 'create_admin') {
+                if (!$databaseReady) {
+                    throw new InvalidArgumentException('Selesaikan pengaturan database terlebih dahulu.');
+                }
                 $adminPassword = (string) ($_POST['admin_password'] ?? '');
                 if ($adminPassword !== (string) ($_POST['admin_password_confirm'] ?? '')) {
                     throw new InvalidArgumentException('Password dan konfirmasi password harus sama.');
                 }
                 $environment = installerReadEnvironmentFile();
                 $connection = installerConnectToDatabase($environment);
+                if (installerCountApiKeys($connection) < 1) {
+                    throw new InvalidArgumentException('Buat API Key awal sebelum membuat akun administrator.');
+                }
                 installerCreateInitialAdmin(
                     $connection,
                     trim((string) ($_POST['admin_name'] ?? '')),
@@ -73,11 +98,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     trim((string) ($_POST['admin_phone'] ?? ''))
                 );
             } else {
-                installerRun($_POST);
+                throw new InvalidArgumentException('Jenis pengaturan tidak valid.');
             }
 
             $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
-            header('Location: index.php?installed=1#api-key', true, 303);
+            header('Location: index.php?installed=1#account', true, 303);
             exit;
         } catch (Throwable $exception) {
             error_log('[Installation Wizard] ' . $exception::class . ': ' . $exception->getMessage());
@@ -89,10 +114,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Siapkan data tampilan, jumlah kredensial api_key, dan dokumentasi README.md.
-$environment = installerReadEnvironmentFile();
+// Siapkan jumlah kredensial api_key bila konfigurasi .env sudah lengkap.
 $apiKeyCount = null;
-if ($status['ready']) {
+if ($environmentConfigured) {
     try {
         $connection = installerConnectToDatabase($environment);
         $apiKeyCount = installerCountApiKeys($connection);
@@ -106,6 +130,9 @@ if (isset($_GET['api_key_created']) && isset($_SESSION['api_key_created']) && is
     $createdApiKey = $_SESSION['api_key_created'];
     unset($_SESSION['api_key_created']);
 }
+$databaseSetupSuccess = isset($_GET['database_saved'], $_SESSION['database_setup_success'])
+    && $_SESSION['database_setup_success'] === true;
+unset($_SESSION['database_setup_success']);
 
 $readmePath = __DIR__ . DIRECTORY_SEPARATOR . 'README.md';
 $readmeContent = is_file($readmePath) ? file_get_contents($readmePath) : '# Dokumentasi belum tersedia';
@@ -114,11 +141,9 @@ $markdown->setSafeMode(true);
 $readmeHtml = $markdown->text($readmeContent === false ? '' : $readmeContent);
 $readmeMarkdown = $readmeContent === false ? '' : $readmeContent;
 $escape = static fn(mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-$showInstaller = !$status['ready'];
-$canCreateInitialApiKey = $status['ready'] && $apiKeyCount === 0;
-$environmentKeysReady = array_diff(installerRequiredEnvironmentKeys(), array_keys($environment)) === [];
-$environmentConfigured = is_file(__DIR__ . DIRECTORY_SEPARATOR . '.env') && $environmentKeysReady;
+$canCreateInitialApiKey = $databaseReady && $environmentConfigured && $apiKeyCount === 0;
 $appEnvironment = strtolower((string) ($environment['APP_ENV'] ?? 'development'));
+$showDatabaseModal = $databaseError !== '';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -135,6 +160,7 @@ $appEnvironment = strtolower((string) ($environment['APP_ENV'] ?? 'development')
     <link rel="manifest" href="assets/favicon/site.webmanifest">
     <link rel="stylesheet" href="assets/fonts/fonts.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26/dist/sweetalert2.min.css">
 </head>
 <body>
 <header class="site-header">
@@ -160,8 +186,8 @@ $appEnvironment = strtolower((string) ($environment['APP_ENV'] ?? 'development')
             <p class="eyebrow">RZF MEDIS INTEGRATOR</p>
             <h1>Middleware Untuk Integrasi Satusehat</h1>
             <p class="hero-description">RZF Medis Integrator merupakan aplikasi backend berbasis PHP yang berfungsi sebagai middleware antara aplikasi SIMRS dengan berbagai layanan eksternal, khususnya SATUSEHAT Platform.</p>
-            <?php if (!$environmentConfigured): ?>
-                <a class="environment-status status-start" href="#account">Start Now <span aria-hidden="true">→</span></a>
+            <?php if (!$databaseReady): ?>
+                <button class="environment-status status-start" type="button" data-open-database-modal>Start Now <span aria-hidden="true">→</span></button>
             <?php else: ?>
                 <div class="environment-status <?= $appEnvironment === 'production' ? 'status-production' : 'status-development' ?>">
                     <span class="check-icon" aria-hidden="true">✓</span>
@@ -177,27 +203,21 @@ $appEnvironment = strtolower((string) ($environment['APP_ENV'] ?? 'development')
     <section class="section-wrap setup-section" id="api-key">
         <article class="feature-card api-card">
             <div class="feature-heading"><span class="feature-icon" aria-hidden="true">⌘</span><h2>API Key</h2></div>
-            <?php if ($canCreateInitialApiKey): ?>
+            <?php if (!$databaseReady): ?>
+                <div class="notice notice-warning" role="alert">File `.env` belum lengkap atau database belum siap. Klik <strong>Start Now</strong> pada bagian atas halaman untuk mengatur koneksi database terlebih dahulu.</div>
+            <?php elseif ($canCreateInitialApiKey): ?>
                 <div class="feature-columns">
-                    <div class="feature-copy"><p>Agar sistem dapat menerima request dengan aman, atur API Key untuk pertama kali. Jangan lupa catat <strong>Client Key</strong> dan <strong>Client ID</strong> yang sudah dibuat.</p><p class="muted-copy">Client Key hanya ditampilkan satu kali setelah berhasil disimpan.</p></div>
+                    <div class="feature-copy"><p>Agar sistem dapat menerima request dengan aman, atur API Key untuk pertama kali. Pengaturan ini memerlukan `.env` dan database yang siap, tanpa menunggu akun dibuat.</p><p class="muted-copy">Sistem membuat Client ID berawalan <code>clinet_</code> dan Client Key secara acak. Status API Key otomatis Aktif. Simpan kedua kredensial dari modal sukses.</p></div>
                     <div class="feature-form-wrap">
                         <?php if ($apiKeyError !== ''): ?><div class="notice notice-error" role="alert"><?= $escape($apiKeyError) ?></div><?php endif; ?>
                         <form method="post" action="index.php#api-key" autocomplete="off" data-loading-form>
                             <input type="hidden" name="csrf_token" value="<?= $escape($_SESSION['installer_csrf']) ?>">
                             <input type="hidden" name="setup_mode" value="create_api_key">
                             <h3>Buat API Key</h3>
-                            <div class="form-grid">
+                            <div class="form-grid api-key-fields">
                                 <label>API Name<input id="api_name" name="api_name" required maxlength="255" placeholder="Contoh: SIMRS Utama" value="<?= $escape($_POST['api_name'] ?? '') ?>"></label>
-                                <label>Client ID<span class="input-action"><input id="client_id" name="client_id" required maxlength="255" placeholder="Masukkan Client ID" value="<?= $escape($_POST['client_id'] ?? '') ?>"><button class="button button-light" type="button" data-generate-target="client_id" data-generate-prefix="client_">Acak</button></span></label>
                                 <label class="field-full">API Description<textarea id="api_description" name="api_description" rows="2" required placeholder="Jelaskan kegunaan API Key ini"><?= $escape($_POST['api_description'] ?? '') ?></textarea></label>
-                                <label>Client Key<span class="input-action"><input id="client_key" name="client_key" type="password" minlength="8" autocomplete="new-password" required placeholder="Minimal 8 karakter"><button class="button button-light" type="button" data-toggle-password="client_key" aria-label="Tampilkan atau sembunyikan Client Key">Lihat</button><button class="button button-light" type="button" data-generate-target="client_key" data-generate-length="32">Acak</button></span></label>
                                 <label>Expired Duration (jam)<input id="expired_duration" name="expired_duration" type="number" min="1" required value="<?= $escape($_POST['expired_duration'] ?? '24') ?>"></label>
-                                <label class="field-full">Status<select id="api_status" name="api_status" required><option value="1"<?= (string) ($_POST['api_status'] ?? '1') === '1' ? ' selected' : '' ?>>Aktif</option><option value="0"<?= (string) ($_POST['api_status'] ?? '1') === '0' ? ' selected' : '' ?>>Nonaktif</option></select><small>Status Aktif akan menonaktifkan API Key lainnya.</small></label>
-                            </div>
-                            <h3 class="subheading">Verifikasi administrator</h3>
-                            <div class="form-grid">
-                                <label>Email administrator<input id="auth_email" name="auth_email" type="email" required maxlength="255" value="<?= $escape($_POST['auth_email'] ?? '') ?>"></label>
-                                <label>Password administrator<input id="auth_password" name="auth_password" type="password" autocomplete="current-password" required></label>
                             </div>
                             <button class="button button-primary button-wide" type="submit"><span class="button-label">Buat API Key</span><span class="button-spinner" aria-hidden="true"></span></button>
                         </form>
@@ -206,10 +226,10 @@ $appEnvironment = strtolower((string) ($environment['APP_ENV'] ?? 'development')
             <?php elseif ($createdApiKey !== null): ?>
                 <div class="notice notice-success"><strong>API Key berhasil dibuat.</strong> Salin Client ID dan Client Key dari modal sebelum menutupnya.</div>
                 <p class="feature-copy">Nama API: <strong><?= $escape($createdApiKey['api_name']) ?></strong> · Status: <?= (int) $createdApiKey['status'] === 1 ? 'Aktif' : 'Nonaktif' ?></p>
-            <?php elseif ($status['ready'] && $apiKeyCount !== null && $apiKeyCount > 0): ?>
+            <?php elseif ($apiKeyCount !== null && $apiKeyCount > 0): ?>
                 <div class="notice notice-success"><strong>API Key sudah dibuat.</strong> Pengelolaan API Key selanjutnya dilakukan melalui service API.</div>
             <?php else: ?>
-                <div class="notice notice-neutral">Selesaikan pengaturan `.env`, database, dan akun administrator terlebih dahulu. Setelah sistem siap, form API Key pertama kali akan tersedia di sini.</div>
+                <div class="notice notice-neutral"><?= $environmentConfigured ? 'Tabel API Key belum tersedia. Selesaikan pengaturan database terlebih dahulu.' : 'Selesaikan pengaturan `.env` dan database terlebih dahulu. Form API Key pertama kali akan tersedia setelah konfigurasi tersebut siap.' ?></div>
             <?php endif; ?>
         </article>
     </section>
@@ -217,9 +237,11 @@ $appEnvironment = strtolower((string) ($environment['APP_ENV'] ?? 'development')
     <section class="section-wrap" id="account">
         <article class="feature-card account-card">
             <div class="feature-heading"><span class="feature-icon" aria-hidden="true">♙</span><h2>Account</h2></div>
-            <?php if ($status['ready']): ?>
+            <?php if (!$databaseReady): ?>
+                <div class="notice notice-error" role="alert">File `.env` belum lengkap atau database belum siap. Klik <strong>Start Now</strong> pada bagian atas halaman sebelum mengatur API Key atau Account.</div>
+            <?php elseif ($status['ready']): ?>
                 <div class="notice notice-success"><strong>Akun administrator sudah tersedia.</strong><br>Setup akun pertama selesai. Data akun selanjutnya dapat dikelola melalui service API.</div>
-            <?php elseif ($status['mode'] === 'admin'): ?>
+            <?php elseif ($status['mode'] === 'admin' && $apiKeyCount !== null && $apiKeyCount > 0): ?>
                 <p class="account-intro">Database dan konfigurasi sudah siap. Buat akun administrator pertama untuk menyelesaikan instalasi.</p>
                 <?php if ($installError !== ''): ?><div class="notice notice-error" role="alert"><?= $escape($installError) ?></div><?php endif; ?>
                 <form method="post" action="index.php#account" autocomplete="off" data-loading-form>
@@ -234,36 +256,9 @@ $appEnvironment = strtolower((string) ($environment['APP_ENV'] ?? 'development')
                     </div>
                     <button class="button button-primary button-wide account-submit" type="submit"><span class="button-label">Simpan akun</span><span class="button-spinner" aria-hidden="true"></span></button>
                 </form>
-            <?php elseif ($showInstaller): ?>
-                <p class="account-intro">Lengkapi konfigurasi aplikasi dan akun administrator pertama untuk menyiapkan sistem.</p>
+            <?php else: ?>
                 <?php if ($installError !== ''): ?><div class="notice notice-error" role="alert"><?= $escape($installError) ?></div><?php endif; ?>
-                <?php if ($status['mode'] === 'blocked'): ?><div class="notice notice-error" role="alert">Database berisi tabel yang tidak cocok dengan skema aplikasi. Gunakan database kosong yang baru; wizard tidak menghapus atau menimpa tabel.</div><?php endif; ?>
-                <form method="post" action="index.php#account" autocomplete="off" data-loading-form>
-                    <input type="hidden" name="csrf_token" value="<?= $escape($_SESSION['installer_csrf']) ?>"><input type="hidden" name="setup_mode" value="install">
-                    <h3>Konfigurasi aplikasi dan database</h3>
-                    <div class="form-grid">
-                        <label>URL aplikasi<input id="app_url" name="app_url" type="url" required value="<?= $escape($_POST['app_url'] ?? $environment['APP_URL'] ?? 'http://localhost/rzf-medis-integrator') ?>"></label>
-                        <label>Host database<input id="db_host" name="db_host" required value="<?= $escape($_POST['db_host'] ?? $environment['DB_HOST'] ?? 'localhost') ?>"></label>
-                        <label>Port database<input id="db_port" name="db_port" type="number" min="1" max="65535" required value="<?= $escape($_POST['db_port'] ?? $environment['DB_PORT'] ?? '3306') ?>"></label>
-                        <label>Nama database baru<input id="db_name" name="db_name" pattern="[A-Za-z0-9_]+" required value="<?= $escape($_POST['db_name'] ?? $environment['DB_NAME'] ?? 'rzf_medis') ?>"></label>
-                        <label>Pengguna database<input id="db_user" name="db_user" required value="<?= $escape($_POST['db_user'] ?? $environment['DB_USER'] ?? 'root') ?>"></label>
-                        <label>Password database<input id="db_password" name="db_password" type="password" autocomplete="new-password"><small>Jika kosong, password `.env` saat ini digunakan.</small></label>
-                        <label>Origin CORS yang diizinkan<input id="cors_allowed_origins" name="cors_allowed_origins" value="<?= $escape($_POST['cors_allowed_origins'] ?? $environment['CORS_ALLOWED_ORIGINS'] ?? '') ?>"></label>
-                        <label>Maksimum request<input id="rate_limit_max_hit" name="rate_limit_max_hit" type="number" min="1" required value="<?= $escape($_POST['rate_limit_max_hit'] ?? $environment['RATE_LIMIT_MAX_HIT'] ?? '5') ?>"></label>
-                        <label>Jendela rate limit (detik)<input id="rate_limit_window" name="rate_limit_window" type="number" min="1" required value="<?= $escape($_POST['rate_limit_window'] ?? $environment['RATE_LIMIT_WINDOW'] ?? '60') ?>"></label>
-                    </div>
-                    <h3 class="subheading">Akun administrator pertama</h3>
-                    <div class="form-grid">
-                        <label>Full Name<input id="admin_name" name="admin_name" required maxlength="255" value="<?= $escape($_POST['admin_name'] ?? '') ?>"></label>
-                        <label>Password<input id="admin_password" name="admin_password" type="password" minlength="12" autocomplete="new-password" required></label>
-                        <label>Contact<input id="admin_phone" name="admin_phone" type="tel" maxlength="15" placeholder="Masukkan nomor telepon"></label>
-                        <label>Re-Enter Password<input id="admin_password_confirm" name="admin_password_confirm" type="password" minlength="12" autocomplete="new-password" required></label>
-                        <label>Email<input id="admin_email" name="admin_email" type="email" required maxlength="255" value="<?= $escape($_POST['admin_email'] ?? '') ?>"></label>
-                        <span class="password-toggle"><input id="show-admin-password" type="checkbox" data-show-passwords="admin_password,admin_password_confirm"><label for="show-admin-password">Show Password</label></span>
-                    </div>
-                    <p class="form-footnote">Password administrator minimal 12 karakter. Wizard hanya memasang skema pada database kosong.</p>
-                    <button class="button button-primary button-wide account-submit" type="submit"><span class="button-label">Buat database dan akun</span><span class="button-spinner" aria-hidden="true"></span></button>
-                </form>
+                <div class="notice notice-error" role="alert">Buat API Key awal terlebih dahulu. Form pembuatan akun akan tersedia setelah API Key berhasil disimpan.</div>
             <?php endif; ?>
         </article>
     </section>
@@ -276,6 +271,33 @@ $appEnvironment = strtolower((string) ($environment['APP_ENV'] ?? 'development')
 </main>
 
 <footer class="site-footer"><small>&copy; <?= gmdate('Y') ?> RZF Medis Integrator</small></footer>
+
+<div class="modal-backdrop database-backdrop" id="database-modal" role="presentation" <?= $showDatabaseModal ? '' : 'hidden' ?>>
+    <section class="result-modal database-modal-card" role="dialog" aria-modal="true" aria-labelledby="database-modal-title" aria-describedby="database-modal-description">
+        <button class="modal-close" type="button" data-close-database-modal aria-label="Tutup">×</button>
+        <p class="eyebrow">PENGATURAN AWAL</p>
+        <h2 id="database-modal-title">Konfigurasi Aplikasi & Database</h2>
+        <p id="database-modal-description">Isi parameter koneksi dan aplikasi. Database baru akan dibuat, lalu skema dipasang jika database masih kosong.</p>
+        <?php if ($databaseError !== ''): ?><div class="notice notice-error" role="alert"><?= $escape($databaseError) ?></div><?php endif; ?>
+        <form method="post" action="index.php#database-modal" autocomplete="off" data-loading-form>
+            <input type="hidden" name="csrf_token" value="<?= $escape($_SESSION['installer_csrf']) ?>">
+            <input type="hidden" name="setup_mode" value="save_database">
+            <div class="form-grid">
+                <label>URL aplikasi<input id="app_url" name="app_url" type="url" required value="<?= $escape($_POST['app_url'] ?? $environment['APP_URL'] ?? 'http://localhost/rzf-medis-integrator') ?>"></label>
+                <label>Lingkungan aplikasi<select id="app_env" name="app_env" required><option value="development"<?= strtolower((string) ($_POST['app_env'] ?? $environment['APP_ENV'] ?? 'production')) === 'development' ? ' selected' : '' ?>>Development</option><option value="production"<?= strtolower((string) ($_POST['app_env'] ?? $environment['APP_ENV'] ?? 'production')) === 'production' ? ' selected' : '' ?>>Production</option></select></label>
+                <label>Host database<input id="db_host" name="db_host" required value="<?= $escape($_POST['db_host'] ?? $environment['DB_HOST'] ?? 'localhost') ?>"></label>
+                <label>Port database<input id="db_port" name="db_port" type="number" min="1" max="65535" required value="<?= $escape($_POST['db_port'] ?? $environment['DB_PORT'] ?? '3306') ?>"></label>
+                <label>Nama database<input id="db_name" name="db_name" pattern="[A-Za-z0-9_]+" required value="<?= $escape($_POST['db_name'] ?? $environment['DB_NAME'] ?? 'rzf_medis') ?>"></label>
+                <label>Pengguna database<input id="db_user" name="db_user" required value="<?= $escape($_POST['db_user'] ?? $environment['DB_USER'] ?? 'root') ?>"></label>
+                <label>Password database<input id="db_password" name="db_password" type="password" autocomplete="new-password"><small>Kosongkan untuk memakai password yang tersimpan.</small></label>
+                <label>Origin CORS yang diizinkan<input id="cors_allowed_origins" name="cors_allowed_origins" value="<?= $escape($_POST['cors_allowed_origins'] ?? $environment['CORS_ALLOWED_ORIGINS'] ?? '') ?>"></label>
+                <label>Maksimum request<input id="rate_limit_max_hit" name="rate_limit_max_hit" type="number" min="1" required value="<?= $escape($_POST['rate_limit_max_hit'] ?? $environment['RATE_LIMIT_MAX_HIT'] ?? '5') ?>"></label>
+                <label>Jendela rate limit (detik)<input id="rate_limit_window" name="rate_limit_window" type="number" min="1" required value="<?= $escape($_POST['rate_limit_window'] ?? $environment['RATE_LIMIT_WINDOW'] ?? '60') ?>"></label>
+            </div>
+            <button class="button button-primary button-wide" type="submit"><span class="button-label">Simpan Pengaturan</span><span class="button-spinner" aria-hidden="true"></span></button>
+        </form>
+    </section>
+</div>
 
 <?php if ($createdApiKey !== null): ?>
 <div class="modal-backdrop" id="api-key-modal" role="presentation">
@@ -292,5 +314,23 @@ $appEnvironment = strtolower((string) ($environment['APP_ENV'] ?? 'development')
 <?php endif; ?>
 
 <script src="assets/js/main.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26/dist/sweetalert2.all.min.js"></script>
+<?php if ($databaseSetupSuccess): ?>
+<script>
+if (window.Swal) {
+    Swal.fire({
+        title: 'Pengaturan berhasil',
+        text: 'Koneksi database dan skema aplikasi sudah siap.',
+        icon: 'success',
+        confirmButtonText: 'Lanjutkan'
+    }).then(function () {
+        window.location.replace('index.php');
+    });
+} else {
+    window.alert('Pengaturan database berhasil disimpan.');
+    window.location.replace('index.php');
+}
+</script>
+<?php endif; ?>
 </body>
 </html>

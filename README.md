@@ -60,7 +60,7 @@ Saat ini aplikasi telah memiliki fitur berikut.
 
 ## API Key Management
 
-- Generate API Key: membuat kredensial API awal 1 kali melalui `index.php` saat tabel `api_key` masih kosong (dengan verifikasi akun Administrator), serta pengelolaan API Key berikutnya melalui endpoint API.
+- Generate API Key: membuat kredensial API awal 1 kali melalui `index.php` setelah `.env` dan skema database siap, tanpa validasi akun, serta pengelolaan API Key berikutnya melalui endpoint API.
 - List API Key: menampilkan daftar API Key yang terdaftar.
 - Update API Key: memperbarui informasi dan status API Key.
 - Delete API Key: menghapus API Key dari sistem.
@@ -96,10 +96,10 @@ Proxy digunakan agar file tidak diakses secara langsung dari folder storage.
 - Token Authentication: memeriksa token aktif untuk setiap panggilan API.
 - CORS: seluruh service API menggunakan `_Config/Cors.php` melalui `_Config/Helper.php`. Atur origin yang diizinkan pada `CORS_ALLOWED_ORIGINS` di `.env`; preflight `OPTIONS` dan header CORS dikelola secara terpusat.
 - Rate Limiter: membatasi jumlah request per interval waktu untuk mencegah penyalahgunaan.
-- Installation Wizard: menyiapkan `.env`, database, skema, level Admin, dan akun administrator awal.
-- API Key Setup pada `index.php`: formulir penambahan kredensial `api_key` awal yang hanya aktif ketika tabel `api_key` masih kosong (maksimal 1 kali dari halaman awal) dengan proteksi CSRF, verifikasi akun Administrator, hashing `client_key`, dan pencatatan waktu UTC.
+- Installation Wizard: menyiapkan `.env` dan skema database melalui modal terpisah dari pembuatan akun administrator.
+- API Key Setup pada `index.php`: formulir penambahan kredensial `api_key` awal yang hanya aktif ketika `.env` lengkap dan tabel `api_key` masih kosong (maksimal 1 kali dari halaman awal), dengan proteksi CSRF, hashing `client_key`, dan pencatatan waktu UTC; tidak memerlukan akun administrator.
 - Halaman utama menampilkan dokumentasi lokal dari `README.md`.
-- Dashboard `index.php` menyediakan status `APP_ENV`, navigasi section dengan outline pada section aktif, pengaturan awal API Key dan akun administrator, tautan Postman, serta README dalam mode preview dan Markdown; gaya dan interaksi halaman dimuat dari `assets/css/style.css` dan `assets/js/main.js`.
+- Dashboard `index.php` memeriksa konfigurasi `.env` dan kesiapan database, menampilkan alert pada section API Key dan Account sampai database siap, lalu menyediakan pengaturan database melalui modal dengan indikator proses, pesan error, dan SweetAlert sukses yang memuat ulang halaman saat ditutup. Dashboard juga menyediakan status `APP_ENV`, navigasi section dengan outline pada section aktif, pembuatan akun administrator dan API Key pada section terpisah, tautan Postman, serta README dalam mode preview dan Markdown; gaya dan interaksi halaman dimuat dari `assets/css/style.css` dan `assets/js/main.js`.
 - Helper Validation: sanitasi input dan validasi data request.
 - Permission Access: memastikan akun hanya mengakses fitur yang diizinkan.
 - Pengelolaan API Key memerlukan izin fitur `Create Credential`, `List Credential`, `Update Credential`, atau `Delete Credential` sesuai endpoint, berdasarkan data `account_permission`.
@@ -122,6 +122,9 @@ Beberapa endpoint API yang tersedia di folder `_API`:
 - `_API/Account/UpdateAccountPhoto.php`: memperbarui foto akun.
 - `_API/Account/DetailAccount.php`: menampilkan detail akun.
 - `_API/Profile/DetailProfile.php`: menampilkan detail profile akun sesuai sesi `account_token`.
+- `_API/Profile/UpdateProfile.php`: memperbarui nama, telepon, dan email profile akun sesuai sesi `account_token` tanpa validasi izin fitur.
+- `_API/Profile/UpdatePassword.php`: mengubah password akun sendiri sesuai sesi `account_token` setelah mencocokkan `password_1` dan `password_2` (5–20 karakter alfanumerik), tanpa validasi izin fitur.
+- `_API/Profile/UpdateFoto.php`: memperbarui foto profile akun sendiri dari data URI base64 pada field `photo`, dengan `accountId` dari sesi `account_token` tanpa validasi izin fitur.
 - `_API/Account/ListAccount.php`: daftar akun.
 - `_API/Account/ListAccountLevel.php`: menampilkan level akun.
 - `_API/Account/ListServiceFeature.php`: menampilkan fitur layanan.
@@ -277,6 +280,7 @@ Dependensi aplikasi yang dikelola Composer:
 
 - `vlucas/phpdotenv`: membaca konfigurasi dari `.env`.
 - `erusev/parsedown`: merender dokumentasi Markdown pada halaman utama.
+- SweetAlert2 11.26.26: menampilkan konfirmasi setelah pengaturan database berhasil, dimuat dari CDN jsDelivr.
 
 Dependensi pengembangan dan pemeriksaan kualitas tersedia pada `require-dev` di `composer.json`.
 
@@ -324,11 +328,11 @@ Perintah ini memasang Dotenv untuk membaca konfigurasi lokal dan Parsedown untuk
 
 ## 4. Jalankan Installation Wizard
 
-Buka alamat project pada browser. Jika konfigurasi atau instalasi belum siap, halaman utama menampilkan tautan **Installation Wizard**. Isi URL aplikasi, koneksi database, batas rate limit, serta nama, email, dan password administrator awal.
+Buka alamat project pada browser. Jika konfigurasi belum siap, klik **Start Now** untuk membuka modal pengaturan URL aplikasi, koneksi database, origin CORS, dan batas rate limit.
 
-Wizard membuat `.env`, membuat database yang ditentukan pada `DB_NAME`, mengimpor `DB/schema.sql` hanya pada database kosong, lalu membuat level `Admin` dan akun administrator. Wizard memuat daftar fitur dari `DB/service_feature.json`, menghubungkan semua fitur ke level tersebut melalui `account_level_reference`, dan memberikan semua izin fitur itu kepada akun awal melalui `account_permission`. Pengguna database harus memiliki izin `CREATE DATABASE`, `CREATE TABLE`, `ALTER`, `SELECT`, dan `INSERT`. Password administrator minimal 12 karakter, dan nomor telepon bersifat opsional (maksimal 15 karakter). Wizard tidak membuat pengaturan profil fasilitas.
+Wizard menyimpan `.env`, membuat database yang ditentukan pada `DB_NAME`, dan mengimpor `DB/schema.sql` hanya jika database masih kosong. Setelah halaman dimuat ulang, buat API Key awal pada section **API Key**; langkah ini hanya memerlukan `.env` lengkap dan tabel `api_key`, tanpa akun administrator. Setelah itu, buat akun administrator pertama pada section **Account**. Proses pembuatan akun memuat daftar fitur dari `DB/service_feature.json`, menghubungkan fitur ke level Admin melalui `account_level_reference`, dan memberikan izin fitur tersebut ke akun melalui `account_permission`. Pengguna database harus memiliki izin `CREATE DATABASE`, `CREATE TABLE`, `ALTER`, `SELECT`, dan `INSERT`. Password administrator minimal 12 karakter, dan nomor telepon bersifat opsional (maksimal 15 karakter). Wizard tidak membuat pengaturan profil fasilitas.
 
-Setelah instalasi selesai dan akun administrator tersedia, halaman utama `index.php` memeriksa apakah tabel `api_key` sudah memiliki kredensial. Jika belum ada kredensial, sistem menampilkan bagian **Kredensial API Key Awal** (`#api-key`) untuk menambahkan 1 kredensial awal (`client_key` minimal 8 karakter dan di-hash dengan `password_hash`, wajib diverifikasi email dan password Administrator aktif). Penambahan dari halaman awal hanya dapat dilakukan 1 kali; setelah kredensial awal terdaftar, pengelolaan API Key selanjutnya dilakukan melalui `POST /_API/ApiKey/CreateApiKey.php` dan klien dapat meminta token melalui `POST /_API/Token/get_token.php`.
+Halaman utama `index.php` menampilkan form **API Key** jika `.env` lengkap, tabel `api_key` tersedia, dan belum ada kredensial. Form hanya meminta nama API, deskripsi, dan durasi token dalam jam. Sistem membuat Client ID berawalan `clinet_`, Client Key acak, dan menetapkan status Aktif; Client Key disimpan menggunakan `password_hash`. Pembuatan awal hanya dapat dilakukan satu kali. Simpan Client ID dan Client Key dari modal sukses. Setelah kredensial awal terdaftar, pengelolaan API Key berikutnya dilakukan melalui `POST /_API/ApiKey/CreateApiKey.php`, dan klien dapat meminta token melalui `POST /_API/Token/get_token.php`.
 
 Jika database tujuan sudah berisi tabel, wizard menghentikan proses tanpa menghapus atau menimpa data. Pilih database baru yang kosong. File `.env` berisi kredensial dan tidak boleh dimasukkan ke Git.
 

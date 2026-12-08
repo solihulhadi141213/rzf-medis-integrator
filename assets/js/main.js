@@ -51,41 +51,7 @@
     window.addEventListener('hashchange', updateCurrentSection);
     updateCurrentSection();
 
-    // Membuat nilai acak untuk Client ID dan Client Key.
-    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
-    function generateRandomString(length) {
-        var result = '';
-        if (window.crypto && window.crypto.getRandomValues) {
-            var bytes = new Uint32Array(length);
-            window.crypto.getRandomValues(bytes);
-            for (var i = 0; i < length; i++) {
-                result += chars.charAt(bytes[i] % chars.length);
-            }
-            return result;
-        }
-        for (var j = 0; j < length; j++) {
-            result += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        return result;
-    }
-    document.querySelectorAll('[data-generate-target]').forEach(function (button) {
-        button.addEventListener('click', function () {
-            var target = document.getElementById(button.getAttribute('data-generate-target'));
-            if (!target) return;
-            var prefix = button.getAttribute('data-generate-prefix') || '';
-            var length = parseInt(button.getAttribute('data-generate-length') || '16', 10);
-            target.value = prefix + generateRandomString(length);
-            if (target.type === 'password') target.type = 'text';
-        });
-    });
-
-    // Menampilkan atau menyembunyikan nilai password pada form.
-    document.querySelectorAll('[data-toggle-password]').forEach(function (button) {
-        button.addEventListener('click', function () {
-            var target = document.getElementById(button.getAttribute('data-toggle-password'));
-            if (target) target.type = target.type === 'password' ? 'text' : 'password';
-        });
-    });
+    // Menampilkan atau menyembunyikan password akun administrator.
     document.querySelectorAll('[data-show-passwords]').forEach(function (checkbox) {
         checkbox.addEventListener('change', function () {
             checkbox.getAttribute('data-show-passwords').split(',').forEach(function (id) {
@@ -106,6 +72,37 @@
             if (label) label.textContent = 'Memproses…';
         });
     });
+
+    // Membuka dan menutup form pengaturan database dalam modal.
+    var databaseModal = document.getElementById('database-modal');
+    if (databaseModal) {
+        var lastDatabaseModalTrigger = null;
+        var openDatabaseModal = function (trigger) {
+            lastDatabaseModalTrigger = trigger || lastDatabaseModalTrigger;
+            databaseModal.hidden = false;
+            document.body.classList.add('modal-open');
+            var firstInput = databaseModal.querySelector('input:not([type="hidden"]), select');
+            if (firstInput) firstInput.focus();
+        };
+        var closeDatabaseModal = function () {
+            databaseModal.hidden = true;
+            document.body.classList.remove('modal-open');
+            if (lastDatabaseModalTrigger) lastDatabaseModalTrigger.focus();
+        };
+        document.querySelectorAll('[data-open-database-modal]').forEach(function (button) {
+            button.addEventListener('click', function () { openDatabaseModal(button); });
+        });
+        databaseModal.querySelectorAll('[data-close-database-modal]').forEach(function (button) {
+            button.addEventListener('click', closeDatabaseModal);
+        });
+        databaseModal.addEventListener('click', function (event) {
+            if (event.target === databaseModal) closeDatabaseModal();
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !databaseModal.hidden) closeDatabaseModal();
+        });
+        if (!databaseModal.hidden) openDatabaseModal();
+    }
 
     // Beralih antara preview README dan isi Markdown mentah.
     var readmeButtons = document.querySelectorAll('[data-readme-mode]');
