@@ -4,10 +4,6 @@
     header('Expires: '.gmdate('D, d M Y H:i:s \G\M\T', time() + (10 * 60)));
     header("Cache-Control: no-store, no-cache, must-revalidate");
     header('Pragma: no-cache');
-    header('Access-Control-Allow-Origin: *');
-    header('Access-Control-Allow-Credentials: false');
-    header("Access-Control-Allow-Methods: DELETE");
-    header("Access-Control-Allow-Headers: X-Requested-With, Content-Type, Accept, Origin, x-token, token");
 
     date_default_timezone_set('UTC');
 
@@ -30,27 +26,25 @@
         exit;
     }
 
-    function getRequestHeader(string $name): string
-    {
-        if (function_exists('getallheaders')) {
-            $headers = getallheaders();
-            foreach ($headers as $key => $value) {
-                if (strtolower($key) === strtolower($name)) {
-                    return trim($value);
-                }
-            }
-        }
-
-        $headerKey = 'HTTP_' . strtoupper(str_replace('-', '_', $name));
-        return isset($_SERVER[$headerKey]) ? trim($_SERVER[$headerKey]) : '';
-    }
 
     $apiToken = getRequestHeader('token');
+    $accountToken = getRequestHeader('account_token');
     if (empty($apiToken)) {
         http_response_code(401);
         echo json_encode([
             "response" => [
                 "message" => "Token tidak ditemukan atau tidak valid",
+                "code" => 401
+            ],
+            "metadata" => []
+        ]);
+        exit;
+    }
+    if (empty($accountToken)) {
+        http_response_code(401);
+        echo json_encode([
+            "response" => [
+                "message" => "Token Sesi Akses Tidak Boleh Kosong",
                 "code" => 401
             ],
             "metadata" => []
@@ -111,6 +105,41 @@
                 "response" => [
                     "message" => "Token sudah kedaluwarsa",
                     "code" => 401
+                ],
+                "metadata" => []
+            ]);
+            exit;
+        }
+
+        $stmt = $Conn->prepare("SELECT accountId FROM account_token WHERE account_token = :account_token AND datetime_expired >= :nowUtc LIMIT 1");
+        $stmt->execute([
+            ':account_token' => $accountToken,
+            ':nowUtc' => $nowUtc
+        ]);
+        $accountTokenData = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!$accountTokenData) {
+            http_response_code(401);
+            echo json_encode([
+                "response" => [
+                    "message" => "account_token tidak valid",
+                    "code" => 401
+                ],
+                "metadata" => []
+            ]);
+            exit;
+        }
+
+        // Validasi izin akun untuk mengakses fitur API Key.
+        $accountId = (int) $accountTokenData['accountId'];
+        $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
+        $stmt->execute([':feature_name' => 'Delete Credential']);
+        $feature = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!$feature || !ValidatePermission($Conn, $accountId, (string) $feature['id_service_feature'])) {
+            http_response_code(403);
+            echo json_encode([
+                "response" => [
+                    "message" => "Permission denied for Delete Credential",
+                    "code" => 403
                 ],
                 "metadata" => []
             ]);

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . DIRECTORY_SEPARATOR . 'Environment.php';
+require_once __DIR__ . DIRECTORY_SEPARATOR . 'Helper.php';
 
 // Validasi variabel yang wajib tersedia untuk menjalankan aplikasi.
 function installerRequiredEnvironmentKeys(): array
@@ -29,6 +30,26 @@ function installerConnectToServer(array $settings): PDO
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES => false,
     ]);
+}
+
+// Buat koneksi PDO ke database target dengan zona waktu sesi UTC.
+function installerConnectToDatabase(array $settings): PDO
+{
+    $dsn = sprintf(
+        'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
+        $settings['DB_HOST'],
+        (int) $settings['DB_PORT'],
+        $settings['DB_NAME']
+    );
+
+    $connection = new PDO($dsn, $settings['DB_USER'], $settings['DB_PASSWORD'], [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+    ]);
+    $connection->exec("SET time_zone = '+00:00'");
+
+    return $connection;
 }
 
 // Periksa apakah database target belum memiliki tabel aplikasi.
@@ -63,6 +84,48 @@ function installerImportSchema(PDO $connection): void
     }
 }
 
+// Baca dan validasi daftar fitur standar yang disediakan bersama aplikasi.
+function installerReadServiceFeatures(): array
+{
+    $featurePath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'DB' . DIRECTORY_SEPARATOR . 'service_feature.json';
+    $featureJson = is_file($featurePath) ? file_get_contents($featurePath) : false;
+
+    if ($featureJson === false) {
+        throw new RuntimeException('File DB/service_feature.json tidak dapat dibaca.');
+    }
+
+    try {
+        $features = json_decode($featureJson, true, 512, JSON_THROW_ON_ERROR);
+    } catch (JsonException $exception) {
+        throw new RuntimeException('Format DB/service_feature.json tidak valid.', 0, $exception);
+    }
+
+    if (!is_array($features) || $features === []) {
+        throw new RuntimeException('DB/service_feature.json harus berisi daftar fitur.');
+    }
+
+    $featureIds = [];
+    foreach ($features as $feature) {
+        if (!is_array($feature)
+            || !isset($feature['id_service_feature'], $feature['feature_name'], $feature['feature_category'])
+            || !is_int($feature['id_service_feature'])
+            || $feature['id_service_feature'] < 1
+            || trim((string) $feature['feature_name']) === ''
+            || trim((string) $feature['feature_category']) === ''
+        ) {
+            throw new RuntimeException('Data fitur pada DB/service_feature.json tidak lengkap atau tidak valid.');
+        }
+
+        if (isset($featureIds[$feature['id_service_feature']])) {
+            throw new RuntimeException('id_service_feature pada DB/service_feature.json tidak boleh duplikat.');
+        }
+
+        $featureIds[$feature['id_service_feature']] = true;
+    }
+
+    return $features;
+}
+
 // Buat level Admin serta akun administrator pertama pada database baru.
 function installerCreateInitialAdmin(PDO $connection, string $name, string $email, string $password): void
 {
@@ -75,6 +138,8 @@ function installerCreateInitialAdmin(PDO $connection, string $name, string $emai
     if (mb_strlen($password) < 12) {
         throw new InvalidArgumentException('Password administrator minimal 12 karakter.');
     }
+
+    $features = installerReadServiceFeatures();
 
     $connection->beginTransaction();
 
@@ -103,6 +168,38 @@ function installerCreateInitialAdmin(PDO $connection, string $name, string $emai
             ':password' => password_hash($password, PASSWORD_DEFAULT),
             ':created_date' => gmdate('Y-m-d H:i:s'),
         ]);
+        $accountId = (int) $connection->lastInsertId();
+
+        $featureStatement = $connection->prepare(
+            'INSERT INTO service_feature (id_service_feature, feature_name, feature_category, feature_description) ' .
+            'VALUES (:id_service_feature, :feature_name, :feature_category, :feature_description)'
+        );
+        $levelReferenceStatement = $connection->prepare(
+            'INSERT INTO account_level_reference (id_account_level, id_service_feature) ' .
+            'VALUES (:id_account_level, :id_service_feature)'
+        );
+        $permissionStatement = $connection->prepare(
+            'INSERT INTO account_permission (accountId, id_service_feature) ' .
+            'VALUES (:account_id, :id_service_feature)'
+        );
+
+        foreach ($features as $feature) {
+            $featureId = (int) $feature['id_service_feature'];
+            $featureStatement->execute([
+                ':id_service_feature' => $featureId,
+                ':feature_name' => trim((string) $feature['feature_name']),
+                ':feature_category' => trim((string) $feature['feature_category']),
+                ':feature_description' => trim((string) ($feature['feature_description'] ?? '')),
+            ]);
+            $levelReferenceStatement->execute([
+                ':id_account_level' => $levelId,
+                ':id_service_feature' => $featureId,
+            ]);
+            $permissionStatement->execute([
+                ':account_id' => $accountId,
+                ':id_service_feature' => $featureId,
+            ]);
+        }
 
         $connection->commit();
     } catch (Throwable $exception) {
@@ -151,7 +248,7 @@ function installerGetStatus(): array
     try {
         $server = installerConnectToServer($envValues);
         $tables = installerGetDatabaseTables($server, $envValues['DB_NAME']);
-        $requiredTables = ['account', 'account_level', 'service_feature'];
+        $requiredTables = ['account', 'account_level', 'service_feature', 'api_key'];
         $schemaExists = count(array_intersect($requiredTables, $tables)) === count($requiredTables);
 
         if (!$schemaExists) {
@@ -164,12 +261,7 @@ function installerGetStatus(): array
             ];
         }
 
-        $connection = new PDO(
-            sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $envValues['DB_HOST'], $envValues['DB_PORT'], $envValues['DB_NAME']),
-            $envValues['DB_USER'],
-            $envValues['DB_PASSWORD'],
-            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
-        );
+        $connection = installerConnectToDatabase($envValues);
         $accountCount = (int) $connection->query('SELECT COUNT(*) FROM account')->fetchColumn();
 
         if ($accountCount === 0) {
@@ -262,25 +354,145 @@ function installerRun(array $formData): void
             throw new RuntimeException('Database tujuan tidak kosong atau skemanya tidak lengkap. Pilih database baru yang kosong.');
         }
 
-        $connection = new PDO(
-            sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $host, (int) $port, $databaseName),
-            $dbUser,
-            $dbPassword,
-            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
-        );
+        $connection = installerConnectToDatabase($settings);
         if ((int) $connection->query('SELECT COUNT(*) FROM account')->fetchColumn() > 0) {
             throw new RuntimeException('Database sudah memiliki akun. Wizard tidak akan menimpa instalasi yang ada.');
         }
     } else {
         $settings['APP_ENV'] = 'production';
-        $connection = new PDO(
-            sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $host, (int) $port, $databaseName),
-            $dbUser,
-            $dbPassword,
-            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
-        );
+        $connection = installerConnectToDatabase($settings);
         installerImportSchema($connection);
     }
 
     installerCreateInitialAdmin($connection, $name, $email, $password);
+}
+
+// Hitung jumlah kredensial api_key yang terdaftar saat ini.
+function installerCountApiKeys(PDO $connection): int
+{
+    return (int) $connection->query('SELECT COUNT(*) FROM api_key')->fetchColumn();
+}
+
+// Validasi akun administrator dan tambahkan kredensial baru pada tabel api_key.
+function installerCreateApiKey(PDO $connection, array $formData): array
+{
+    // Validasi kredensial administrator untuk otorisasi pembuatan API Key.
+    $authEmail = trim((string) ($formData['auth_email'] ?? ''));
+    $authPassword = (string) ($formData['auth_password'] ?? '');
+
+    if ($authEmail === '' || filter_var($authEmail, FILTER_VALIDATE_EMAIL) === false || $authPassword === '') {
+        throw new InvalidArgumentException('Email dan password administrator yang valid wajib diisi untuk verifikasi.');
+    }
+
+    // Validasi dan sanitasi input kredensial api_key sesuai standar endpoint token.
+    $apiName = validateAndSanitizeInput((string) ($formData['api_name'] ?? ''));
+    $apiDescription = validateAndSanitizeInput((string) ($formData['api_description'] ?? ''));
+    $clientId = validateAndSanitizeInput((string) ($formData['client_id'] ?? ''));
+    $clientKeyRaw = trim((string) ($formData['client_key'] ?? ''));
+    $clientKey = validateAndSanitizeInput($clientKeyRaw);
+    $expiredDurationRaw = trim((string) ($formData['expired_duration'] ?? ''));
+    $statusRaw = trim((string) ($formData['api_status'] ?? '1'));
+
+    if ($apiName === '' || mb_strlen($apiName) > 255) {
+        throw new InvalidArgumentException('Nama API wajib diisi (maksimal 255 karakter).');
+    }
+    if ($apiDescription === '') {
+        throw new InvalidArgumentException('Deskripsi singkat API wajib diisi.');
+    }
+    if ($clientId === '' || mb_strlen($clientId) > 255) {
+        throw new InvalidArgumentException('Client ID wajib diisi (maksimal 255 karakter).');
+    }
+    if ($clientKey === '' || mb_strlen($clientKeyRaw) < 8) {
+        throw new InvalidArgumentException('Client Key minimal 8 karakter.');
+    }
+    if (!ctype_digit($expiredDurationRaw) || (int) $expiredDurationRaw < 1) {
+        throw new InvalidArgumentException('Durasi kedaluwarsa token harus berupa bilangan bulat positif (dalam jam).');
+    }
+    if (!in_array($statusRaw, ['0', '1'], true)) {
+        throw new InvalidArgumentException('Status API Key harus bernilai aktif (1) atau nonaktif (0).');
+    }
+
+    $expiredDuration = (int) $expiredDurationRaw;
+    $status = (int) $statusRaw;
+
+    // Verifikasi akun administrator melalui JOIN tabel account dan account_level.
+    $accountStatement = $connection->prepare(
+        'SELECT a.accountId, a.password, a.status, al.level_name ' .
+        'FROM account a ' .
+        'LEFT JOIN account_level al ON a.id_account_level = al.id_account_level ' .
+        'WHERE a.email = :email LIMIT 1'
+    );
+    $accountStatement->execute([':email' => $authEmail]);
+    $account = $accountStatement->fetch();
+
+    if (!$account || $account['status'] !== '1' || !password_verify($authPassword, (string) $account['password'])) {
+        throw new InvalidArgumentException('Email atau password administrator tidak valid atau akun tidak aktif.');
+    }
+
+    $levelName = strtolower(trim((string) ($account['level_name'] ?? '')));
+    if (!in_array($levelName, ['admin', 'administrator', 'super admin'], true)) {
+        throw new InvalidArgumentException('Hanya akun dengan level Administrator yang diizinkan menambahkan API Key.');
+    }
+
+    // Simpan kredensial api_key awal dalam transaksi; halaman awal hanya mengizinkan 1 kali penambahan.
+    $connection->beginTransaction();
+
+    try {
+        if (installerCountApiKeys($connection) > 0) {
+            throw new InvalidArgumentException('Kredensial api_key sudah terdaftar. Penambahan melalui halaman awal hanya dapat dilakukan 1 kali.');
+        }
+
+        $duplicateStatement = $connection->prepare(
+            'SELECT id_api_key FROM api_key WHERE client_id = :client_id LIMIT 1'
+        );
+        $duplicateStatement->execute([':client_id' => $clientId]);
+
+        if ($duplicateStatement->fetch()) {
+            throw new InvalidArgumentException('Client ID sudah digunakan. Gunakan Client ID lain.');
+        }
+
+        $hashedClientKey = password_hash($clientKey, PASSWORD_DEFAULT);
+        $datetimeNow = gmdate('Y-m-d H:i:s');
+
+        $insertStatement = $connection->prepare(
+            'INSERT INTO api_key (api_name, api_description, client_id, client_key, expired_duration, datetime_create, datetime_update, status) ' .
+            'VALUES (:api_name, :api_description, :client_id, :client_key, :expired_duration, :datetime_create, :datetime_update, :status)'
+        );
+        $insertStatement->execute([
+            ':api_name' => $apiName,
+            ':api_description' => $apiDescription,
+            ':client_id' => $clientId,
+            ':client_key' => $hashedClientKey,
+            ':expired_duration' => $expiredDuration,
+            ':datetime_create' => $datetimeNow,
+            ':datetime_update' => $datetimeNow,
+            ':status' => $status,
+        ]);
+
+        $insertId = (int) $connection->lastInsertId();
+
+        if ($status === 1) {
+            $deactivateStatement = $connection->prepare(
+                'UPDATE api_key SET status = 0 WHERE id_api_key <> :id_api_key'
+            );
+            $deactivateStatement->execute([':id_api_key' => $insertId]);
+        }
+
+        $connection->commit();
+
+        return [
+            'id_api_key' => $insertId,
+            'api_name' => $apiName,
+            'client_id' => $clientId,
+            'expired_duration' => $expiredDuration,
+            'status' => $status,
+            'datetime_create' => $datetimeNow,
+        ];
+    } catch (Throwable $exception) {
+        if ($connection->inTransaction()) {
+            $connection->rollBack();
+        }
+
+        throw $exception;
+    }
 }

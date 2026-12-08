@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 04, 2026 at 11:52 AM
+-- Generation Time: Dec 07, 2026 at 05:23 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS `account_level` (
   `level_name` varchar(255) NOT NULL,
   `level_description` text NOT NULL,
   PRIMARY KEY (`id_account_level`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Menjelaskan level, entitas, akses';
 
 -- --------------------------------------------------------
 
@@ -68,10 +68,10 @@ CREATE TABLE IF NOT EXISTS `account_level` (
 DROP TABLE IF EXISTS `account_level_reference`;
 CREATE TABLE IF NOT EXISTS `account_level_reference` (
   `id_account_level_reference` int UNSIGNED NOT NULL AUTO_INCREMENT,
-  `id_account` int UNSIGNED NOT NULL,
+  `id_account_level` int UNSIGNED NOT NULL COMMENT 'ID Level Akun',
   `id_service_feature` int UNSIGNED NOT NULL,
   PRIMARY KEY (`id_account_level_reference`),
-  KEY `reference_to_account` (`id_account`),
+  KEY `reference_to_account` (`id_account_level`),
   KEY `reference_to_features` (`id_service_feature`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Referensi fitur standar yang dapat di akses oleh user';
 
@@ -89,7 +89,7 @@ CREATE TABLE IF NOT EXISTS `account_permission` (
   PRIMARY KEY (`id_account_permission`),
   KEY `permission_to_account` (`accountId`),
   KEY `permission_to_features` (`id_service_feature`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Menghubungkan aantara account dan service feature ';
 
 -- --------------------------------------------------------
 
@@ -107,7 +107,7 @@ CREATE TABLE IF NOT EXISTS `account_token` (
   `datetime_expired` datetime NOT NULL,
   PRIMARY KEY (`id_account_token`),
   KEY `account_token_to_account` (`accountId`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Menyimpan token akses pengguna setelah login berhasil';
 
 -- --------------------------------------------------------
 
@@ -183,7 +183,7 @@ CREATE TABLE IF NOT EXISTS `api_key` (
   `datetime_update` datetime NOT NULL COMMENT 'Kapan Terakhir Kali API Key Diubah',
   `status` tinyint(1) NOT NULL COMMENT 'Active Or Inactive',
   PRIMARY KEY (`id_api_key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Menyimpan data API Key';
 
 -- --------------------------------------------------------
 
@@ -252,7 +252,7 @@ CREATE TABLE IF NOT EXISTS `care_plan` (
   KEY `careplan_to_patient` (`patientId`),
   KEY `careplan_to_encounter` (`encounterId`),
   KEY `careplan_to_medicalpersonel` (`medicalPersonelId`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Data care plan atau rencana perawatan';
 
 -- --------------------------------------------------------
 
@@ -327,7 +327,7 @@ CREATE TABLE IF NOT EXISTS `encounter` (
   KEY `encounter_to_inpatient_bed` (`inpatientBedId`),
   KEY `encounter_to_account_1` (`createBy`),
   KEY `encounter_to_account_2` (`updateBy`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Kunjungan pasien';
 
 -- --------------------------------------------------------
 
@@ -445,7 +445,7 @@ CREATE TABLE IF NOT EXISTS `general_consent` (
   KEY `id_kunjungan` (`id_kunjungan`),
   KEY `id_pasien` (`id_pasien`),
   KEY `petugas_edukasi_id` (`petugas_edukasi_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Pernyataan Pasien';
 
 -- --------------------------------------------------------
 
@@ -463,7 +463,7 @@ CREATE TABLE IF NOT EXISTS `icd` (
   PRIMARY KEY (`id_icd`),
   UNIQUE KEY `kode_2` (`kode`),
   KEY `kode` (`kode`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Referensi ICD';
 
 -- --------------------------------------------------------
 
@@ -631,7 +631,7 @@ CREATE TABLE IF NOT EXISTS `medication_multi_form` (
   `medicationFormSystem` varchar(255) DEFAULT NULL COMMENT 'System satuan/unit Satusehat',
   `conversionFactor` decimal(15,2) NOT NULL DEFAULT '1.00' COMMENT 'Faktor Konversi',
   PRIMARY KEY (`medicationMultiFormId`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Satuan multi obat';
 
 -- --------------------------------------------------------
 
@@ -968,7 +968,7 @@ CREATE TABLE IF NOT EXISTS `rate_limit` (
   UNIQUE KEY `uk_rate_limit` (`ip_address`,`endpoint`,`request_time`),
   KEY `idx_cleanup` (`request_time`),
   KEY `idx_endpoint` (`endpoint`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Catatan Rate Limit';
 
 -- --------------------------------------------------------
 
@@ -1095,7 +1095,7 @@ CREATE TABLE IF NOT EXISTS `service_feature` (
   `feature_category` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `feature_description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,
   PRIMARY KEY (`id_service_feature`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Fitur Service Aplikasi';
 
 -- --------------------------------------------------------
 
@@ -1190,8 +1190,8 @@ ALTER TABLE `account`
 -- Constraints for table `account_level_reference`
 --
 ALTER TABLE `account_level_reference`
-  ADD CONSTRAINT `reference_to_account` FOREIGN KEY (`id_account`) REFERENCES `account` (`accountId`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `reference_to_features` FOREIGN KEY (`id_service_feature`) REFERENCES `service_feature` (`id_service_feature`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `reference_to_features` FOREIGN KEY (`id_service_feature`) REFERENCES `service_feature` (`id_service_feature`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `reference_to_level` FOREIGN KEY (`id_account_level`) REFERENCES `account_level` (`id_account_level`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `account_permission`

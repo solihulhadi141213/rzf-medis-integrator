@@ -4,10 +4,6 @@
     header('Expires: '.gmdate('D, d M Y H:i:s \G\M\T', time() + (10 * 60)));
     header("Cache-Control: no-store, no-cache, must-revalidate");
     header('Pragma: no-cache');
-    header('Access-Control-Allow-Origin: *');
-    header('Access-Control-Allow-Credentials: false');
-    header("Access-Control-Allow-Methods: GET");
-    header("Access-Control-Allow-Headers: X-Requested-With, Content-Type, Accept, Origin, x-token, token");
 
     date_default_timezone_set('UTC');
 
@@ -28,18 +24,6 @@
             "metadata" => []
         ]);
         exit;
-    }
-
-    function getRequestHeader(string $name): string
-    {
-        if (function_exists('getallheaders')) {
-            $headers = getallheaders();
-            foreach ($headers as $key => $value) {
-                if (strtolower($key) === strtolower($name)) return trim($value);
-            }
-        }
-        $headerKey = 'HTTP_' . strtoupper(str_replace('-', '_', $name));
-        return isset($_SERVER[$headerKey]) ? trim($_SERVER[$headerKey]) : '';
     }
 
     $apiToken = getRequestHeader('token');

@@ -60,7 +60,7 @@ Saat ini aplikasi telah memiliki fitur berikut.
 
 ## API Key Management
 
-- Generate API Key: membuat kredensial API baru untuk aplikasi klien.
+- Generate API Key: membuat kredensial API awal 1 kali melalui `index.php` saat tabel `api_key` masih kosong (dengan verifikasi akun Administrator), serta pengelolaan API Key berikutnya melalui endpoint API.
 - List API Key: menampilkan daftar API Key yang terdaftar.
 - Update API Key: memperbarui informasi dan status API Key.
 - Delete API Key: menghapus API Key dari sistem.
@@ -94,11 +94,14 @@ Proxy digunakan agar file tidak diakses secara langsung dari folder storage.
 
 - API Key Validation: memastikan request datang dari aplikasi yang terdaftar.
 - Token Authentication: memeriksa token aktif untuk setiap panggilan API.
+- CORS: seluruh service API menggunakan `_Config/Cors.php` melalui `_Config/Helper.php`. Atur origin yang diizinkan pada `CORS_ALLOWED_ORIGINS` di `.env`; preflight `OPTIONS` dan header CORS dikelola secara terpusat.
 - Rate Limiter: membatasi jumlah request per interval waktu untuk mencegah penyalahgunaan.
 - Installation Wizard: menyiapkan `.env`, database, skema, level Admin, dan akun administrator awal.
+- API Key Setup pada `index.php`: formulir penambahan kredensial `api_key` awal yang hanya aktif ketika tabel `api_key` masih kosong (maksimal 1 kali dari halaman awal) dengan proteksi CSRF, verifikasi akun Administrator, hashing `client_key`, dan pencatatan waktu UTC.
 - Halaman utama menampilkan dokumentasi lokal dari `README.md`.
 - Helper Validation: sanitasi input dan validasi data request.
 - Permission Access: memastikan akun hanya mengakses fitur yang diizinkan.
+- Pengelolaan API Key memerlukan izin fitur `Create Credential`, `List Credential`, `Update Credential`, atau `Delete Credential` sesuai endpoint, berdasarkan data `account_permission`.
 
 ## Available API Endpoints
 
@@ -117,6 +120,7 @@ Beberapa endpoint API yang tersedia di folder `_API`:
 - `_API/Account/UpdateAccountPermission.php`: mengelola hak akses akun.
 - `_API/Account/UpdateAccountPhoto.php`: memperbarui foto akun.
 - `_API/Account/DetailAccount.php`: menampilkan detail akun.
+- `_API/Profile/DetailProfile.php`: menampilkan detail profile akun sesuai sesi `account_token`.
 - `_API/Account/ListAccount.php`: daftar akun.
 - `_API/Account/ListAccountLevel.php`: menampilkan level akun.
 - `_API/Account/ListServiceFeature.php`: menampilkan fitur layanan.
@@ -243,10 +247,11 @@ rzf-medis-integrator
 
 | No | Tabel                       | Structure  | Default Data   |
 |----|-----------------------------|-----------:|----------------|
-| 1  |  account                    | Ya         |      Tidak     |
-| 2  |  account_level              | Ya         |      Tidak     |
-| 3  |  account_level_reference    | Ya         |      Tidak     |
-| 4  |  account_permission         | Ya         |      Tidak     |
+| 1  |  account                    | Ya         | Akun administrator awal |
+| 2  |  account_level              | Ya         | Level Admin |
+| 3  |  account_level_reference    | Ya         | Semua fitur standar untuk level Admin |
+| 4  |  account_permission         | Ya         | Semua fitur standar untuk akun administrator |
+| 5  |  service_feature            | Ya         | Daftar dari `DB/service_feature.json` |
 
 
 # Persyaratan
@@ -320,7 +325,9 @@ Perintah ini memasang Dotenv untuk membaca konfigurasi lokal dan Parsedown untuk
 
 Buka alamat project pada browser. Jika konfigurasi atau instalasi belum siap, halaman utama menampilkan tautan **Installation Wizard**. Isi URL aplikasi, koneksi database, batas rate limit, serta nama, email, dan password administrator awal.
 
-Wizard membuat `.env`, membuat database yang ditentukan pada `DB_NAME`, mengimpor `DB/schema.sql` hanya pada database kosong, lalu membuat level `Admin` dan menautkan akun yang diisi ke level tersebut. Pengguna database harus memiliki izin `CREATE DATABASE`, `CREATE TABLE`, `ALTER`, `SELECT`, dan `INSERT`. Password administrator minimal 12 karakter. Wizard tidak membuat pengaturan profil fasilitas.
+Wizard membuat `.env`, membuat database yang ditentukan pada `DB_NAME`, mengimpor `DB/schema.sql` hanya pada database kosong, lalu membuat level `Admin` dan akun administrator. Wizard memuat daftar fitur dari `DB/service_feature.json`, menghubungkan semua fitur ke level tersebut melalui `account_level_reference`, dan memberikan semua izin fitur itu kepada akun awal melalui `account_permission`. Pengguna database harus memiliki izin `CREATE DATABASE`, `CREATE TABLE`, `ALTER`, `SELECT`, dan `INSERT`. Password administrator minimal 12 karakter. Wizard tidak membuat pengaturan profil fasilitas.
+
+Setelah instalasi selesai dan akun administrator tersedia, halaman utama `index.php` memeriksa apakah tabel `api_key` sudah memiliki kredensial. Jika belum ada kredensial, sistem menampilkan bagian **Kredensial API Key Awal** (`#api-key`) untuk menambahkan 1 kredensial awal (`client_key` minimal 8 karakter dan di-hash dengan `password_hash`, wajib diverifikasi email dan password Administrator aktif). Penambahan dari halaman awal hanya dapat dilakukan 1 kali; setelah kredensial awal terdaftar, pengelolaan API Key selanjutnya dilakukan melalui `POST /_API/ApiKey/CreateApiKey.php` dan klien dapat meminta token melalui `POST /_API/Token/get_token.php`.
 
 Jika database tujuan sudah berisi tabel, wizard menghentikan proses tanpa menghapus atau menimpa data. Pilih database baru yang kosong. File `.env` berisi kredensial dan tidak boleh dimasukkan ke Git.
 

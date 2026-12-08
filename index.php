@@ -2,7 +2,7 @@
 require_once __DIR__ . DIRECTORY_SEPARATOR . '_Config' . DIRECTORY_SEPARATOR . 'Environment.php';
 require_once __DIR__ . DIRECTORY_SEPARATOR . '_Config' . DIRECTORY_SEPARATOR . 'Installer.php';
 
-// Siapkan sesi untuk token CSRF Installation Wizard.
+// Inisialisasi sesi untuk proteksi CSRF pada formulir wizard dan API Key.
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_set_cookie_params([
         'httponly' => true,
@@ -16,34 +16,53 @@ if (empty($_SESSION['installer_csrf'])) {
     $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
 }
 
+// Periksa status kesiapan instalasi aplikasi.
 $status = installerGetStatus();
 $installError = '';
+$apiKeyError = '';
 
-// Proses pembuatan akun awal atau instalasi baru.
+// Proses permintaan POST untuk instalasi awal, pembuatan admin, atau penambahan API Key.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrfToken = (string) ($_POST['csrf_token'] ?? '');
+    $setupMode = (string) ($_POST['setup_mode'] ?? 'install');
 
     if (!hash_equals((string) $_SESSION['installer_csrf'], $csrfToken)) {
-        $installError = 'Sesi formulir tidak valid. Muat ulang halaman lalu coba kembali.';
+        $csrfMessage = 'Sesi formulir tidak valid. Muat ulang halaman lalu coba kembali.';
+        if ($setupMode === 'create_api_key') {
+            $apiKeyError = $csrfMessage;
+        } else {
+            $installError = $csrfMessage;
+        }
+    } elseif ($setupMode === 'create_api_key') {
+        try {
+            if (!$status['ready']) {
+                throw new InvalidArgumentException('Selesaikan instalasi database dan akun administrator terlebih dahulu.');
+            }
+
+            $environment = installerReadEnvironmentFile();
+            $connection = installerConnectToDatabase($environment);
+            $createdApiKey = installerCreateApiKey($connection, $_POST);
+
+            $_SESSION['api_key_created'] = $createdApiKey;
+            $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
+            header('Location: index.php?api_key_created=1#api-key', true, 303);
+            exit;
+        } catch (Throwable $exception) {
+            error_log('[API Key Setup] ' . $exception::class . ': ' . $exception->getMessage());
+            $apiKeyError = $exception instanceof InvalidArgumentException
+                ? $exception->getMessage()
+                : 'Kredensial API Key gagal disimpan. Periksa koneksi database dan log server.';
+            $status = installerGetStatus();
+        }
     } else {
         try {
-            if (($_POST['setup_mode'] ?? '') === 'create_admin') {
+            if ($setupMode === 'create_admin') {
                 $adminPassword = (string) ($_POST['admin_password'] ?? '');
                 if ($adminPassword !== (string) ($_POST['admin_password_confirm'] ?? '')) {
                     throw new InvalidArgumentException('Password dan konfirmasi password harus sama.');
                 }
                 $environment = installerReadEnvironmentFile();
-                $connection = new PDO(
-                    sprintf(
-                        'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
-                        $environment['DB_HOST'],
-                        (int) $environment['DB_PORT'],
-                        $environment['DB_NAME']
-                    ),
-                    $environment['DB_USER'],
-                    $environment['DB_PASSWORD'],
-                    [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
-                );
+                $connection = installerConnectToDatabase($environment);
                 installerCreateInitialAdmin(
                     $connection,
                     trim((string) ($_POST['admin_name'] ?? '')),
@@ -55,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
-            header('Location: index.php?installed=1#installer', true, 303);
+            header('Location: index.php?installed=1#api-key', true, 303);
             exit;
         } catch (Throwable $exception) {
             error_log('[Installation Wizard] ' . $exception::class . ': ' . $exception->getMessage());
@@ -67,7 +86,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+// Siapkan data tampilan, jumlah kredensial api_key, dan dokumentasi README.md.
 $environment = installerReadEnvironmentFile();
+$apiKeyCount = null;
+if ($status['ready']) {
+    try {
+        $connection = installerConnectToDatabase($environment);
+        $apiKeyCount = installerCountApiKeys($connection);
+    } catch (Throwable $exception) {
+        error_log('[API Key Status] ' . $exception::class . ': ' . $exception->getMessage());
+    }
+}
+
+$createdApiKey = null;
+if (isset($_GET['api_key_created']) && isset($_SESSION['api_key_created']) && is_array($_SESSION['api_key_created'])) {
+    $createdApiKey = $_SESSION['api_key_created'];
+    unset($_SESSION['api_key_created']);
+}
+
 $readmePath = __DIR__ . DIRECTORY_SEPARATOR . 'README.md';
 $readmeContent = is_file($readmePath) ? file_get_contents($readmePath) : '# Dokumentasi belum tersedia';
 $markdown = new Parsedown();
@@ -75,6 +111,8 @@ $markdown->setSafeMode(true);
 $readmeHtml = $markdown->text($readmeContent === false ? '' : $readmeContent);
 $escape = static fn(mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $showInstaller = !$status['ready'];
+$canCreateInitialApiKey = $status['ready'] && $apiKeyCount === 0;
+$showApiKeySection = $canCreateInitialApiKey || $createdApiKey !== null || $apiKeyError !== '';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -123,6 +161,7 @@ $showInstaller = !$status['ready'];
             <div class="navbar-nav ms-auto">
                 <a class="nav-link" href="#beranda">Beranda</a>
                 <?php if ($showInstaller): ?><a class="nav-link" href="#installer">Installation Wizard</a><?php endif; ?>
+                <?php if ($showApiKeySection): ?><a class="nav-link" href="#api-key">Kredensial API Key</a><?php endif; ?>
                 <a class="nav-link" href="#dokumentasi">Dokumentasi</a>
             </div>
         </div>
@@ -149,7 +188,13 @@ $showInstaller = !$status['ready'];
                             <p class="alert alert-success py-2">Instalasi selesai. Level Admin dan akun administrator telah dibuat.</p>
                         <?php endif; ?>
                         <?php if ($status['ready']): ?>
-                            <p class="mb-0"><i class="bi bi-check-circle me-2"></i>Aplikasi siap digunakan.</p>
+                            <p class="mb-2"><i class="bi bi-check-circle me-2"></i>Aplikasi siap digunakan.</p>
+                            <?php if ($apiKeyCount === 0): ?>
+                                <p class="small text-warning mb-3"><i class="bi bi-key me-1"></i>Belum ada kredensial <code>api_key</code> terdaftar.</p>
+                                <a class="btn btn-light btn-sm" href="#api-key"><i class="bi bi-plus-circle me-1"></i>Tambah Kredensial API Key</a>
+                            <?php elseif ($apiKeyCount !== null): ?>
+                                <p class="small mb-0"><i class="bi bi-key me-1"></i>Kredensial <code>api_key</code> awal sudah terdaftar.</p>
+                            <?php endif; ?>
                         <?php else: ?>
                             <p class="mb-3"><i class="bi bi-exclamation-triangle me-2"></i><?= $escape($status['message']) ?></p>
                             <a class="btn btn-warning" href="#installer">Buka Installation Wizard</a>
@@ -260,6 +305,106 @@ $showInstaller = !$status['ready'];
     </section>
     <?php endif; ?>
 
+    <?php if ($showApiKeySection): ?>
+    <section class="section-space" id="api-key">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-9">
+                    <div class="card panel">
+                        <div class="card-body p-4 p-lg-5">
+                            <h2 class="h3 mb-2"><i class="bi bi-key me-2 text-success"></i>Kredensial API Key Awal</h2>
+                            <p class="text-secondary mb-4">Kredensial pada tabel <code>api_key</code> digunakan oleh aplikasi klien untuk memperoleh token akses melalui <code>POST /_API/Token/get_token.php</code>. Penambahan melalui halaman awal hanya dapat dilakukan 1 kali saat tabel <code>api_key</code> masih kosong.</p>
+
+                            <?php if ($createdApiKey !== null): ?>
+                                <div class="alert alert-success" role="alert">
+                                    <strong>Kredensial API Key awal berhasil ditambahkan.</strong>
+                                    <ul class="mb-0 mt-2 small">
+                                        <li>Nama API: <strong><?= $escape($createdApiKey['api_name']) ?></strong></li>
+                                        <li>Client ID: <code><?= $escape($createdApiKey['client_id']) ?></code></li>
+                                        <li>Durasi Token: <?= $escape($createdApiKey['expired_duration']) ?> jam</li>
+                                        <li>Status: <?= (int) $createdApiKey['status'] === 1 ? 'Aktif' : 'Nonaktif' ?></li>
+                                        <li>Dibuat (UTC): <code><?= $escape($createdApiKey['datetime_create']) ?></code></li>
+                                    </ul>
+                                    <div class="mt-2 small">Simpan <code>client_id</code> dan <code>client_key</code> di tempat aman. Nilai <code>client_key</code> disimpan dalam bentuk hash dan tidak dapat ditampilkan kembali.</div>
+                                </div>
+                            <?php endif; ?>
+
+                            <?php if ($apiKeyError !== ''): ?>
+                                <div class="alert alert-danger" role="alert"><?= $escape($apiKeyError) ?></div>
+                            <?php endif; ?>
+
+                            <?php if ($canCreateInitialApiKey): ?>
+                            <form method="post" action="index.php#api-key" autocomplete="off">
+                                <input type="hidden" name="csrf_token" value="<?= $escape($_SESSION['installer_csrf']) ?>">
+                                <input type="hidden" name="setup_mode" value="create_api_key">
+
+                                <h3 class="h5 mt-2 mb-3">Data kredensial aplikasi klien</h3>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label required" for="api_name">Nama API</label>
+                                        <input class="form-control" id="api_name" name="api_name" required maxlength="255" placeholder="Contoh: SIMRS Utama" value="<?= $escape($_POST['api_name'] ?? '') ?>">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label required" for="client_id">Client ID</label>
+                                        <div class="input-group">
+                                            <input class="form-control" id="client_id" name="client_id" required maxlength="255" placeholder="Contoh: simrs_client_01" value="<?= $escape($_POST['client_id'] ?? '') ?>">
+                                            <button class="btn btn-outline-secondary" type="button" data-generate-target="client_id" data-generate-prefix="client_">Acak</button>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label required" for="api_description">Deskripsi singkat</label>
+                                        <textarea class="form-control" id="api_description" name="api_description" rows="2" required placeholder="Penjelasan singkat integrasi atau aplikasi klien"><?= $escape($_POST['api_description'] ?? '') ?></textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label required" for="client_key">Client Key</label>
+                                        <div class="input-group">
+                                            <input class="form-control" id="client_key" name="client_key" type="password" minlength="8" autocomplete="new-password" required>
+                                            <button class="btn btn-outline-secondary" type="button" data-toggle-password="client_key" aria-label="Tampilkan atau sembunyikan Client Key"><i class="bi bi-eye"></i></button>
+                                            <button class="btn btn-outline-secondary" type="button" data-generate-target="client_key" data-generate-length="32">Acak</button>
+                                        </div>
+                                        <div class="form-text">Minimal 8 karakter. Disimpan sebagai hash menggunakan <code>password_hash</code>.</div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label required" for="expired_duration">Durasi token (jam)</label>
+                                        <input class="form-control" id="expired_duration" name="expired_duration" type="number" min="1" required value="<?= $escape($_POST['expired_duration'] ?? '24') ?>">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label required" for="api_status">Status</label>
+                                        <?php $selectedApiStatus = (string) ($_POST['api_status'] ?? '1'); ?>
+                                        <select class="form-select" id="api_status" name="api_status" required>
+                                            <option value="1"<?= $selectedApiStatus === '1' ? ' selected' : '' ?>>Aktif</option>
+                                            <option value="0"<?= $selectedApiStatus === '0' ? ' selected' : '' ?>>Nonaktif</option>
+                                        </select>
+                                        <div class="form-text">Status Aktif akan menonaktifkan API Key lainnya.</div>
+                                    </div>
+                                </div>
+
+                                <h3 class="h5 mt-4 mb-3">Verifikasi administrator</h3>
+                                <p class="text-secondary small">Masukkan akun administrator aktif untuk mengotorisasi penambahan kredensial awal pada <code>api_key</code>.</p>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label required" for="auth_email">Email administrator</label>
+                                        <input class="form-control" id="auth_email" name="auth_email" type="email" required maxlength="255" value="<?= $escape($_POST['auth_email'] ?? '') ?>">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label required" for="auth_password">Password administrator</label>
+                                        <input class="form-control" id="auth_password" name="auth_password" type="password" autocomplete="current-password" required>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-success btn-lg mt-4" type="submit"><i class="bi bi-key-fill me-2"></i>Simpan kredensial API Key</button>
+                            </form>
+                            <?php else: ?>
+                                <div class="alert alert-info mb-0">Kredensial <code>api_key</code> awal sudah terdaftar. Penambahan atau pengelolaan API Key berikutnya dilakukan melalui endpoint <code>/_API/ApiKey/CreateApiKey.php</code>.</div>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <?php endif; ?>
+
     <section class="section-space bg-white" id="dokumentasi">
         <div class="container">
             <div class="row justify-content-center">
@@ -280,5 +425,52 @@ $showInstaller = !$status['ready'];
     <div class="container"><small>&copy; <?= gmdate('Y') ?> RZF Medis Integrator</small></div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Helper antarmuka untuk menampilkan Client Key dan menghasilkan nilai acak yang aman.
+(function () {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+
+    function generateRandomString(length) {
+        var result = '';
+        if (window.crypto && window.crypto.getRandomValues) {
+            var bytes = new Uint32Array(length);
+            window.crypto.getRandomValues(bytes);
+            for (var i = 0; i < length; i++) {
+                result += chars.charAt(bytes[i] % chars.length);
+            }
+            return result;
+        }
+        for (var j = 0; j < length; j++) {
+            result += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return result;
+    }
+
+    document.querySelectorAll('[data-generate-target]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var target = document.getElementById(button.getAttribute('data-generate-target'));
+            if (!target) {
+                return;
+            }
+            var prefix = button.getAttribute('data-generate-prefix') || '';
+            var length = parseInt(button.getAttribute('data-generate-length') || '16', 10);
+            target.value = prefix + generateRandomString(length);
+            if (target.type === 'password') {
+                target.type = 'text';
+            }
+        });
+    });
+
+    document.querySelectorAll('[data-toggle-password]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var target = document.getElementById(button.getAttribute('data-toggle-password'));
+            if (!target) {
+                return;
+            }
+            target.type = target.type === 'password' ? 'text' : 'password';
+        });
+    });
+})();
+</script>
 </body>
 </html>

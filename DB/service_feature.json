@@ -1,0 +1,350 @@
+[
+    {
+        "id_service_feature" : 1,
+        "feature_name"       : "Create Credential",
+        "feature_category"   : "Aplication Credential",
+        "feature_description": "Membuat API Key Baru"
+    },
+    {
+        "id_service_feature" : 2,
+        "feature_name"       : "Update Credential",
+        "feature_category"   : "Aplication Credential",
+        "feature_description": "Mengupdate API Key"
+    },
+    {
+        "id_service_feature" : 3,
+        "feature_name"       : "Delete Credential",
+        "feature_category"   : "Aplication Credential",
+        "feature_description": "Menghapus API Key"
+    },
+    {
+        "id_service_feature" : 4,
+        "feature_name"       : "List Credential",
+        "feature_category"   : "Aplication Credential",
+        "feature_description": "Menampilkan Daftar API Key"
+    },
+    {
+        "id_service_feature" : 5,
+        "feature_name"       : "Detail Account Profile",
+        "feature_category"   : "Profile",
+        "feature_description": "Menampilkan Detail Profile Pengguna"
+    },
+    {
+        "id_service_feature" : 6,
+        "feature_name"       : "Edit Account Profile",
+        "feature_category"   : "Profile",
+        "feature_description": "Mengupdate Nama, Email dan Kontak Profile Pengguna"
+    },
+    {
+        "id_service_feature" : 7,
+        "feature_name"       : "Edit Password Profile",
+        "feature_category"   : "Profile",
+        "feature_description": "Mengupdate Password Profile Pengguna"
+    },
+    {
+        "id_service_feature" : 8,
+        "feature_name"       : "Edit Foto Profile",
+        "feature_category"   : "Profile",
+        "feature_description": "Mengupdate Foto Profile Pengguna"
+    },
+    {
+        "id_service_feature" : 9,
+        "feature_name"       : "Detail Account",
+        "feature_category"   : "Account",
+        "feature_description": "Menampilkan Detail Akun Pengguna"
+    },
+    {
+        "id_service_feature" : 10,
+        "feature_name"       : "List Account",
+        "feature_category"   : "Account",
+        "feature_description": "Menampilkan Daftar Akun Pengguna"
+    },
+    {
+        "id_service_feature" : 11,
+        "feature_name"       : "Create Account",
+        "feature_category"   : "Account",
+        "feature_description": "Membuat, Menambah Akun Pengguna Baru"
+    },
+    {
+        "id_service_feature" : 12,
+        "feature_name"       : "Update Account",
+        "feature_category"   : "Account",
+        "feature_description": "Mengupdate Akun Pengguna"
+    },
+    {
+        "id_service_feature" : 13,
+        "feature_name"       : "Update Password Account",
+        "feature_category"   : "Account",
+        "feature_description": "Mengupdate Password Akun Pengguna"
+    },
+    {
+        "id_service_feature" : 14,
+        "feature_name"       : "Update Foto Account",
+        "feature_category"   : "Account",
+        "feature_description": "Mengupdate Foto Akun Pengguna"
+    },
+    {
+        "id_service_feature" : 15,
+        "feature_name"       : "Update Account Permission",
+        "feature_category"   : "Account",
+        "feature_description": "Mengupdate Izin Akun Pengguna"
+    },
+    {
+        "id_service_feature" : 16,
+        "feature_name"       : "Update Account Level",
+        "feature_category"   : "Account",
+        "feature_description": "Mengupdate Level Akun Pengguna"
+    },
+    {
+        "id_service_feature" : 17,
+        "feature_name"       : "Delete Foto Account",
+        "feature_category"   : "Account",
+        "feature_description": "Menghapus Foto Akun Pengguna"
+    },
+    {
+        "id_service_feature" : 18,
+        "feature_name"       : "Delete Account",
+        "feature_category"   : "Account",
+        "feature_description": "Menghapus Akun Pengguna"
+    },
+    {
+        "id_service_feature" : 19,
+        "feature_name"       : "List Account Level",
+        "feature_category"   : "Account Level",
+        "feature_description": "Menampilkan Daftar Level Akun"
+    },
+    {
+        "id_service_feature" : 20,
+        "feature_name"       : "Create Account Level",
+        "feature_category"   : "Account Level",
+        "feature_description": "Membuat/menambah Level Akun Baru"
+    },
+    {
+        "id_service_feature" : 21,
+        "feature_name"       : "Update Account Level",
+        "feature_category"   : "Account Level",
+        "feature_description": "Mengupdate Level Akun Pengguna"
+    },
+    {
+        "id_service_feature" : 22,
+        "feature_name"       : "Update Account Level Reference",
+        "feature_category"   : "Account Level",
+        "feature_description": "Mengupdate Referensi Ijin Akses Level Akun Pengguna"
+    },
+    {
+        "id_service_feature" : 23,
+        "feature_name"       : "Delete Account Level",
+        "feature_category"   : "Account Level",
+        "feature_description": "Menghapus Level Akun Pengguna"
+    },
+    {
+        "id_service_feature" : 24,
+        "feature_name"       : "Status Credential Satusehat",
+        "feature_category"   : "Satusehat Credential",
+        "feature_description": "Mengetahui status koneksi dengan Satusehat API"
+    },
+    {
+        "id_service_feature" : 25,
+        "feature_name"       : "Detail Credential Satusehat",
+        "feature_category"   : "Satusehat Credential",
+        "feature_description": "Menampilkan Detail Credential Satusehat"
+    },
+    {
+        "id_service_feature" : 26,
+        "feature_name"       : "List Credential Satusehat",
+        "feature_category"   : "Satusehat Credential",
+        "feature_description": "Menampilkan Data Credential Satusehat"
+    },
+    {
+        "id_service_feature" : 27,
+        "feature_name"       : "Create Credential Satusehat",
+        "feature_category"   : "Satusehat Credential",
+        "feature_description": "Membuat/menambah Data Credential Satusehat"
+    },
+     {
+        "id_service_feature" : 28,
+        "feature_name"       : "Update Credential Satusehat",
+        "feature_category"   : "Satusehat Credential",
+        "feature_description": "Mengupdate Data Credential Satusehat"
+    },
+    {
+        "id_service_feature" : 29,
+        "feature_name"       : "Delete Credential Satusehat",
+        "feature_category"   : "Satusehat Credential",
+        "feature_description": "Menghapus Data Credential Satusehat"
+    },
+    {
+        "id_service_feature" : 30,
+        "feature_name"       : "List Allergen",
+        "feature_category"   : "Reference Allergen",
+        "feature_description": "Menampilkan Daftar Allergen"
+    },
+    {
+        "id_service_feature" : 31,
+        "feature_name"       : "Create Allergen",
+        "feature_category"   : "Reference Allergen",
+        "feature_description": "Membuat/menambah Data Allergen"
+    },
+    {
+        "id_service_feature" : 32,
+        "feature_name"       : "Update Allergen",
+        "feature_category"   : "Reference Allergen",
+        "feature_description": "Mengupdate Data Allergen"
+    },
+    {
+        "id_service_feature" : 33,
+        "feature_name"       : "Delete Allergen",
+        "feature_category"   : "Reference Allergen",
+        "feature_description": "Menghapus Data Allergen"
+    },
+    {
+        "id_service_feature" : 34,
+        "feature_name"       : "List Province",
+        "feature_category"   : "Reference Province",
+        "feature_description": "Menampilkan Daftar Provinsi"
+    },
+    {
+        "id_service_feature" : 35,
+        "feature_name"       : "Create Province",
+        "feature_category"   : "Reference Province",
+        "feature_description": "Membuat/menambah Data Provinsi"
+    },
+    {
+        "id_service_feature" : 36,
+        "feature_name"       : "Update Province",
+        "feature_category"   : "Reference Province",
+        "feature_description": "Mengupdate Data Provinsi"
+    },
+    {
+        "id_service_feature" : 37,
+        "feature_name"       : "Delete Province",
+        "feature_category"   : "Reference Province",
+        "feature_description": "Menghapus Data Provinsi"
+    },
+    {
+        "id_service_feature" : 38,
+        "feature_name"       : "List City",
+        "feature_category"   : "Reference City",
+        "feature_description": "Menampilkan Daftar Kota"
+    },
+    {
+        "id_service_feature" : 39,
+        "feature_name"       : "Create City",
+        "feature_category"   : "Reference City",
+        "feature_description": "Membuat/menambah Data Kota"
+    },
+    {
+        "id_service_feature" : 40,
+        "feature_name"       : "Update City",
+        "feature_category"   : "Reference City",
+        "feature_description": "Mengupdate Data Kota"
+    },
+    {
+        "id_service_feature" : 41,
+        "feature_name"       : "Delete City",
+        "feature_category"   : "Reference City",
+        "feature_description": "Menghapus Data Kota"
+    },
+    {
+        "id_service_feature" : 42,
+        "feature_name"       : "List District",
+        "feature_category"   : "Reference District",
+        "feature_description": "Menampilkan Daftar Kecamatan"
+    },
+    {
+        "id_service_feature" : 43,
+        "feature_name"       : "Create District",
+        "feature_category"   : "Reference District",
+        "feature_description": "Membuat/menambah Data Kecamatan"
+    },
+    {
+        "id_service_feature" : 44,
+        "feature_name"       : "Update District",
+        "feature_category"   : "Reference District",
+        "feature_description": "Mengupdate Data Kecamatan"
+    },
+    {
+        "id_service_feature" : 45,
+        "feature_name"       : "Delete District",
+        "feature_category"   : "Reference District",
+        "feature_description": "Menghapus Data Kecamatan"
+    },
+    {
+        "id_service_feature" : 46,
+        "feature_name"       : "List Vilage",
+        "feature_category"   : "Reference Vilage",
+        "feature_description": "Menampilkan Daftar Kelurahan"
+    },
+    {
+        "id_service_feature" : 47,
+        "feature_name"       : "Create Vilage",
+        "feature_category"   : "Reference Vilage",
+        "feature_description": "Membuat/menambah Data Kelurahan"
+    },
+    {
+        "id_service_feature" : 48,
+        "feature_name"       : "Update Vilage",
+        "feature_category"   : "Reference Vilage",
+        "feature_description": "Mengupdate Data Kelurahan"
+    },
+    {
+        "id_service_feature" : 49,
+        "feature_name"       : "Delete Vilage",
+        "feature_category"   : "Reference Vilage",
+        "feature_description": "Menghapus Data Kelurahan"
+    },
+    {
+        "id_service_feature" : 50,
+        "feature_name"       : "List Body Site",
+        "feature_category"   : "Reference Body Site",
+        "feature_description": "Menampilkan Daftar Referensi Lokasi Tubuh"
+    },
+    {
+        "id_service_feature" : 51,
+        "feature_name"       : "Create Body Site",
+        "feature_category"   : "Reference Body Site",
+        "feature_description": "Menambahkan Data Referensi Lokasi Tubuh"
+    },
+    {
+        "id_service_feature" : 52,
+        "feature_name"       : "Update Body Site",
+        "feature_category"   : "Reference Body Site",
+        "feature_description": "Mengupdate Daftar Referensi Lokasi Tubuh"
+    },
+    {
+        "id_service_feature" : 53,
+        "feature_name"       : "Delete Body Site",
+        "feature_category"   : "Reference Body Site",
+        "feature_description": "Menghapus Data Referensi Lokasi Tubuh"
+    },
+    {
+        "id_service_feature" : 54,
+        "feature_name"       : "List ICD",
+        "feature_category"   : "Reference ICD",
+        "feature_description": "Menampilkan Daftar ICD"
+    },
+    {
+        "id_service_feature" : 55,
+        "feature_name"       : "Create ICD",
+        "feature_category"   : "Reference ICD",
+        "feature_description": "Membuat/menambah Data ICD"
+    },
+    {
+        "id_service_feature" : 56,
+        "feature_name"       : "Update ICD",
+        "feature_category"   : "Reference ICD",
+        "feature_description": "Mengupdate Data ICD"
+    },
+    {
+        "id_service_feature" : 57,
+        "feature_name"       : "Delete ICD",
+        "feature_category"   : "Reference ICD",
+        "feature_description": "Menghapus Data ICD"
+    },
+    {
+        "id_service_feature" : 58,
+        "feature_name"       : "Search Medical Personel By NIK",
+        "feature_category"   : "Reference Medical Personel",
+        "feature_description": "Pencarian Nakes Berdasarkan NIK dari Resource Satusehat"
+    }
+]

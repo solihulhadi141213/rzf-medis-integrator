@@ -30,10 +30,6 @@
     header('Expires: ' . gmdate('D, d M Y H:i:s \G\M\T', time() + (10 * 60)));
     header("Cache-Control: no-store, no-cache, must-revalidate");
     header('Pragma: no-cache');
-    header('Access-Control-Allow-Origin: *');
-    header('Access-Control-Allow-Credentials: false');
-    header("Access-Control-Allow-Methods: PUT");
-    header("Access-Control-Allow-Headers: X-Requested-With, Content-Type, Accept, Origin, token, account_token");
 
     date_default_timezone_set('UTC');
 
