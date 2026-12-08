@@ -3,115 +3,141 @@
         "id_service_feature" : 1,
         "feature_name"       : "Create Credential",
         "feature_category"   : "Aplication Credential",
-        "feature_description": "Membuat API Key Baru"
+        "feature_description": "Membuat API Key Baru",
+        "endpoint"           : "_API/ApiKey/CreateApiKey.php"
     },
     {
         "id_service_feature" : 2,
         "feature_name"       : "Update Credential",
         "feature_category"   : "Aplication Credential",
-        "feature_description": "Mengupdate API Key"
+        "feature_description": "Mengupdate API Key",
+        "endpoint"           : "_API/ApiKey/UpdateApiKey.php"
     },
     {
         "id_service_feature" : 3,
         "feature_name"       : "Delete Credential",
         "feature_category"   : "Aplication Credential",
-        "feature_description": "Menghapus API Key"
+        "feature_description": "Menghapus API Key",
+        "endpoint"           : "_API/ApiKey/DeleteApiKey.php"
     },
     {
         "id_service_feature" : 4,
         "feature_name"       : "List Credential",
         "feature_category"   : "Aplication Credential",
-        "feature_description": "Menampilkan Daftar API Key"
+        "feature_description": "Menampilkan Daftar API Key",
+        "endpoint"           : "_API/ApiKey/ListApiKey.php"
     },
     {
         "id_service_feature" : 9,
         "feature_name"       : "Detail Account",
         "feature_category"   : "Account",
-        "feature_description": "Menampilkan Detail Akun Pengguna"
+        "feature_description": "Menampilkan Detail Akun Pengguna",
+        "endpoint"           : "_API/Account/DetailAccount.php"
     },
     {
         "id_service_feature" : 10,
         "feature_name"       : "List Account",
         "feature_category"   : "Account",
-        "feature_description": "Menampilkan Daftar Akun Pengguna"
+        "feature_description": "Menampilkan Daftar Akun Pengguna",
+        "endpoint"           : "_API/Account/ListAccount.php"
     },
     {
         "id_service_feature" : 11,
         "feature_name"       : "Create Account",
         "feature_category"   : "Account",
-        "feature_description": "Membuat, Menambah Akun Pengguna Baru"
+        "feature_description": "Membuat, Menambah Akun Pengguna Baru",
+        "endpoint"           : "_API/Account/CreateAccount.php"
     },
     {
         "id_service_feature" : 12,
         "feature_name"       : "Update Account",
         "feature_category"   : "Account",
-        "feature_description": "Mengupdate Akun Pengguna"
+        "feature_description": "Mengupdate Akun Pengguna",
+        "endpoint"           : "_API/Account/UpdateAccount.php"
     },
     {
         "id_service_feature" : 13,
         "feature_name"       : "Update Password Account",
         "feature_category"   : "Account",
-        "feature_description": "Mengupdate Password Akun Pengguna"
+        "feature_description": "Mengupdate Password Akun Pengguna",
+        "endpoint"           : "_API/Account/UpdatePasswordAccount.php"
     },
     {
         "id_service_feature" : 14,
         "feature_name"       : "Update Foto Account",
         "feature_category"   : "Account",
-        "feature_description": "Mengupdate Foto Akun Pengguna"
+        "feature_description": "Mengupdate Foto Akun Pengguna",
+        "endpoint"           : "_API/Account/UpdateFotoAccount.php"
     },
     {
         "id_service_feature" : 15,
         "feature_name"       : "Update Account Permission",
         "feature_category"   : "Account",
-        "feature_description": "Mengupdate Izin Akun Pengguna"
+        "feature_description": "Mengupdate Izin Akun Pengguna",
+        "endpoint"           : "_API/Account/UpdateAccountPermission.php"
     },
     {
         "id_service_feature" : 16,
         "feature_name"       : "Update Account Level",
         "feature_category"   : "Account",
-        "feature_description": "Mengupdate Level Akun Pengguna"
+        "feature_description": "Mengupdate Level Akun Pengguna",
+        "endpoint"           : "_API/Account/UpdateAccountLevel.php"
     },
     {
         "id_service_feature" : 17,
         "feature_name"       : "Delete Foto Account",
         "feature_category"   : "Account",
-        "feature_description": "Menghapus Foto Akun Pengguna"
+        "feature_description": "Menghapus Foto Akun Pengguna",
+        "endpoint"           : "_API/Account/DeleteFotoAccount.php"
     },
     {
         "id_service_feature" : 18,
         "feature_name"       : "Delete Account",
         "feature_category"   : "Account",
-        "feature_description": "Menghapus Akun Pengguna"
+        "feature_description": "Menghapus Akun Pengguna",
+        "endpoint"           : "_API/Account/DeleteAccount.php"
     },
     {
         "id_service_feature" : 19,
         "feature_name"       : "List Account Level",
         "feature_category"   : "Account Level",
-        "feature_description": "Menampilkan Daftar Level Akun"
+        "feature_description": "Menampilkan Daftar Level Akun",
+        "endpoint"           : "_API/AccountLevel/ListAccountLevel.php"
+    },
+    {
+        "id_service_feature" : 19,
+        "feature_name"       : "Detail Account Level",
+        "feature_category"   : "Account Level",
+        "feature_description": "Menampilkan Detail Level Akun",
+        "endpoint"           : "_API/AccountLevel/DetailAccountLevel.php"
     },
     {
         "id_service_feature" : 20,
         "feature_name"       : "Create Account Level",
         "feature_category"   : "Account Level",
-        "feature_description": "Membuat/menambah Level Akun Baru"
+        "feature_description": "Membuat/menambah Level Akun Baru",
+        "endpoint"           : "_API/AccountLevel/CreateAccountLevel.php"
     },
     {
         "id_service_feature" : 21,
         "feature_name"       : "Update Account Level",
         "feature_category"   : "Account Level",
-        "feature_description": "Mengupdate Level Akun Pengguna"
+        "feature_description": "Mengupdate Level Akun Pengguna",
+        "endpoint"           : "_API/AccountLevel/UpdateAccountLevel.php"
     },
     {
         "id_service_feature" : 22,
         "feature_name"       : "Update Account Level Reference",
         "feature_category"   : "Account Level",
-        "feature_description": "Mengupdate Referensi Ijin Akses Level Akun Pengguna"
+        "feature_description": "Mengupdate Referensi Ijin Akses Level Akun Pengguna",
+        "endpoint"           : "_API/AccountLevel/UpdateAccountLevelReference.php"
     },
     {
         "id_service_feature" : 23,
         "feature_name"       : "Delete Account Level",
         "feature_category"   : "Account Level",
-        "feature_description": "Menghapus Level Akun Pengguna"
+        "feature_description": "Menghapus Level Akun Pengguna",
+        "endpoint"           : "_API/AccountLevel/DeleteAccountLevel.php"
     },
     {
         "id_service_feature" : 24,

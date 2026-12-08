@@ -120,6 +120,7 @@ Beberapa endpoint API yang tersedia di folder `_API`:
 - `_API/Account/UpdateAccountPassword.php`: mengubah password akun.
 - `_API/Account/UpdateAccountPermission.php`: mengelola hak akses akun.
 - `_API/Account/UpdateAccountPhoto.php`: memperbarui foto akun.
+- `_API/Account/DeleteFotoAccount.php`: menghapus foto akun berdasarkan `accountId`, memerlukan izin fitur `Delete Foto Account`.
 - `_API/Account/DetailAccount.php`: menampilkan detail akun.
 - `_API/Profile/DetailProfile.php`: menampilkan detail profile akun sesuai sesi `account_token`.
 - `_API/Profile/UpdateProfile.php`: memperbarui nama, telepon, dan email profile akun sesuai sesi `account_token` tanpa validasi izin fitur.
@@ -128,6 +129,11 @@ Beberapa endpoint API yang tersedia di folder `_API`:
 - `_API/Account/ListAccount.php`: daftar akun.
 - `_API/Account/ListAccountLevel.php`: menampilkan level akun.
 - `_API/Account/ListServiceFeature.php`: menampilkan fitur layanan.
+- `_API/AccountLevel/CreateAccountLevel.php`: menambahkan level akun baru dengan izin fitur `Create Account Level`.
+- `_API/AccountLevel/DetailAccountLevel.php`: menampilkan detail level akun beserta daftar fitur referensi berdasarkan parameter `id_account_level`.
+- `_API/AccountLevel/UpdateAccountLevel.php`: memperbarui nama dan deskripsi level akun menggunakan parameter `id_account_level` dengan izin fitur `Update Account Level`.
+- `_API/AccountLevel/UpdateAccountLevelReference.php`: mengganti daftar fitur pada `account_level_reference` untuk `id_account_level` dengan izin fitur `Update Account Level Reference`; body JSON harus memuat minimal satu `id_service_feature`.
+- `_API/AccountLevel/DeleteAccountLevel.php`: menghapus level akun berdasarkan `id_account_level` dengan izin fitur `Delete Account Level` dan mencegah penghapusan level milik akun peminta.
 - `_API/Reference/BodySite/bodysite.php`: referensi body site.
 - `_API/Reference/ICD/icd.php`: referensi ICD.
 - `_API/Reference/Region/Province.php`: referensi provinsi.
