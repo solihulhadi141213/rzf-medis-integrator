@@ -773,5 +773,255 @@
                 "permission_access"  : true
             }
         ]
+    },
+    {
+        "feature_category": "Inpatient",
+        "service_feature" : [
+            {
+                "feature_category": "Class",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Class",
+                        "feature_description": "Menampilkan Daftar Kelas Inap",
+                        "endpoint"           : "_API/Inpatient/Class/InpatientClass.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Class",
+                        "feature_description": "Menambah (Insert) Kelas Inap Baru",
+                        "endpoint"           : "_API/Inpatient/Class/CreateInpatientClass.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Class",
+                        "feature_description": "Memperbaharui (Update) Kelas Inap",
+                        "endpoint"           : "_API/Inpatient/Class/UpdateInpatientClass.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Class",
+                        "feature_description": "Menghapus (Delete) Kelas Inap",
+                        "endpoint"           : "_API/Inpatient/Class/DeleteInpatientClass.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "Room",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Room",
+                        "feature_description": "Menampilkan Daftar Ruang Inap",
+                        "endpoint"           : "_API/Inpatient/Room/InpatientRoom.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Room",
+                        "feature_description": "Menambah (Insert) Ruang Inap Baru",
+                        "endpoint"           : "_API/Inpatient/Room/CreateInpatientRoom.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Room",
+                        "feature_description": "Memperbaharui (Update) Ruang Inap",
+                        "endpoint"           : "_API/Inpatient/Room/UpdateInpatientRoom.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Room",
+                        "feature_description": "Menghapus (Delete) Ruang Inap",
+                        "endpoint"           : "_API/Inpatient/Room/DeleteInpatientRoom.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
+                "feature_category": "Bed",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "List Bed",
+                        "feature_description": "Menampilkan Daftar Tempat Tidur",
+                        "endpoint"           : "_API/Inpatient/Bed/InpatientBed.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Create Bed",
+                        "feature_description": "Menambah (Insert) Tempat Tidur Baru",
+                        "endpoint"           : "_API/Inpatient/Bed/CreateInpatientBed.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Bed",
+                        "feature_description": "Memperbaharui (Update) Tempat Tidur",
+                        "endpoint"           : "_API/Inpatient/Bed/UpdateInpatientBed.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Bed",
+                        "feature_description": "Menghapus (Delete) Tempat Tidur",
+                        "endpoint"           : "_API/Inpatient/Bed/DeleteInpatientBed.php",
+                        "permission_access"  : true
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "feature_category": "Schedule",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Schedule",
+                "feature_description": "Menampilkan Daftar Jadwal Dokter",
+                "endpoint"           : "_API/Schedule/Schedule.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Schedule",
+                "feature_description": "Menambah (Insert) Jadwal Dokter Baru",
+                "endpoint"           : "_API/Schedule/CreateSchedule.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Schedule",
+                "feature_description": "Memperbaharui (Update) Jadwal Dokter",
+                "endpoint"           : "_API/Schedule/UpdateSchedule.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Schedule",
+                "feature_description": "Menghapus (Delete) Jadwal Dokter",
+                "endpoint"           : "_API/Schedule/DeleteSchedule.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Medication",
+        "service_feature" : [
+            {
+                "feature_name"       : "Search KFA",
+                "feature_description": "Melakukan pencarian KFA (Kartu Farmasi Apotek) dari Resource Satusehat",
+                "endpoint"           : "_API/Medication/SearchKfa.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Search Manufacturer",
+                "feature_description": "Melakukan pencarian Manufacturer dari Resource Satusehat",
+                "endpoint"           : "_API/Medication/SearchManufacturer.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "List Medication",
+                "feature_description": "Menampilkan Daftar Master Obat dan Alkes",
+                "endpoint"           : "_API/Medication/Medication.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Medication",
+                "feature_description": "Menampilkan Detail Master Obat dan Alkes",
+                "endpoint"           : "_API/Medication/DetailMedication.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Medication (Non Racikan)",
+                "feature_description": "Membuat Master Obat dan Alkes baru",
+                "endpoint"           : "_API/Medication/CreateMedication.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Medication",
+                "feature_description": "Memperbaharui (Update) Master Obat dan Alkes",
+                "endpoint"           : "_API/Medication/UpdateMedication.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Medication",
+                "feature_description": "Menghapus (Delete) Master Obat dan Alkes",
+                "endpoint"           : "_API/Medication/DeleteMedication.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Patient",
+        "service_feature" : [
+            {
+                "feature_name"       : "Search Patient By NIK",
+                "feature_description": "Melakukan pencarian pasien berdasarkan NIK dari resource SATUSEHAT",
+                "endpoint"           : "_API/Patient/SearchPatientByNik.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Search Patient By IHS",
+                "feature_description": "Melakukan pencarian pasien berdasarkan IHS dari resource SATUSEHAT",
+                "endpoint"           : "_API/Patient/SearchPatientByIhs.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "List Patient",
+                "feature_description": "Menampilkan daftar pasien dari database",
+                "endpoint"           : "_API/Patient/Patient.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Patient",
+                "feature_description": "Membuat (INSERT) data pasien baru",
+                "endpoint"           : "_API/Patient/CreatePatient.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Patient",
+                "feature_description": "Memperbaharui (Update) data pasien",
+                "endpoint"           : "_API/Patient/UpdatePatient.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Patient",
+                "feature_description": "Menghapus (Delete) data pasien",
+                "endpoint"           : "_API/Patient/DeletePatient.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Encounter",
+        "service_feature" : [
+            {
+                "feature_name"       : "Search Encounter By satuSehatCode",
+                "feature_description": "Melakukan pencarian encounter berdasarkan satuSehatCode dari resource SATUSEHAT",
+                "endpoint"           : "_API/Encounter/SearchEncounter.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "List Encounter",
+                "feature_description": "Menampilkan daftar encounter dari database",
+                "endpoint"           : "_API/Encounter/Encounter.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Encounter",
+                "feature_description": "Menampilkan detail encounter dari database",
+                "endpoint"           : "_API/Encounter/DetailEncounter.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Encounter",
+                "feature_description": "Membuat (INSERT) data encounter baru",
+                "endpoint"           : "_API/Encounter/CreateEncounter.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Encounter",
+                "feature_description": "Memperbaharui (Update) data encounter",
+                "endpoint"           : "_API/Encounter/UpdateEncounter.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Encounter",
+                "feature_description": "Menghapus (Delete) data encounter",
+                "endpoint"           : "_API/Encounter/DeleteEncounter.php",
+                "permission_access"  : true
+            }
+        ]
     }
 ]
