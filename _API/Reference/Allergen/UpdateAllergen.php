@@ -25,13 +25,13 @@
     date_default_timezone_set('UTC');
 
     // --- 2. Include Dependencies ---
-    include __DIR__ . "/../../_Config/Connection.php";
-    include __DIR__ . "/../../_Config/Helper.php";
-    require __DIR__ . "/../../_Config/RateLimiter.php";
+    include __DIR__ . "/../../../_Config/Connection.php";
+    include __DIR__ . "/../../../_Config/Helper.php";
+    require __DIR__ . "/../../../_Config/RateLimiter.php";
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_allergen");
+    $Limiter->check("Update Allergen");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -103,7 +103,7 @@
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
         // Permission
-        $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = 'update_allergen' LIMIT 1");
+        $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = 'Update Allergen' LIMIT 1");
         $stmt->execute();
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature || !ValidatePermission($Conn, $loggedInAccountId, $feature['id_service_feature'])) {

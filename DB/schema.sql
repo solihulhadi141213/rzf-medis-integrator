@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 07, 2026 at 05:23 PM
+-- Generation Time: Dec 11, 2026 at 10:45 AM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -1026,7 +1026,7 @@ CREATE TABLE IF NOT EXISTS `region_province` (
 
 DROP TABLE IF EXISTS `region_village`;
 CREATE TABLE IF NOT EXISTS `region_village` (
-  `villageId` bigint UNSIGNED NOT NULL,
+  `villageId` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
   `name` varchar(225) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `oldCode` varchar(20) DEFAULT NULL,
   `bps` varchar(20) DEFAULT NULL,
@@ -1324,7 +1324,7 @@ ALTER TABLE `medical_personel`
   ADD CONSTRAINT `personel_to_district` FOREIGN KEY (`districtId`) REFERENCES `region_district` (`districtId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `personel_to_province` FOREIGN KEY (`provinceId`) REFERENCES `region_province` (`provinceId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `personel_to_updateBy` FOREIGN KEY (`updatedBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
-  ADD CONSTRAINT `personel_to_vilage` FOREIGN KEY (`villageId`) REFERENCES `region_village` (`villageId`) ON DELETE SET NULL ON UPDATE RESTRICT;
+  ADD CONSTRAINT `personel_to_village` FOREIGN KEY (`villageId`) REFERENCES `region_village` (`villageId`) ON DELETE SET NULL ON UPDATE RESTRICT;
 
 --
 -- Constraints for table `medication_selling_price`
@@ -1381,7 +1381,7 @@ ALTER TABLE `patient`
   ADD CONSTRAINT `patient_to_region_city` FOREIGN KEY (`cityId`) REFERENCES `region_city` (`cityId`) ON DELETE SET NULL,
   ADD CONSTRAINT `patient_to_region_district` FOREIGN KEY (`districtId`) REFERENCES `region_district` (`districtId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `patient_to_region_province` FOREIGN KEY (`provinceId`) REFERENCES `region_province` (`provinceId`) ON DELETE SET NULL,
-  ADD CONSTRAINT `patient_to_region_vilage` FOREIGN KEY (`villageId`) REFERENCES `region_village` (`villageId`) ON DELETE SET NULL ON UPDATE RESTRICT;
+  ADD CONSTRAINT `patient_to_region_village` FOREIGN KEY (`villageId`) REFERENCES `region_village` (`villageId`) ON DELETE SET NULL ON UPDATE RESTRICT;
 
 --
 -- Constraints for table `polyclinic`

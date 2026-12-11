@@ -15,7 +15,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_credential");
+    $Limiter->check("List Credential Satusehat");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -80,11 +80,11 @@
         }
 
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'list_credential']);
+        $stmt->execute([':feature_name' => 'List Credential Satusehat']);
         $feature = $stmt->fetch();
         if (!$feature) {
             http_response_code(403);
-            echo json_encode(["response" => ["message" => "Fitur list_credential tidak ditemukan", "code" => 403], "metadata" => []]);
+            echo json_encode(["response" => ["message" => "Fitur List Credential Satusehat tidak ditemukan", "code" => 403], "metadata" => []]);
             exit;
         }
 

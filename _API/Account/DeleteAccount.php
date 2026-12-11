@@ -15,7 +15,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("delete_account");
+    $Limiter->check("Delete Account");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
@@ -87,11 +87,11 @@
         }
 
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'delete_account']);
+        $stmt->execute([':feature_name' => 'Delete Account']);
         $feature = $stmt->fetch();
         if (!$feature) {
             http_response_code(403);
-            echo json_encode(["response" => ["message" => "Fitur delete_account tidak ditemukan", "code" => 403], "metadata" => []]);
+            echo json_encode(["response" => ["message" => "Fitur Delete Account tidak ditemukan", "code" => 403], "metadata" => []]);
             exit;
         }
 

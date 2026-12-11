@@ -1,6 +1,6 @@
 [
     {
-        "feature_category": "Aplication Credential",
+        "feature_category": "Application Credential",
         "service_feature" : [
             {
                 "feature_name"       : "Create Credential",
@@ -22,9 +22,14 @@
             },
             {
                 "feature_name"       : "List Credential",
-                "feature_category"   : "Aplication Credential",
                 "feature_description": "Menampilkan Daftar API Key",
                 "endpoint"           : "_API/ApiKey/ListApiKey.php",
+                "permission_access"  : true
+            },
+             {
+                "feature_name"       : "Update Client Key",
+                "feature_description": "Mengupdate Client Key",
+                "endpoint"           : "_API/ApiKey/UpdateClientKey.php",
                 "permission_access"  : true
             }
         ]
@@ -46,7 +51,7 @@
             },
             {
                 "feature_name"       : "Create Account",
-                "feature_description": "Membuat, Menambah Akun Pengguna Baru",
+                "feature_description": "Membuat Akun Pengguna Baru",
                 "endpoint"           : "_API/Account/CreateAccount.php",
                 "permission_access"  : true
             },
@@ -59,13 +64,13 @@
             {
                 "feature_name"       : "Update Password Account",
                 "feature_description": "Mengupdate Password Akun Pengguna",
-                "endpoint"           : "_API/Account/UpdatePasswordAccount.php",
+                "endpoint"           : "_API/Account/UpdateAccountPassword.php",
                 "permission_access"  : true
             },
             {
                 "feature_name"       : "Update Foto Account",
                 "feature_description": "Mengupdate Foto Akun Pengguna",
-                "endpoint"           : "_API/Account/UpdateFotoAccount.php",
+                "endpoint"           : "_API/Account/UpdateAccountPhoto.php",
                 "permission_access"  : true
             },
             {
@@ -296,30 +301,30 @@
                 ]
             },
             {
-                "feature_category": "Vilage",
+                "feature_category": "Village",
                 "service_feature" : [
                     {
-                        "feature_name"       : "List Vilage",
+                        "feature_name"       : "List Village",
                         "feature_description": "Menampilkan Daftar Kelurahan",
-                        "endpoint"           : "_API/Reference/Region/Vilage/Vilage.php",
+                        "endpoint"           : "_API/Reference/Region/Village/Village.php",
                         "permission_access"  : true
                     },
                     {
-                        "feature_name"       : "Create Vilage",
+                        "feature_name"       : "Create Village",
                         "feature_description": "Membuat/menambah Data Kelurahan",
-                        "endpoint"           : "_API/Reference/Region/Vilage/CreateVilage.php",
+                        "endpoint"           : "_API/Reference/Region/Village/CreateVillage.php",
                         "permission_access"  : true
                     },
                     {
-                        "feature_name"       : "Update Vilage",
+                        "feature_name"       : "Update Village",
                         "feature_description": "Mengupdate Data Kelurahan",
-                        "endpoint"           : "_API/Reference/Region/Vilage/UpdateVilage.php",
+                        "endpoint"           : "_API/Reference/Region/Village/UpdateVillage.php",
                         "permission_access"  : true
                     },
                     {
-                        "feature_name"       : "Delete Vilage",
+                        "feature_name"       : "Delete Village",
                         "feature_description": "Menghapus Data Kelurahan",
-                        "endpoint"           : "_API/Reference/Region/Vilage/DeleteVilage.php",
+                        "endpoint"           : "_API/Reference/Region/Village/DeleteVillage.php",
                         "permission_access"  : true
                     }
                 ]
@@ -399,13 +404,13 @@
                     },
                     {
                         "feature_name"       : "Create Medical Personel",
-                        "feature_description": "Menambah (Insert) Data Nakes Baru",
+                        "feature_description": "Menambah Data Nakes Baru",
                         "endpoint"           : "_API/Reference/MedicalPersonel/CreateMedicalPersonel.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Update Medical Personel",
-                        "feature_description": "Mengubah (Update) Data Nakes Baru",
+                        "feature_description": "Mengubah Data Nakes Baru",
                         "endpoint"           : "_API/Reference/MedicalPersonel/UpdateMedicalPersonel.php",
                         "permission_access"  : true
                     },
@@ -434,13 +439,13 @@
                     },
                     {
                         "feature_name"       : "Create Polyclinic",
-                        "feature_description": "Menambah (Insert) Data Polyclinic Baru",
+                        "feature_description": "Menambah Data Polyclinic Baru",
                         "endpoint"           : "_API/Reference/Polyclinic/CreatePolyclinic.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Update Polyclinic",
-                        "feature_description": "Mengubah (Update) Data Polyclinic Baru",
+                        "feature_description": "Mengubah Data Polyclinic Baru",
                         "endpoint"           : "_API/Reference/Polyclinic/UpdatePolyclinic.php",
                         "permission_access"  : true
                     },
@@ -463,13 +468,13 @@
                     },
                     {
                         "feature_name"       : "Create Procedure Reference",
-                        "feature_description": "Menambah (Insert) Data Referensi Procedure Baru",
+                        "feature_description": "Menambah Data Referensi Procedure Baru",
                         "endpoint"           : "_API/Reference/Procedure/CreateProcedureReference.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Update Procedure Reference",
-                        "feature_description": "Mengubah (Update) Data Referensi Procedure Baru",
+                        "feature_description": "Mengubah Data Referensi Procedure Baru",
                         "endpoint"           : "_API/Reference/Procedure/UpdateProcedureReference.php",
                         "permission_access"  : true
                     },
@@ -498,13 +503,13 @@
                     },
                     {
                         "feature_name"       : "Create Observation Reference",
-                        "feature_description": "Menambah (Insert) Data Referensi Observation Baru",
+                        "feature_description": "Menambah Data Referensi Observation Baru",
                         "endpoint"           : "_API/Reference/Observation/CreateObservation.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Update Observation Reference",
-                        "feature_description": "Mengubah (Update) Data Referensi Observation Baru",
+                        "feature_description": "Mengubah Data Referensi Observation Baru",
                         "endpoint"           : "_API/Reference/Observation/UpdateObservation.php",
                         "permission_access"  : true
                     },
@@ -525,13 +530,13 @@
                             },
                             {
                                 "feature_name"       : "Create Age Group Reference",
-                                "feature_description": "Menambah (Insert) Data Referensi Age Group Baru",
+                                "feature_description": "Menambah Data Referensi Age Group Baru",
                                 "endpoint"           : "_API/Reference/Observation/AgeGroup/CreateAgeGroup.php",
                                 "permission_access"  : true
                             },
                             {
                                 "feature_name"       : "Update Age Group Reference",
-                                "feature_description": "Mengubah (Update) Data Referensi Age Group Baru",
+                                "feature_description": "Mengubah Data Referensi Age Group Baru",
                                 "endpoint"           : "_API/Reference/Observation/AgeGroup/UpdateAgeGroup.php",
                                 "permission_access"  : true
                             },
@@ -549,18 +554,18 @@
                             {
                                 "feature_name"       : "List Coded Reference",
                                 "feature_description": "Menampilkan List Daftar Referensi Coded Dari Database",
-                                "endpoint"           : "_API/Reference/Observation/Coded/AgeGroup.php",
+                                "endpoint"           : "_API/Reference/Observation/Coded/Coded.php",
                                 "permission_access"  : true
                             },
                             {
                                 "feature_name"       : "Create Coded Reference",
-                                "feature_description": "Menambah (Insert) Data Referensi Coded Baru",
+                                "feature_description": "Menambah Data Referensi Coded Baru",
                                 "endpoint"           : "_API/Reference/Observation/Coded/CreateCoded.php",
                                 "permission_access"  : true
                             },
                             {
                                 "feature_name"       : "Update Coded Reference",
-                                "feature_description": "Mengubah (Update) Data Referensi Coded Baru",
+                                "feature_description": "Mengubah Data Referensi Coded Baru",
                                 "endpoint"           : "_API/Reference/Observation/Coded/UpdateCoded.php",
                                 "permission_access"  : true
                             },
@@ -583,13 +588,13 @@
                             },
                             {
                                 "feature_name"       : "Create Range Reference",
-                                "feature_description": "Menambah (Insert) Data Referensi Range Baru",
+                                "feature_description": "Menambah Data Referensi Range Baru",
                                 "endpoint"           : "_API/Reference/Observation/Range/CreateRange.php",
                                 "permission_access"  : true
                             },
                             {
                                 "feature_name"       : "Update Range Reference",
-                                "feature_description": "Mengubah (Update) Data Referensi Range Baru",
+                                "feature_description": "Mengubah Data Referensi Range Baru",
                                 "endpoint"           : "_API/Reference/Observation/Range/UpdateRange.php",
                                 "permission_access"  : true
                             },
@@ -615,13 +620,13 @@
                     },
                     {
                         "feature_name"       : "Create Unit Reference",
-                        "feature_description": "Menambah (Insert) Data Referensi Unit Baru",
+                        "feature_description": "Menambah Data Referensi Unit Baru",
                         "endpoint"           : "_API/Reference/Unit/CreateUnit.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Update Unit Reference",
-                        "feature_description": "Mengubah (Update) Data Referensi Unit Baru",
+                        "feature_description": "Mengubah Data Referensi Unit Baru",
                         "endpoint"           : "_API/Reference/Unit/UpdateUnit.php",
                         "permission_access"  : true
                     },
@@ -644,13 +649,13 @@
                     },
                     {
                         "feature_name"       : "Create Episode Of Care Reference",
-                        "feature_description": "Menambah (Insert) Data Referensi Episode Of Care Baru",
+                        "feature_description": "Menambah Data Referensi Episode Of Care Baru",
                         "endpoint"           : "_API/Reference/EpisodeOfCare/CreateEpisodeOfCareReference.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Update Episode Of Care Reference",
-                        "feature_description": "Mengubah (Update) Data Referensi Episode Of Care Baru",
+                        "feature_description": "Mengubah Data Referensi Episode Of Care Baru",
                         "endpoint"           : "_API/Reference/EpisodeOfCare/UpdateEpisodeOfCareReference.php",
                         "permission_access"  : true
                     },
@@ -673,13 +678,13 @@
                     },
                     {
                         "feature_name"       : "Create Medication Form",
-                        "feature_description": "Menambah (Insert) Data Referensi Medication Form Baru",
+                        "feature_description": "Menambah Data Referensi Medication Form Baru",
                         "endpoint"           : "_API/Reference/MedicationForm/CreateMedicationForm.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Update Medication Form",
-                        "feature_description": "Mengubah (Update) Data Referensi Medication Form Baru",
+                        "feature_description": "Mengubah Data Referensi Medication Form Baru",
                         "endpoint"           : "_API/Reference/MedicationForm/UpdateMedicationForm.php",
                         "permission_access"  : true
                     },
@@ -702,13 +707,13 @@
                     },
                     {
                         "feature_name"       : "Create Medication Denominator",
-                        "feature_description": "Menambah (Insert) Data Referensi Medication Denominator Baru",
+                        "feature_description": "Menambah Data Referensi Medication Denominator Baru",
                         "endpoint"           : "_API/Reference/MedicationDenominator/CreateMedicationDenominator.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Update Medication Denominator",
-                        "feature_description": "Mengubah (Update) Data Referensi Medication Denominator Baru",
+                        "feature_description": "Mengubah Data Referensi Medication Denominator Baru",
                         "endpoint"           : "_API/Reference/MedicationDenominator/UpdateMedicationDenominator.php",
                         "permission_access"  : true
                     },
@@ -731,13 +736,13 @@
                     },
                     {
                         "feature_name"       : "Create Medication Numerator",
-                        "feature_description": "Menambah (Insert) Data Referensi Medication Numerator Baru",
+                        "feature_description": "Menambah Data Referensi Medication Numerator Baru",
                         "endpoint"           : "_API/Reference/MedicationNumerator/CreateMedicationNumerator.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Update Medication Numerator",
-                        "feature_description": "Mengubah (Update) Data Referensi Medication Numerator Baru",
+                        "feature_description": "Mengubah Data Referensi Medication Numerator Baru",
                         "endpoint"           : "_API/Reference/MedicationNumerator/UpdateMedicationNumerator.php",
                         "permission_access"  : true
                     },
@@ -788,19 +793,19 @@
                     },
                     {
                         "feature_name"       : "Create Class",
-                        "feature_description": "Menambah (Insert) Kelas Inap Baru",
+                        "feature_description": "Menambah Kelas Inap Baru",
                         "endpoint"           : "_API/Inpatient/Class/CreateInpatientClass.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Update Class",
-                        "feature_description": "Memperbaharui (Update) Kelas Inap",
+                        "feature_description": "Memperbaharui Kelas Inap",
                         "endpoint"           : "_API/Inpatient/Class/UpdateInpatientClass.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Delete Class",
-                        "feature_description": "Menghapus (Delete) Kelas Inap",
+                        "feature_description": "Menghapus Kelas Inap",
                         "endpoint"           : "_API/Inpatient/Class/DeleteInpatientClass.php",
                         "permission_access"  : true
                     }
@@ -817,19 +822,19 @@
                     },
                     {
                         "feature_name"       : "Create Room",
-                        "feature_description": "Menambah (Insert) Ruang Inap Baru",
+                        "feature_description": "Menambah Ruang Inap Baru",
                         "endpoint"           : "_API/Inpatient/Room/CreateInpatientRoom.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Update Room",
-                        "feature_description": "Memperbaharui (Update) Ruang Inap",
+                        "feature_description": "Memperbaharui Ruang Inap",
                         "endpoint"           : "_API/Inpatient/Room/UpdateInpatientRoom.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Delete Room",
-                        "feature_description": "Menghapus (Delete) Ruang Inap",
+                        "feature_description": "Menghapus Ruang Inap",
                         "endpoint"           : "_API/Inpatient/Room/DeleteInpatientRoom.php",
                         "permission_access"  : true
                     }
@@ -846,19 +851,19 @@
                     },
                     {
                         "feature_name"       : "Create Bed",
-                        "feature_description": "Menambah (Insert) Tempat Tidur Baru",
+                        "feature_description": "Menambah Tempat Tidur Baru",
                         "endpoint"           : "_API/Inpatient/Bed/CreateInpatientBed.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Update Bed",
-                        "feature_description": "Memperbaharui (Update) Tempat Tidur",
+                        "feature_description": "Memperbaharui Tempat Tidur",
                         "endpoint"           : "_API/Inpatient/Bed/UpdateInpatientBed.php",
                         "permission_access"  : true
                     },
                     {
                         "feature_name"       : "Delete Bed",
-                        "feature_description": "Menghapus (Delete) Tempat Tidur",
+                        "feature_description": "Menghapus Tempat Tidur",
                         "endpoint"           : "_API/Inpatient/Bed/DeleteInpatientBed.php",
                         "permission_access"  : true
                     }
@@ -877,19 +882,19 @@
             },
             {
                 "feature_name"       : "Create Schedule",
-                "feature_description": "Menambah (Insert) Jadwal Dokter Baru",
+                "feature_description": "Menambah Jadwal Dokter Baru",
                 "endpoint"           : "_API/Schedule/CreateSchedule.php",
                 "permission_access"  : true
             },
             {
                 "feature_name"       : "Update Schedule",
-                "feature_description": "Memperbaharui (Update) Jadwal Dokter",
+                "feature_description": "Memperbaharui Jadwal Dokter",
                 "endpoint"           : "_API/Schedule/UpdateSchedule.php",
                 "permission_access"  : true
             },
             {
                 "feature_name"       : "Delete Schedule",
-                "feature_description": "Menghapus (Delete) Jadwal Dokter",
+                "feature_description": "Menghapus Jadwal Dokter",
                 "endpoint"           : "_API/Schedule/DeleteSchedule.php",
                 "permission_access"  : true
             }
@@ -930,13 +935,13 @@
             },
             {
                 "feature_name"       : "Update Medication",
-                "feature_description": "Memperbaharui (Update) Master Obat dan Alkes",
+                "feature_description": "Memperbaharui Master Obat dan Alkes",
                 "endpoint"           : "_API/Medication/UpdateMedication.php",
                 "permission_access"  : true
             },
             {
                 "feature_name"       : "Delete Medication",
-                "feature_description": "Menghapus (Delete) Master Obat dan Alkes",
+                "feature_description": "Menghapus Master Obat dan Alkes",
                 "endpoint"           : "_API/Medication/DeleteMedication.php",
                 "permission_access"  : true
             }
@@ -965,19 +970,19 @@
             },
             {
                 "feature_name"       : "Create Patient",
-                "feature_description": "Membuat (INSERT) data pasien baru",
+                "feature_description": "Membuat data pasien baru",
                 "endpoint"           : "_API/Patient/CreatePatient.php",
                 "permission_access"  : true
             },
             {
                 "feature_name"       : "Update Patient",
-                "feature_description": "Memperbaharui (Update) data pasien",
+                "feature_description": "Memperbaharui data pasien",
                 "endpoint"           : "_API/Patient/UpdatePatient.php",
                 "permission_access"  : true
             },
             {
                 "feature_name"       : "Delete Patient",
-                "feature_description": "Menghapus (Delete) data pasien",
+                "feature_description": "Menghapus data pasien",
                 "endpoint"           : "_API/Patient/DeletePatient.php",
                 "permission_access"  : true
             }
@@ -1006,20 +1011,235 @@
             },
             {
                 "feature_name"       : "Create Encounter",
-                "feature_description": "Membuat (INSERT) data encounter baru",
+                "feature_description": "Membuat data encounter baru",
                 "endpoint"           : "_API/Encounter/CreateEncounter.php",
                 "permission_access"  : true
             },
             {
                 "feature_name"       : "Update Encounter",
-                "feature_description": "Memperbaharui (Update) data encounter",
+                "feature_description": "Memperbaharui data encounter",
                 "endpoint"           : "_API/Encounter/UpdateEncounter.php",
                 "permission_access"  : true
             },
             {
                 "feature_name"       : "Delete Encounter",
-                "feature_description": "Menghapus (Delete) data encounter",
+                "feature_description": "Menghapus data encounter",
                 "endpoint"           : "_API/Encounter/DeleteEncounter.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Observation",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Observation",
+                "feature_description": "Menampilkan Daftar Hasil Observasi/Pemeriksaan",
+                "endpoint"           : "_API/Observation/Observation.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Observation",
+                "feature_description": "Menampilkan detail hasil observasi/pemeriksaan dari database",
+                "endpoint"           : "_API/Observation/DetailObservation.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Observation",
+                "feature_description": "Membuat data observasi baru",
+                "endpoint"           : "_API/Observation/CreateObservation.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Observation",
+                "feature_description": "Memperbaharui data observasi",
+                "endpoint"           : "_API/Observation/UpdateObservation.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Observation",
+                "feature_description": "Menghapus data observasi",
+                "endpoint"           : "_API/Observation/DeleteObservation.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Allergy",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Allergy",
+                "feature_description": "Menampilkan Daftar Hasil Alergi",
+                "endpoint"           : "_API/Allergy/Allergy.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Allergy",
+                "feature_description": "Membuat data alergi baru",
+                "endpoint"           : "_API/Allergy/CreateAllergy.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Allergy",
+                "feature_description": "Memperbaharui data alergi",
+                "endpoint"           : "_API/Allergy/UpdateAllergy.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Allergy",
+                "feature_description": "Menghapus data alergi",
+                "endpoint"           : "_API/Allergy/DeleteAllergy.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Condition",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Condition",
+                "feature_description": "Menampilkan Daftar Hasil Diagnosis",
+                "endpoint"           : "_API/Diagnosis/Diagnosis.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Condition",
+                "feature_description": "Membuat data Diagnosis baru",
+                "endpoint"           : "_API/Diagnosis/CreateDiagnosis.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Condition",
+                "feature_description": "Memperbaharui data Diagnosis",
+                "endpoint"           : "_API/Diagnosis/UpdateDiagnosis.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Condition",
+                "feature_description": "Menghapus data Diagnosis",
+                "endpoint"           : "_API/Diagnosis/DeleteDiagnosis.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Procedure",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Procedure",
+                "feature_description": "Menampilkan Daftar Hasil Tindakan/Prosedur",
+                "endpoint"           : "_API/Procedure/Procedure.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Procedure",
+                "feature_description": "Menampilkan Detail Hasil Tindakan/Prosedur",
+                "endpoint"           : "_API/Procedure/DetailProcedure.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Procedure",
+                "feature_description": "Membuat data Procedure baru",
+                "endpoint"           : "_API/Procedure/CreateProcedure.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Procedure",
+                "feature_description": "Memperbaharui data Procedure",
+                "endpoint"           : "_API/Procedure/UpdateProcedure.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Procedure",
+                "feature_description": "Menghapus data Procedure",
+                "endpoint"           : "_API/Procedure/DeleteProcedure.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_category": "Performer",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "Add Performer",
+                        "feature_description": "Membuat data performer pada procedure",
+                        "endpoint"           : "_API/Procedure/Performer/AddPerformer.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Update Performer",
+                        "feature_description": "Memperbaharui data Performer pada procedure",
+                        "endpoint"           : "_API/Procedure/Performer/UpdatePerformer.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Delete Performer",
+                        "feature_description": "Menghapus data Performer pada procedure",
+                        "endpoint"           : "_API/Procedure/Performer/DeletePerformer.php",
+                        "permission_access"  : true
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "feature_category": "Care Plan ",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Care Plan",
+                "feature_description": "Menampilkan Daftar Rencana Perawatan",
+                "endpoint"           : "_API/CarePlan/CarePlan.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Care Plan",
+                "feature_description": "Menampilkan Detail Rencana Perawatan",
+                "endpoint"           : "_API/CarePlan/DetailCarePlan.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Care Plan",
+                "feature_description": "Membuat data Rencana Perawatan baru",
+                "endpoint"           : "_API/CarePlan/CreateCarePlan.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Care Plan",
+                "feature_description": "Memperbaharui data Rencana Perawatan",
+                "endpoint"           : "_API/CarePlan/UpdateCarePlan.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Care Plan",
+                "feature_description": "Menghapus data Rencana Perawatan",
+                "endpoint"           : "_API/CarePlan/DeleteCarePlan.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Episode Of Care",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Episode Of Care",
+                "feature_description": "Menampilkan Daftar Episode Of Care",
+                "endpoint"           : "_API/EpisodeOfCare/ListEpisodeOfCare.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Episode Of Care",
+                "feature_description": "Membuat data Episode Of Care baru",
+                "endpoint"           : "_API/EpisodeOfCare/CreateEpisodeOfCare.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Episode Of Care",
+                "feature_description": "Memperbaharui data Episode Of Care",
+                "endpoint"           : "_API/EpisodeOfCare/UpdateEpisodeOfCare.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Episode Of Care",
+                "feature_description": "Menghapus data Episode Of Care",
+                "endpoint"           : "_API/EpisodeOfCare/DeleteEpisodeOfCare.php",
                 "permission_access"  : true
             }
         ]

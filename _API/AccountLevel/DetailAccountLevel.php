@@ -66,8 +66,7 @@
                                        sf.id_service_feature,
                                        sf.feature_name,
                                        sf.feature_category,
-                                       sf.feature_description,
-                                       sf.endpoint
+                                       sf.feature_description
                                 FROM account_level al
                                 LEFT JOIN account_level_reference alr
                                     ON alr.id_account_level = al.id_account_level
@@ -99,8 +98,7 @@
                 'id_service_feature' => (int) $row['id_service_feature'],
                 'feature_name' => $row['feature_name'],
                 'feature_category' => $row['feature_category'],
-                'feature_description' => $row['feature_description'],
-                'endpoint' => $row['endpoint']
+                'feature_description' => $row['feature_description']
             ];
         }
 

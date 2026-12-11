@@ -15,7 +15,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_account_permission");
+    $Limiter->check("Update Account Permission");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -101,11 +101,11 @@
         }
 
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'update_account_permission']);
+        $stmt->execute([':feature_name' => 'Update Account Permission']);
         $feature = $stmt->fetch();
         if (!$feature) {
             http_response_code(403);
-            echo json_encode(["response" => ["message" => "Fitur update_account_permission tidak ditemukan", "code" => 403], "metadata" => []]);
+            echo json_encode(["response" => ["message" => "Fitur Update Account Permission tidak ditemukan", "code" => 403], "metadata" => []]);
             exit;
         }
 

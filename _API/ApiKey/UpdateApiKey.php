@@ -84,8 +84,6 @@
     $fields = [
         'api_name',
         'api_description',
-        'client_id',
-        'client_key',
         'expired_duration',
         'status'
     ];
@@ -127,31 +125,7 @@
                 continue;
             }
 
-            if ($field === 'client_key') {
-                $updateValues['client_key'] = password_hash(validateAndSanitizeInput($requestBody['client_key']), PASSWORD_DEFAULT);
-                continue;
-            }
-
             $updateValues[$field] = validateAndSanitizeInput($requestBody[$field]);
-        }
-    }
-
-    if (isset($updateValues['client_id'])) {
-        $stmt = $Conn->prepare("SELECT id_api_key FROM api_key WHERE client_id = :client_id AND id_api_key <> :id_api_key LIMIT 1");
-        $stmt->execute([
-            ':client_id' => $updateValues['client_id'],
-            ':id_api_key' => $id_api_key
-        ]);
-        if ($stmt->fetch()) {
-            http_response_code(409);
-            echo json_encode([
-                "response" => [
-                    "message" => "client_id sudah digunakan oleh api_key lain",
-                    "code" => 409
-                ],
-                "metadata" => []
-            ]);
-            exit;
         }
     }
 
@@ -268,10 +242,6 @@
         }
 
         $Conn->commit();
-
-        if (isset($updateValues['client_key'])) {
-            unset($updateValues['client_key']);
-        }
 
         http_response_code(200);
         echo json_encode([

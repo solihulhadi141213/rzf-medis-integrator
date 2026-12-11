@@ -15,7 +15,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("credential_status");
+    $Limiter->check("Status Credential Satusehat");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -46,6 +46,13 @@
         exit;
     }
 
+    $credentialId = filter_input(INPUT_GET, 'credentialId', FILTER_VALIDATE_INT);
+    if ($credentialId === false || $credentialId === null || $credentialId <= 0) {
+        http_response_code(422);
+        echo json_encode(["response" => ["message" => "credentialId tidak valid", "code" => 422], "metadata" => []]);
+        exit;
+    }
+
     try {
         $stmt = $Conn->prepare("SELECT t.*, k.client_id, k.api_name, k.id_api_key FROM api_token t JOIN api_key k ON t.id_api_key = k.id_api_key WHERE t.token = :token LIMIT 1");
         $stmt->execute([':token' => $apiToken]);
@@ -63,8 +70,8 @@
             exit;
         }
 
-        $stmt = $Conn->prepare("SELECT accountId FROM account_token WHERE account_token = :account_token LIMIT 1");
-        $stmt->execute([':account_token' => $accountToken]);
+        $stmt = $Conn->prepare("SELECT accountId FROM account_token WHERE account_token = :account_token AND datetime_expired >= :nowUtc LIMIT 1");
+        $stmt->execute([':account_token' => $accountToken, ':nowUtc' => $nowUtc]);
         $accountTokenData = $stmt->fetch();
         if (!$accountTokenData) {
             http_response_code(401);
@@ -80,11 +87,11 @@
         }
 
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'credential_status']);
+        $stmt->execute([':feature_name' => 'Status Credential Satusehat']);
         $feature = $stmt->fetch();
         if (!$feature) {
             http_response_code(403);
-            echo json_encode(["response" => ["message" => "Fitur credential_status tidak ditemukan", "code" => 403], "metadata" => []]);
+            echo json_encode(["response" => ["message" => "Fitur Status Credential Satusehat tidak ditemukan", "code" => 403], "metadata" => []]);
             exit;
         }
 
@@ -95,17 +102,27 @@
             exit;
         }
 
-        $credentialStmt = $Conn->prepare("SELECT credentialId, credentialName, baseUrl, organizationId, clientKey, secretKey, status, token, tokenExpired, createdDate, updatedDate FROM satusehat WHERE status = 1 LIMIT 1");
-        $credentialStmt->execute();
+        $credentialStmt = $Conn->prepare("SELECT credentialId FROM satusehat WHERE credentialId = :credentialId LIMIT 1");
+        $credentialStmt->execute([':credentialId' => $credentialId]);
+        if (!$credentialStmt->fetch(PDO::FETCH_ASSOC)) {
+            http_response_code(404);
+            echo json_encode(["response" => ["message" => "Credential SATUSEHAT tidak ditemukan", "code" => 404], "metadata" => []]);
+            exit;
+        }
+
+        $credentialStmt = $Conn->prepare("SELECT credentialId, credentialName, baseUrl, organizationId, status, tokenExpired, createdDate, updatedDate FROM satusehat WHERE credentialId = :credentialId LIMIT 1");
+        $credentialStmt->execute([':credentialId' => $credentialId]);
         $credentialData = $credentialStmt->fetch(PDO::FETCH_ASSOC);
 
-        $connectionResult = generateTokenSatusehat($Conn);
+        $connectionResult = generateTokenSatusehat($Conn, (int) $credentialId);
 
-        if ($connectionResult['status'] === 'success') {
-            $credentialStmt = $Conn->prepare("SELECT credentialId, credentialName, baseUrl, organizationId, clientKey, secretKey, status, token, tokenExpired, createdDate, updatedDate FROM satusehat WHERE status = 1 LIMIT 1");
-            $credentialStmt->execute();
-            $credentialData = $credentialStmt->fetch(PDO::FETCH_ASSOC);
-        }
+        // Perbarui metadata credential setelah helper menyimpan token terbaru.
+        $credentialStmt = $Conn->prepare("SELECT credentialId, credentialName, baseUrl, organizationId, status, tokenExpired, createdDate, updatedDate FROM satusehat WHERE credentialId = :credentialId LIMIT 1");
+        $credentialStmt->execute([':credentialId' => $credentialId]);
+        $credentialData = $credentialStmt->fetch(PDO::FETCH_ASSOC);
+
+        // Jangan mengirim token akses atau rahasia credential pada response.
+        unset($connectionResult['token']);
 
         if ($connectionResult['status'] === 'success') {
             http_response_code(200);

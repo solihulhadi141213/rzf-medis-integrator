@@ -218,11 +218,6 @@ function installerCreateInitialAdmin(PDO $connection, string $name, string $emai
             'INSERT INTO account_level_reference (id_account_level, id_service_feature) ' .
             'VALUES (:id_account_level, :id_service_feature)'
         );
-        $permissionStatement = $connection->prepare(
-            'INSERT INTO account_permission (accountId, id_service_feature) ' .
-            'VALUES (:account_id, :id_service_feature)'
-        );
-
         foreach ($features as $feature) {
             $featureStatement->execute([
                 ':feature_name' => trim((string) $feature['feature_name']),
@@ -234,11 +229,19 @@ function installerCreateInitialAdmin(PDO $connection, string $name, string $emai
                 ':id_account_level' => $levelId,
                 ':id_service_feature' => $featureId,
             ]);
-            $permissionStatement->execute([
-                ':account_id' => $accountId,
-                ':id_service_feature' => $featureId,
-            ]);
         }
+
+        // Salin seluruh fitur yang ditautkan ke level Admin ke izin akun awal.
+        $permissionStatement = $connection->prepare(
+            'INSERT INTO account_permission (accountId, id_service_feature)
+             SELECT :account_id, alr.id_service_feature
+             FROM account_level_reference alr
+             WHERE alr.id_account_level = :level_id'
+        );
+        $permissionStatement->execute([
+            ':account_id' => $accountId,
+            ':level_id' => $levelId,
+        ]);
 
         $connection->commit();
     } catch (Throwable $exception) {

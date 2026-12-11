@@ -67,7 +67,7 @@
         exit;
     }
 
-    $requiredFields = ['api_name', 'api_description', 'client_id', 'client_key', 'expired_duration', 'status'];
+    $requiredFields = ['api_name', 'api_description', 'expired_duration', 'status'];
     foreach ($requiredFields as $field) {
         if (empty($requestBody[$field]) && $requestBody[$field] !== '0' && $requestBody[$field] !== 0) {
             http_response_code(422);
@@ -84,8 +84,6 @@
 
     $api_name         = validateAndSanitizeInput($requestBody['api_name']);
     $api_description  = validateAndSanitizeInput($requestBody['api_description']);
-    $client_id        = validateAndSanitizeInput($requestBody['client_id']);
-    $client_key       = validateAndSanitizeInput($requestBody['client_key']);
     $expired_duration = (int) $requestBody['expired_duration'];
     $status           = (int) $requestBody['status'];
 
@@ -193,24 +191,28 @@
             exit;
         }
 
-        $stmt = $Conn->prepare("SELECT id_api_key FROM api_key WHERE client_id = :client_id LIMIT 1");
-        $stmt->execute([':client_id' => $client_id]);
-        if ($stmt->fetch()) {
-            http_response_code(409);
-            echo json_encode([
-                "response" => [
-                    "message" => "client_id sudah digunakan",
-                    "code" => 409
-                ],
-                "metadata" => []
-            ]);
-            exit;
-        }
-
-        $hashedClientKey = password_hash($client_key, PASSWORD_DEFAULT);
         $datetimeNow = gmdate('Y-m-d H:i:s');
 
         $Conn->beginTransaction();
+
+        // Membuat client_id acak dan memastikan nilainya belum digunakan.
+        $client_id = '';
+        $duplicateStatement = $Conn->prepare("SELECT id_api_key FROM api_key WHERE client_id = :client_id LIMIT 1");
+        for ($attempt = 0; $attempt < 5; $attempt++) {
+            $candidateClientId = 'clinet_' . bin2hex(random_bytes(16));
+            $duplicateStatement->execute([':client_id' => $candidateClientId]);
+            if (!$duplicateStatement->fetch(PDO::FETCH_ASSOC)) {
+                $client_id = $candidateClientId;
+                break;
+            }
+        }
+        if ($client_id === '') {
+            throw new RuntimeException('Client ID acak gagal dibuat. Silakan coba kembali.');
+        }
+
+        // Client key hanya disimpan dalam bentuk hash dan dikirim satu kali di response.
+        $client_key = bin2hex(random_bytes(32));
+        $hashedClientKey = password_hash($client_key, PASSWORD_DEFAULT);
 
         $stmt = $Conn->prepare("INSERT INTO api_key (api_name, api_description, client_id, client_key, expired_duration, datetime_create, datetime_update, status) VALUES (:api_name, :api_description, :client_id, :client_key, :expired_duration, :datetime_create, :datetime_update, :status)");
         $stmt->execute([
@@ -243,6 +245,7 @@
                 "id_api_key" => $insertId,
                 "api_name" => $api_name,
                 "client_id" => $client_id,
+                "client_key" => $client_key,
                 "expired_duration" => $expired_duration,
                 "status" => $status,
                 "datetime_create" => $datetimeNow,

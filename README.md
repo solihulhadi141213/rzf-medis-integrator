@@ -57,6 +57,7 @@ Saat ini aplikasi telah memiliki fitur berikut.
 - Account Management: pembuatan, pembaruan, dan pengelolaan data akun pengguna.
 - Permission Management: pengaturan hak akses fitur berdasarkan akun.
 - Logout: mengakhiri sesi dan menonaktifkan token jika diperlukan.
+![Authentication & Credential Lifecycle Workflow](Storage\Documentation\workflow-credential.svg)
 
 ## API Key Management
 
@@ -345,6 +346,18 @@ Wizard menyimpan `.env`, membuat database yang ditentukan pada `DB_NAME`, dan me
 Halaman utama `index.php` menampilkan form **API Key** jika `.env` lengkap, tabel `api_key` tersedia, dan belum ada kredensial. Form hanya meminta nama API, deskripsi, dan durasi token dalam jam. Sistem membuat Client ID berawalan `clinet_`, Client Key acak, dan menetapkan status Aktif; Client Key disimpan menggunakan `password_hash`. Pembuatan awal hanya dapat dilakukan satu kali. Simpan Client ID dan Client Key dari modal sukses. Setelah kredensial awal terdaftar, pengelolaan API Key berikutnya dilakukan melalui `POST /_API/ApiKey/CreateApiKey.php`, dan klien dapat meminta token melalui `POST /_API/Token/get_token.php`.
 
 Jika database tujuan sudah berisi tabel, wizard menghentikan proses tanpa menghapus atau menimpa data. Pilih database baru yang kosong. File `.env` berisi kredensial dan tidak boleh dimasukkan ke Git.
+
+## Reset Database Development (`reset.php`)
+
+`reset.php` menghapus database yang ditentukan oleh `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, dan `DB_PASSWORD` pada `.env`, lalu mengosongkan seluruh nilai konfigurasi di `.env`. Nama variabel, komentar, dan baris kosong tetap dipertahankan. Proses ini menghapus semua tabel dan data pada database tersebut secara permanen.
+
+Reset hanya dapat dijalankan melalui CLI dan hanya jika nilai `APP_ENV` di file `.env` adalah `development`. Menjalankan file melalui browser akan ditolak. Dari root project, jalankan:
+
+```bash
+php reset.php
+```
+
+Script meminta Anda mengetik nama database persis seperti nilai `DB_NAME` sebelum melanjutkan. Pengguna database harus memiliki izin untuk menghapus database. Setelah reset, nilai `APP_ENV` dan kredensial database juga kosong; jalankan kembali Installation Wizard untuk mengonfigurasi aplikasi dan membuat skema database. Jangan jalankan pada database yang berisi data yang ingin dipertahankan.
 
 Untuk database lama yang masih menggunakan kolom `creatAt`, `creatBy`, atau `datetime_creat`, buat cadangan terlebih dahulu, lalu jalankan migrasi dari root project setelah `.env` tersedia:
 

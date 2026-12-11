@@ -92,7 +92,7 @@
     }
 
     // Fungsi Untuk Generate Token Satu Sehat
-    function generateTokenSatusehat($Conn) {
+    function generateTokenSatusehat($Conn, ?int $requestedCredentialId = null) {
         date_default_timezone_set('UTC');
 
         if (!$Conn instanceof PDO) {
@@ -102,14 +102,28 @@
             ];
         }
 
-        $stmt = $Conn->prepare("SELECT * FROM satusehat WHERE status = 1 LIMIT 1");
-        $stmt->execute();
+        if ($requestedCredentialId !== null && $requestedCredentialId <= 0) {
+            return [
+                'status' => 'error',
+                'message' => 'credentialId tidak valid'
+            ];
+        }
+
+        if ($requestedCredentialId === null) {
+            $stmt = $Conn->prepare("SELECT * FROM satusehat WHERE status = 1 LIMIT 1");
+            $stmt->execute();
+        } else {
+            $stmt = $Conn->prepare("SELECT * FROM satusehat WHERE credentialId = :credentialId LIMIT 1");
+            $stmt->execute([':credentialId' => $requestedCredentialId]);
+        }
         $data = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if (!$data) {
             return [
                 'status' => 'error',
-                'message' => 'Tidak ada koneksi SATUSEHAT yang aktif!'
+                'message' => $requestedCredentialId === null
+                    ? 'Tidak ada koneksi SATUSEHAT yang aktif!'
+                    : 'Credential SATUSEHAT tidak ditemukan!'
             ];
         }
 

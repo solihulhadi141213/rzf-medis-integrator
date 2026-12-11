@@ -15,7 +15,7 @@
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("detail_account");
+    $Limiter->check("Detail Account");
 
     // Validate Method
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -87,11 +87,11 @@
         }
 
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'detail_account']);
+        $stmt->execute([':feature_name' => 'Detail Account']);
         $feature = $stmt->fetch();
         if (!$feature) {
             http_response_code(403);
-            echo json_encode(["response" => ["message" => "Fitur detail_account tidak ditemukan", "code" => 403], "metadata" => []]);
+            echo json_encode(["response" => ["message" => "Fitur Detail Account tidak ditemukan", "code" => 403], "metadata" => []]);
             exit;
         }
 

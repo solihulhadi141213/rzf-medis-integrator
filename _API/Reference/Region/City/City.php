@@ -9,9 +9,9 @@
     date_default_timezone_set('UTC');
 
     // Include-Require Resource
-    include "../../../_Config/Connection.php";
-    include "../../../_Config/Helper.php";
-    require "../../../_Config/RateLimiter.php";
+    include "../../../../_Config/Connection.php";
+    include "../../../../_Config/Helper.php";
+    require "../../../../_Config/RateLimiter.php";
 
     // Limiter
     $Limiter = new RateLimiter($Conn);
