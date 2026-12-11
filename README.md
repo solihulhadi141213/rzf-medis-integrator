@@ -136,6 +136,9 @@ Beberapa endpoint API yang tersedia di folder `_API`:
 - `_API/AccountLevel/UpdateAccountLevelReference.php`: mengganti daftar fitur pada `account_level_reference` untuk `id_account_level` dengan izin fitur `Update Account Level Reference`; body JSON harus memuat minimal satu `id_service_feature`.
 - `_API/AccountLevel/DeleteAccountLevel.php`: menghapus level akun berdasarkan `id_account_level` dengan izin fitur `Delete Account Level` dan mencegah penghapusan level milik akun peminta.
 - `_API/Reference/BodySite/bodysite.php`: referensi body site.
+- `_API/Reference/BodySite/CreateBodySite.php`: menambahkan body site baru dengan validasi nama unik.
+- `_API/Reference/BodySite/UpdateBodySite.php`: memperbarui body site berdasarkan `id_body_site` dengan validasi nama unik.
+- `_API/Reference/BodySite/DeleteBodySite.php`: menghapus body site berdasarkan `id_body_site`.
 - `_API/Reference/ICD/icd.php`: referensi ICD.
 - `_API/Reference/Region/Province.php`: referensi provinsi.
 - `_API/Reference/Region/Province/CreateProvince.php`: menambahkan provinsi dengan validasi nama dan kode BPS unik.
@@ -464,6 +467,31 @@ PUT    /_API/ApiKey/UpdateApiKey.php
 DELETE /_API/ApiKey/DeleteApiKey.php
 ```
 
+## BodySite
+
+```http
+POST   /_API/Reference/BodySite/CreateBodySite.php
+PUT    /_API/Reference/BodySite/UpdateBodySite.php?id_body_site=<id>
+DELETE /_API/Reference/BodySite/DeleteBodySite.php?id_body_site=<id>
+```
+
+Header yang dibutuhkan:
+- `token`: API token yang valid dan belum kedaluwarsa.
+- `account_token`: Sesi token akun yang valid dan belum kedaluwarsa.
+
+Body untuk `CreateBodySite.php` (JSON):
+- `body_site_name` (wajib): Nama body site dalam istilah lokal.
+- `body_site_display`: Nama body site berdasarkan standar referensi.
+- `body_site_code`: Kode body site berdasarkan standar referensi.
+- `body_site_system`: Sistem sumber.
+
+Body untuk `UpdateBodySite.php` (JSON, minimal satu field):
+- `body_site_name`, `body_site_display`, `body_site_code`, `body_site_system`.
+
+Query parameter untuk `UpdateBodySite.php` dan `DeleteBodySite.php`:
+- `id_body_site`: ID body site yang akan diubah atau dihapus.
+
+---
 
 ## Export Region
 
