@@ -145,6 +145,7 @@ Beberapa endpoint API yang tersedia di folder `_API`:
 - `_API/Reference/Region/City.php`: referensi kabupaten/kota.
 - `_API/Reference/Region/District.php`: referensi kecamatan.
 - `_API/Reference/Region/Vilage.php`: referensi desa.
+- `_API/ExportRegion.php`: export seluruh data wilayah (provinsi, kabupaten/kota, kecamatan, desa) ke file Excel (`.xlsx`) dengan validasi token.
 - `_API/Patient/`: folder untuk endpoint pasien (belum ada file saat ini).
 
 Setiap endpoint dapat digunakan untuk mengakses data referensi dan manajemen API secara terpusat, sehingga memudahkan integrasi antara SIMRS dan layanan eksternal.
@@ -230,6 +231,8 @@ rzf-medis-integrator
 |   |           District.php
 |   |           Province.php
 |   |           Vilage.php
+|   |           ExportRegion.php
+|   |           ImportRegion.php
 |   |           
 |   +---Satusehat
 |   |       CreateCredential.php
@@ -291,6 +294,7 @@ Dependensi aplikasi yang dikelola Composer:
 
 - `vlucas/phpdotenv`: membaca konfigurasi dari `.env`.
 - `erusev/parsedown`: merender dokumentasi Markdown pada halaman utama.
+- `phpoffice/phpspreadsheet`: generate dan export file Excel (`.xlsx`) untuk data region.
 - SweetAlert2 11.26.26: menampilkan konfirmasi setelah pengaturan database berhasil, dimuat dari CDN jsDelivr.
 
 Dependensi pengembangan dan pemeriksaan kualitas tersedia pada `require-dev` di `composer.json`.
@@ -459,6 +463,36 @@ PUT    /_API/ApiKey/UpdateApiKey.php
 
 DELETE /_API/ApiKey/DeleteApiKey.php
 ```
+
+
+## Export Region
+
+```http
+GET /_API/ExportRegion.php
+```
+
+Header yang dibutuhkan:
+- `token`: API token yang valid dan belum kedaluwarsa.
+
+Respons: file Excel `.xlsx` yang berisi data wilayah lengkap (provinsi, kabupaten/kota, kecamatan, desa) dengan kolom:
+Province ID, Province Name, Province BPS, City ID, City Name, City BPS, District ID, District Name, District BPS, Village ID, Village Name, Village BPS.
+
+## Import Region
+
+```http
+POST /_API/ImportRegion.php
+Content-Type: multipart/form-data
+```
+
+Header yang dibutuhkan:
+- `token`: API token yang valid dan belum kedaluwarsa.
+
+Body: file Excel `.xlsx` atau `.xls` dikirim melalui field `file` dengan `multipart/form-data`.
+
+Header kolom Excel yang diharapkan:
+Province ID, Province Name, Province BPS, City ID, City Name, City BPS, District ID, District Name, District BPS, Village ID, Village Name, Village BPS.
+
+Respons: JSON berisi jumlah data yang berhasil diimpor.
 
 ---
 

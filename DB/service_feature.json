@@ -214,6 +214,23 @@
                 ]
             },
             {
+                "feature_category": "Region",
+                "service_feature" : [
+                    {
+                        "feature_name"       : "Export Region",
+                        "feature_description": "Export Data Excel Region",
+                        "endpoint"           : "_API/Reference/Region/ExportRegion.php",
+                        "permission_access"  : true
+                    },
+                    {
+                        "feature_name"       : "Import Region",
+                        "feature_description": "Import Data Excel Region",
+                        "endpoint"           : "_API/Reference/Region/ImportRegion.php",
+                        "permission_access"  : true
+                    }
+                ]
+            },
+            {
                 "feature_category": "Province",
                 "service_feature" : [
                     {
