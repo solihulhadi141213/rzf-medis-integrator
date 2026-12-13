@@ -1,166 +1,176 @@
-// Mengelola navigasi, formulir setup, dokumentasi, dan modal kredensial satu kali.
-(function () {
-    'use strict';
+const $ = window.jQuery;
 
-    // Buka dan tutup navigasi pada layar kecil.
-    var menuButton = document.querySelector('.menu-toggle');
-    var navigation = document.getElementById('primary-nav');
-    if (menuButton && navigation) {
-        menuButton.addEventListener('click', function () {
-            var isOpen = navigation.classList.toggle('is-open');
-            menuButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-        navigation.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', function () {
-                navigation.classList.remove('is-open');
-                menuButton.setAttribute('aria-expanded', 'false');
-            });
-        });
+$(function () {
+  const $body = $('body');
+  const $sidebarToggle = $('#btnToggleSidebar');
+  const $sidebarBackdrop = $('#sidebarBackdrop');
+  const mobileViewport = window.matchMedia('(max-width: 991.98px)');
+  let wasMobileViewport = mobileViewport.matches;
+
+  $sidebarToggle.attr(
+    'aria-expanded',
+    String(mobileViewport.matches ? $body.hasClass('sidebar-open') : !$body.hasClass('sidebar-collapsed'))
+  );
+
+  function closeSidebar() {
+    $body.removeClass('sidebar-open');
+    if (!mobileViewport.matches) {
+      $body.addClass('sidebar-collapsed');
+    }
+    $sidebarToggle.attr('aria-expanded', 'false');
+  }
+
+  function toggleSidebar() {
+    if (mobileViewport.matches) {
+      const isOpen = $body.hasClass('sidebar-open');
+      $body.toggleClass('sidebar-open', !isOpen);
+      $sidebarToggle.attr('aria-expanded', String(!isOpen));
+      return;
     }
 
-    // Menandai tautan navigasi berdasarkan section yang sedang memenuhi area tampilan.
-    var sectionLinks = Array.prototype.slice.call(document.querySelectorAll('.primary-nav a[href^="#"]'));
-    var pageSections = sectionLinks.map(function (link) {
-        return document.querySelector(link.getAttribute('href'));
-    }).filter(Boolean);
-    function updateCurrentSection() {
-        if (pageSections.length === 0) return;
-        var header = document.querySelector('.site-header');
-        var marker = (header ? header.getBoundingClientRect().height : 0) + 18;
-        var currentSection = pageSections[0];
+    const isCollapsed = $body.hasClass('sidebar-collapsed');
+    $body.toggleClass('sidebar-collapsed', !isCollapsed);
+    $body.removeClass('sidebar-open');
+    $sidebarToggle.attr('aria-expanded', String(isCollapsed));
+  }
 
-        pageSections.forEach(function (section) {
-            if (section.getBoundingClientRect().top <= marker) currentSection = section;
-        });
+  $sidebarToggle.on('click', toggleSidebar);
 
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-            currentSection = pageSections[pageSections.length - 1];
+  // Klik area backdrop di luar menu akan menutup sidebar pada layar kecil.
+  $sidebarBackdrop.on('click', function (event) {
+    if (mobileViewport.matches && event.target === this) {
+      closeSidebar();
+    }
+  });
+
+  // Tutup sidebar mobile setelah pengguna memilih halaman.
+  $('#sidebar, #sidebarBackdrop').on('click', 'a[data-page]', function () {
+    if (mobileViewport.matches) {
+      closeSidebar();
+    }
+  });
+
+  $(window).on('resize', function () {
+    if (wasMobileViewport === mobileViewport.matches) return;
+    wasMobileViewport = mobileViewport.matches;
+
+    if (mobileViewport.matches) {
+      $body.removeClass('sidebar-collapsed');
+      $body.removeClass('sidebar-open');
+    } else {
+      $body.removeClass('sidebar-open');
+      $body.addClass('sidebar-collapsed');
+    }
+    $sidebarToggle.attr('aria-expanded', 'false');
+  });
+
+  const $backToTop = $('#btnBackToTop');
+  const $scrollWindow = $('html, body');
+
+  function updateBackToTop() {
+    $backToTop.toggleClass('is-visible', $(window).scrollTop() > 300);
+  }
+
+  $(window).on('scroll', updateBackToTop);
+  $backToTop.on('click', function () {
+    $scrollWindow.stop(true).animate({ scrollTop: 0 }, 400);
+  });
+  updateBackToTop();
+
+  const $fullscreenButton = $('#btnFullscreen');
+
+  // Modal logout dimuat melalui _partial/Modal.php dan tombol profil dapat
+  // dirender kembali saat partial profil diperbarui.
+  $(document).on('click', '#menuLogout', function (event) {
+    event.preventDefault();
+
+    const modalElement = document.getElementById('modalLogout');
+    if (!modalElement || !window.bootstrap || !window.bootstrap.Modal) return;
+
+    const profileButton = document.getElementById('btnProfile');
+    if (profileButton && window.bootstrap.Dropdown) {
+      window.bootstrap.Dropdown.getOrCreateInstance(profileButton).hide();
+    }
+
+    window.bootstrap.Modal.getOrCreateInstance(modalElement).show();
+  });
+
+  $(document).on('click', '#btnConfirmLogout', function (event) {
+    event.preventDefault();
+
+    const $button = $(this);
+    if ($button.prop('disabled')) return;
+
+    const originalButtonHtml = $button.html();
+    const $modalBody = $('#modalLogout .modal-body');
+    let logoutSucceeded = false;
+
+    $modalBody.find('.logout-error').remove();
+    $button.prop('disabled', true).text('Loading...');
+
+    $.ajax({
+      url: '_Page/Logout/Logout.php',
+      method: 'POST',
+      dataType: 'json'
+    })
+      .done(function (response) {
+        if (response && response.status === 'success') {
+          logoutSucceeded = true;
+          window.location.replace('Login.php');
+          return;
         }
 
-        sectionLinks.forEach(function (link) {
-            var isCurrent = link.getAttribute('href') === '#' + currentSection.id;
-            if (isCurrent) {
-                link.setAttribute('aria-current', 'location');
-            } else {
-                link.removeAttribute('aria-current');
-            }
-        });
+        showLogoutError(response && response.message ? response.message : 'Logout gagal. Silakan coba kembali.');
+      })
+      .fail(function (xhr) {
+        const response = xhr.responseJSON;
+        showLogoutError(response && response.message ? response.message : 'Terjadi kesalahan saat memproses logout.');
+      })
+      .always(function () {
+        if (!logoutSucceeded) {
+          $button.prop('disabled', false).html(originalButtonHtml);
+        }
+      });
+
+    function showLogoutError(message) {
+      $('<div>', {
+        class: 'alert alert-danger logout-error mt-3 mb-0',
+        role: 'alert',
+        text: message
+      }).appendTo($modalBody);
     }
-    window.addEventListener('scroll', updateCurrentSection, { passive: true });
-    window.addEventListener('resize', updateCurrentSection);
-    window.addEventListener('hashchange', updateCurrentSection);
-    updateCurrentSection();
+  });
 
-    // Menampilkan atau menyembunyikan password akun administrator.
-    document.querySelectorAll('[data-show-passwords]').forEach(function (checkbox) {
-        checkbox.addEventListener('change', function () {
-            checkbox.getAttribute('data-show-passwords').split(',').forEach(function (id) {
-                var input = document.getElementById(id.trim());
-                if (input) input.type = checkbox.checked ? 'text' : 'password';
-            });
-        });
-    });
+  function getFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement ||
+      document.mozFullScreenElement || document.msFullscreenElement;
+  }
 
-    // Tampilkan indikator proses setelah validasi browser dan submit form.
-    document.querySelectorAll('[data-loading-form]').forEach(function (form) {
-        form.addEventListener('submit', function () {
-            var button = form.querySelector('button[type="submit"]');
-            if (!button) return;
-            button.classList.add('is-loading');
-            button.disabled = true;
-            var label = button.querySelector('.button-label');
-            if (label) label.textContent = 'Memproses…';
-        });
-    });
+  function updateFullscreenButton() {
+    const isFullscreen = Boolean(getFullscreenElement());
+    $fullscreenButton.attr('aria-label', isFullscreen ? 'Keluar dari layar penuh' : 'Layar penuh');
+    $fullscreenButton.find('i')
+      .toggleClass('bi-fullscreen', !isFullscreen)
+      .toggleClass('bi-fullscreen-exit', isFullscreen);
+  }
 
-    // Membuka dan menutup form pengaturan database dalam modal.
-    var databaseModal = document.getElementById('database-modal');
-    if (databaseModal) {
-        var lastDatabaseModalTrigger = null;
-        var openDatabaseModal = function (trigger) {
-            lastDatabaseModalTrigger = trigger || lastDatabaseModalTrigger;
-            databaseModal.hidden = false;
-            document.body.classList.add('modal-open');
-            var firstInput = databaseModal.querySelector('input:not([type="hidden"]), select');
-            if (firstInput) firstInput.focus();
-        };
-        var closeDatabaseModal = function () {
-            databaseModal.hidden = true;
-            document.body.classList.remove('modal-open');
-            if (lastDatabaseModalTrigger) lastDatabaseModalTrigger.focus();
-        };
-        document.querySelectorAll('[data-open-database-modal]').forEach(function (button) {
-            button.addEventListener('click', function () { openDatabaseModal(button); });
-        });
-        databaseModal.querySelectorAll('[data-close-database-modal]').forEach(function (button) {
-            button.addEventListener('click', closeDatabaseModal);
-        });
-        databaseModal.addEventListener('click', function (event) {
-            if (event.target === databaseModal) closeDatabaseModal();
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && !databaseModal.hidden) closeDatabaseModal();
-        });
-        if (!databaseModal.hidden) openDatabaseModal();
+  $fullscreenButton.on('click', function () {
+    if (getFullscreenElement()) {
+      const exitFullscreen = document.exitFullscreen || document.webkitExitFullscreen ||
+        document.mozCancelFullScreen || document.msExitFullscreen;
+      if (exitFullscreen) exitFullscreen.call(document);
+      return;
     }
 
-    // Beralih antara preview README dan isi Markdown mentah.
-    var readmeButtons = document.querySelectorAll('[data-readme-mode]');
-    readmeButtons.forEach(function (button) {
-        button.addEventListener('click', function () {
-            var mode = button.getAttribute('data-readme-mode');
-            document.querySelectorAll('[data-readme-panel]').forEach(function (panel) {
-                panel.hidden = panel.getAttribute('data-readme-panel') !== mode;
-            });
-            readmeButtons.forEach(function (item) {
-                var selected = item === button;
-                item.classList.toggle('is-active', selected);
-                item.setAttribute('aria-pressed', selected ? 'true' : 'false');
-            });
-        });
-    });
+    const appElement = document.documentElement;
+    const requestFullscreen = appElement.requestFullscreen || appElement.webkitRequestFullscreen ||
+      appElement.mozRequestFullScreen || appElement.msRequestFullscreen;
+    if (requestFullscreen) requestFullscreen.call(appElement);
+  });
 
-    // Menyalin Client ID atau Client Key dari modal satu kali.
-    document.querySelectorAll('[data-copy-target]').forEach(function (button) {
-        button.addEventListener('click', async function () {
-            var target = document.getElementById(button.getAttribute('data-copy-target'));
-            if (!target) return;
-            try {
-                if (navigator.clipboard && window.isSecureContext) {
-                    await navigator.clipboard.writeText(target.value);
-                } else {
-                    target.focus();
-                    target.select();
-                    document.execCommand('copy');
-                }
-                button.textContent = 'Tersalin';
-            } catch (error) {
-                target.focus();
-                target.select();
-                button.textContent = 'Pilih untuk menyalin';
-            }
-        });
-    });
-
-    // Menghapus Client Key dari DOM ketika modal ditutup.
-    var modal = document.getElementById('api-key-modal');
-    if (modal) {
-        document.body.classList.add('modal-open');
-        var closeModal = function () {
-            modal.querySelectorAll('input').forEach(function (input) { input.value = ''; });
-            modal.remove();
-            document.body.classList.remove('modal-open');
-        };
-        modal.querySelectorAll('[data-close-modal]').forEach(function (button) {
-            button.addEventListener('click', closeModal);
-        });
-        modal.addEventListener('click', function (event) {
-            if (event.target === modal) closeModal();
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && document.body.contains(modal)) closeModal();
-        });
-        var closeButton = modal.querySelector('[data-close-modal]');
-        if (closeButton) closeButton.focus();
-    }
-})();
+  $(document).on(
+    'fullscreenchange webkitfullscreenchange mozfullscreenchange MSFullscreenChange',
+    updateFullscreenButton
+  );
+  updateFullscreenButton();
+});

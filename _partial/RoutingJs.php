@@ -1,0 +1,29 @@
+<?php
+    // Muat .env melalui loader proyek, sama seperti konfigurasi koneksi.
+    require_once __DIR__ . '/../_Config/Environment.php';
+
+    // Cache-busting hanya aktif di development.
+    $appEnv = strtolower(trim((string) getProjectEnvironmentValue('APP_ENV', 'production')));
+    $version = $appEnv === 'development' ? date('YmdHis') : '';
+    $activePage = trim((string) ($_GET['Page'] ?? ($Page ?? '')));
+
+    $scriptTag = static function (string $path) use ($version): string {
+        $src = $path . ($version !== '' ? '?v=' . rawurlencode($version) : '');
+        return '<script src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '"></script>' . PHP_EOL;
+    };
+
+    // JavaScript untuk halaman Dashboard.
+    if ($activePage === '' || $activePage === 'Dashboard') {
+        echo $scriptTag('_Page/Dashboard/Dashboard.js');
+    }
+
+    // Daftar halaman dan lokasi file JavaScript-nya.
+    $pages = [
+        'Profile' => '_Page/Profile/Profile.js',
+        'Setting' => '_Page/Setting/Setting.js',
+    ];
+
+    if (isset($pages[$activePage]) && is_file(__DIR__ . '/../' . $pages[$activePage])) {
+        echo $scriptTag($pages[$activePage]);
+    }
+?>

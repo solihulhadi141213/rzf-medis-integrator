@@ -1,0 +1,25 @@
+<?php
+    // ROUTING PAGE
+    // Script Ini Berfungsi Menentukan Fitur Yang Ditampilkan pada `<main class="content" id="appContent" aria-live="polite"></main>`
+    $routes = [
+        // Fitur Global
+        'Dashboard'                 => '_Page/Dashboard/Dashboard.php',
+        'Profile'                   => '_Page/Profile/Profile.php',
+        'Setting'                   => '_Page/Setting/Setting.php',
+    ];
+
+
+    $page = trim($_GET['Page'] ?? '');
+
+    if ($page === '') {
+        include $routes['Dashboard'];
+    } elseif (isset($routes[$page])) {
+        if (in_array($page, ['Dashboard', 'Profile'], true)) {
+            include $routes[$page];
+        } else {
+           include $routes[$page];
+        }
+    } else {
+       include '_Page/Error/PageNotFound.php';
+    }
+?>

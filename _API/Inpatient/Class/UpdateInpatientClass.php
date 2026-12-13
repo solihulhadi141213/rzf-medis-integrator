@@ -23,7 +23,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_inpatient_class");
+    $Limiter->check("Update Class");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -144,15 +144,15 @@
 
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
-        // Validasi Permission (fitur update_inpatient_class)
+        // Validasi Permission (fitur Update Class)
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'update_inpatient_class']);
+        $stmt->execute([':feature_name' => 'Update Class']);
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature) {
             http_response_code(403);
             echo json_encode([
                 "response" => [
-                    "message" => "Fitur update_inpatient_class tidak ditemukan",
+                    "message" => "Fitur Update Class tidak ditemukan",
                     "code" => 403
                 ],
                 "metadata" => []

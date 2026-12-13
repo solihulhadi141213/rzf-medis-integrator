@@ -21,7 +21,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_inpatient_room");
+    $Limiter->check("List Room");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -142,15 +142,15 @@
 
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
-        // Validasi Permission (fitur list_inpatient_room)
+        // Validasi Permission (fitur List Room)
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'list_inpatient_room']);
+        $stmt->execute([':feature_name' => 'List Room']);
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature) {
             http_response_code(403);
             echo json_encode([
                 "response" => [
-                    "message" => "Fitur list_inpatient_room tidak ditemukan",
+                    "message" => "Fitur List Room tidak ditemukan",
                     "code" => 403
                 ],
                 "metadata" => []

@@ -1,0 +1,32 @@
+<?php
+    // Berikut ini adalah script untuk mengelola Routing Modal
+    // Routing modal yang mudah dirawat dan lebih cepat diproses.
+
+    // Menentukan Page Yang Digunakan
+    $activePage = trim((string) ($_GET['Page'] ?? ($Page ?? '')));
+
+    // Global modals: selalu disertakan.
+    $globalModals = [
+        '_Page/Logout/ModalLogout.php',
+    ];
+
+    // Peta halaman -> file modal; gunakan satu sumber kebenaran agar mudah ditambah.
+    $modalRoutes = [
+        ''        => '_Page/Dashboard/ModalDashboard.php',
+        'Profile' => '_Page/Profile/ModalProfile.php',
+        'Setting' => '_Page/Setting/ModalSetting.php'
+    ];
+
+    foreach ($globalModals as $modalPath) {
+        if (is_file($modalPath)) {
+            include $modalPath;
+        }
+    }
+
+    if ($activePage !== '' && isset($modalRoutes[$activePage])) {
+        $modalPath = $modalRoutes[$activePage];
+        if (is_file($modalPath)) {
+            include $modalPath;
+        }
+    }
+?>

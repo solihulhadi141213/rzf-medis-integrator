@@ -1,0 +1,217 @@
+/* =========================================================
+   login.css - Halaman Login RZF Medis
+   ========================================================= */
+
+/* ---------- 1. Variabel warna & font ---------- */
+:root {
+  --login-primary: #1a72b0; /* biru tombol */
+  --login-primary-hover: #155d90;
+  --login-text: #1f2328; /* teks judul */
+  --login-muted: #64748b; /* teks deskripsi */
+  --login-bg: #f8fafc; /* latar sisi kanan */
+  --login-border: #eceff3; /* border kartu & input */
+  --login-required: #e53935; /* tanda bintang wajib */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--login-text);
+}
+
+/* ---------- 2. Layout dua kolom ---------- */
+.login-page {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Kolom kiri: gambar memenuhi tinggi layar (±55% lebar sesuai desain) */
+.login-image {
+  flex: 0 0 54.7%;
+  background: url('../img/animate/image-login.png') center / cover no-repeat;
+}
+
+/* Kolom kanan: sisa lebar, kartu diposisikan di tengah */
+.login-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: var(--login-bg);
+}
+
+/* ---------- 3. Kartu login ---------- */
+.login-card {
+  width: 100%;
+  max-width: 555px;
+  padding: 2.5rem;
+  background-color: #fff;
+  border: 1px solid var(--login-border);
+  border-radius: 24px;
+}
+
+.login-logo {
+  height: 70px;
+  width: auto;
+  margin-bottom: 3rem;
+}
+
+.login-title {
+  margin-bottom: 0.75rem;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+
+.login-desc {
+  margin-bottom: 2.5rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--login-muted);
+}
+
+.login-heading {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* ---------- 4. Form ---------- */
+.login-card .form-label {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.text-required {
+  color: var(--login-required);
+}
+
+.login-card .form-control {
+  height: 58px;
+  padding: 0 1.25rem;
+  font-size: 0.95rem;
+  background-color: #fcfcfc;
+  border: 1px solid var(--login-border);
+  border-radius: 10px;
+}
+
+.login-card .form-control::placeholder {
+  color: #8b95a5;
+}
+
+.login-card .form-control:focus {
+  background-color: #fff;
+  border-color: var(--login-primary);
+  box-shadow: 0 0 0 0.2rem rgba(26, 114, 176, 0.15);
+}
+
+/* Wrapper input password dengan tombol toggle */
+.input-password-wrapper {
+  position: relative;
+}
+.input-password-wrapper .form-control {
+  /* Ruang untuk tombol mata di pinggir kanan */
+  padding-right: 3.25rem;
+}
+/* Hilangkan ikon validasi bawaan Bootstrap agar tidak menumpuk dengan ikon mata */
+.input-password-wrapper .form-control.is-invalid {
+  padding-right: 3.25rem;
+  background-image: none;
+}
+.input-password-wrapper .btn,
+.input-password-wrapper .btn-toggle-password {
+  position: absolute;
+  /* Nempel persis di pinggir kanan & setinggi input */
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 3.25rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  /* Ikuti radius kanan input supaya tidak keluar dari kotak */
+  border-radius: 0 10px 10px 0;
+  color: #64748b;
+  cursor: pointer;
+  z-index: 5;
+}
+.input-password-wrapper .btn:hover,
+.input-password-wrapper .btn:focus,
+.input-password-wrapper .btn-toggle-password:hover,
+.input-password-wrapper .btn-toggle-password:focus {
+  color: var(--login-primary);
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+.input-password-wrapper .btn:focus-visible,
+.input-password-wrapper .btn-toggle-password:focus-visible {
+  outline: 2px solid var(--login-primary);
+  outline-offset: -2px;
+}
+.input-password-wrapper .btn i,
+.input-password-wrapper .btn-toggle-password i {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* Checkbox "Ingat saya" */
+.login-card .form-check-input {
+  border-color: #d5dae1;
+  cursor: pointer;
+}
+
+.login-card .form-check-input:checked {
+  background-color: var(--login-primary);
+  border-color: var(--login-primary);
+}
+
+.login-card .form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(26, 114, 176, 0.15);
+}
+
+.login-card .form-check-label {
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* ---------- 5. Tombol Masuk ---------- */
+.btn-login {
+  height: 55px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #fff;
+  background-color: var(--login-primary);
+  border: none;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-login:hover,
+.btn-login:focus {
+  color: #fff;
+  background-color: var(--login-primary-hover);
+}
+
+/* ---------- 6. Responsif ---------- */
+@media (max-width: 575.98px) {
+  .login-panel {
+    padding: 1rem;
+  }
+
+  .login-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+
+  .login-title {
+    font-size: 1.5rem;
+  }
+}

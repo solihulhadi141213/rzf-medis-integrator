@@ -780,19 +780,19 @@
                 "feature_name"       : "Account Image",
                 "feature_description": "Menampilkan Image Pengguna",
                 "endpoint"           : "_Proxy/ImageProxy/AccountImage.php",
-                "permission_access"  : true
+                "permission_access"  : false
             },
             {
                 "feature_name"       : "Medical Personel Image",
                 "feature_description": "Menampilkan Image Nakes",
                 "endpoint"           : "_Proxy/ImageProxy/MedicalPersonelImage.php",
-                "permission_access"  : true
+                "permission_access"  : false
             },
             {
                 "feature_name"       : "Patient Image",
                 "feature_description": "Menampilkan Image Pasien",
                 "endpoint"           : "_Proxy/ImageProxy/PatientImage.php",
-                "permission_access"  : true
+                "permission_access"  : false
             }
         ]
     },

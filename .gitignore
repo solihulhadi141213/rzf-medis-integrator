@@ -2,11 +2,24 @@
 Storage/DICOM
 Storage/Doc
 Storage/Img/Account
+!Storage/Img/Account/
+Storage/Img/Account/*
+!Storage/Img/Account/No-Image.png
+Storage/Img/MedicalPersonel
+!Storage/Img/MedicalPersonel/
+Storage/Img/MedicalPersonel/*
+!Storage/Img/MedicalPersonel/No-Image.png
 Storage/Img/Patient
 /vendor/
 /quality/.phpunit.cache/
 /quality/.phpstan.cache/
 /.php-cs-fixer.cache
+
+# ==========================================
+# Dependencies
+# ==========================================
+node_modules/
+vendor/
 
 # File konfigurasi lokal dan rahasia (contoh konfigurasi tetap boleh di-commit)
 .env
