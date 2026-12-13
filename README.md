@@ -140,6 +140,9 @@ Beberapa endpoint API yang tersedia di folder `_API`:
 - `_API/Reference/BodySite/UpdateBodySite.php`: memperbarui body site berdasarkan `id_body_site` dengan validasi nama unik.
 - `_API/Reference/BodySite/DeleteBodySite.php`: menghapus body site berdasarkan `id_body_site`.
 - `_API/Reference/ICD/icd.php`: referensi ICD.
+- `_API/Reference/ICD/CreateIcd.php`: menambahkan data ICD baru dengan validasi kode unik.
+- `_API/Reference/ICD/UpdateIcd.php`: memperbarui data ICD berdasarkan `id_icd` dengan validasi kode unik.
+- `_API/Reference/ICD/DeleteIcd.php`: menghapus data ICD berdasarkan `id_icd`.
 - `_API/Reference/Region/Province.php`: referensi provinsi.
 - `_API/Reference/Region/Province/CreateProvince.php`: menambahkan provinsi dengan validasi nama dan kode BPS unik.
 - `_API/Reference/Region/Province/UpdateProvince.php`: memperbarui provinsi berdasarkan `provinceId` dengan validasi nama dan kode BPS unik.
@@ -228,6 +231,9 @@ rzf-medis-integrator
 |   |   |       
 |   |   +---ICD
 |   |   |       icd.php
+|   |   |       CreateIcd.php
+|   |   |       UpdateIcd.php
+|   |   |       DeleteIcd.php
 |   |   |       
 |   |   \---Region
 |   |           City.php
@@ -490,6 +496,32 @@ Body untuk `UpdateBodySite.php` (JSON, minimal satu field):
 
 Query parameter untuk `UpdateBodySite.php` dan `DeleteBodySite.php`:
 - `id_body_site`: ID body site yang akan diubah atau dihapus.
+
+---
+
+## ICD
+
+```http
+POST   /_API/Reference/ICD/CreateIcd.php
+PUT    /_API/Reference/ICD/UpdateIcd.php?id_icd=<id>
+DELETE /_API/Reference/ICD/DeleteIcd.php?id_icd=<id>
+```
+
+Header yang dibutuhkan:
+- `token`: API token yang valid dan belum kedaluwarsa.
+- `account_token`: Sesi token akun yang valid dan belum kedaluwarsa.
+
+Body untuk `CreateIcd.php` (JSON):
+- `kode` (wajib): Kode ICD (maksimal 50 karakter, harus unik).
+- `long_des` (wajib): Deskripsi panjang ICD (maksimal 255 karakter).
+- `short_des` (wajib): Deskripsi singkat ICD (maksimal 255 karakter).
+- `icd` (wajib): Versi ICD, salah satu dari: ICD9, ICD10, ICD11.
+
+Body untuk `UpdateIcd.php` (JSON, minimal satu field):
+- `kode`, `long_des`, `short_des`, `icd`.
+
+Query parameter untuk `UpdateIcd.php` dan `DeleteIcd.php`:
+- `id_icd`: ID ICD yang akan diubah atau dihapus.
 
 ---
 

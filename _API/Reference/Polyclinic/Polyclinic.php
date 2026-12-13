@@ -21,7 +21,7 @@ require "../../../_Config/RateLimiter.php";
 
 // --- 3. Rate Limiter ---
 $Limiter = new RateLimiter($Conn);
-$Limiter->check("list_polyclinic"); // Maks 10 request per menit
+$Limiter->check("List Polyclinic"); // Maks 10 request per menit
 
 // --- 4. Validasi Method ---
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -128,15 +128,15 @@ try {
 
     $loggedInAccountId = (int) $accountTokenData['accountId'];
 
-    // Validasi Permission (fitur list_polyclinic)
+    // Validasi Permission (fitur List Polyclinic)
     $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-    $stmt->execute([':feature_name' => 'list_polyclinic']);
+    $stmt->execute([':feature_name' => 'List Polyclinic']);
     $feature = $stmt->fetch(PDO::FETCH_ASSOC);
     if (!$feature) {
         http_response_code(403);
         echo json_encode([
             "response" => [
-                "message" => "Fitur list_polyclinic tidak ditemukan",
+                "message" => "Fitur List Polyclinic tidak ditemukan",
                 "code" => 403
             ],
             "metadata" => []

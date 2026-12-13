@@ -22,6 +22,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
+    // Gunakan identifier endpoint yang sama dengan konvensi rate limiter endpoint referensi lain.
     $Limiter->check("list_medication_form");
 
     // --- 4. Validasi Method ---
@@ -91,13 +92,13 @@
         }
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
-        // Validasi Permission (fitur list_medication_form)
+        // Validasi Permission (fitur List Medication Form)
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'list_medication_form']);
+        $stmt->execute([':feature_name' => 'List Medication Form']);
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature) {
             http_response_code(403);
-            echo json_encode(["response" => ["message" => "Fitur list_medication_form tidak ditemukan", "code" => 403], "metadata" => []]);
+            echo json_encode(["response" => ["message" => "Fitur List Medication Form tidak ditemukan", "code" => 403], "metadata" => []]);
             exit;
         }
         $id_service_feature = (int) $feature['id_service_feature'];
@@ -188,7 +189,7 @@
     }
 
     // Validasi page tidak boleh melebihi total halaman
-    $totalPages = ceil($total / $limit);
+    $totalPages = (int) ceil($total / $limit);
     if ($page > $totalPages && $total > 0) {
         http_response_code(400);
         echo json_encode([

@@ -21,7 +21,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_medical_personel_photo");
+    $Limiter->check("Update Medical Personel Photo");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -142,15 +142,15 @@
 
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
-        // Validasi Permission (fitur update_medical_personel_photo)
+        // Validasi Permission (fitur Update Medical Personel Photo)
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'update_medical_personel_photo']);
+        $stmt->execute([':feature_name' => 'Update Medical Personel Photo']);
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature) {
             http_response_code(403);
             echo json_encode([
                 "response" => [
-                    "message" => "Fitur update_medical_personel_photo tidak ditemukan",
+                    "message" => "Fitur Update Medical Personel Photo tidak ditemukan",
                     "code" => 403
                 ],
                 "metadata" => []

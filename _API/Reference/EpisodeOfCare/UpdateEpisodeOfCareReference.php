@@ -29,7 +29,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_episode_of_care_reference");
+    $Limiter->check("Update Episode Of Care Reference");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -101,7 +101,7 @@
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
         // Permission
-        $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = 'update_episode_of_care_reference' LIMIT 1");
+        $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = 'Update Episode Of Care Reference' LIMIT 1");
         $stmt->execute();
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature || !ValidatePermission($Conn, $loggedInAccountId, $feature['id_service_feature'])) {

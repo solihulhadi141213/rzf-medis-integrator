@@ -13,7 +13,7 @@
 
     // Membatasi jumlah request daftar age group.
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check('list_age_group_reference');
+    $Limiter->check('List Age Group Reference');
 
     // Endpoint ini hanya menerima metode GET.
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {

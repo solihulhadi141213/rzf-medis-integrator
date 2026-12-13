@@ -23,7 +23,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_observation_reference");
+    $Limiter->check("List Observation Reference");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -92,13 +92,13 @@
         }
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
-        // Validasi Permission (fitur list_observation_reference)
+        // Validasi Permission (fitur List Observation Reference)
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'list_observation_reference']);
+        $stmt->execute([':feature_name' => 'List Observation Reference']);
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature) {
             http_response_code(403);
-            echo json_encode(["response" => ["message" => "Fitur list_observation_reference tidak ditemukan", "code" => 403], "metadata" => []]);
+            echo json_encode(["response" => ["message" => "Fitur List Observation Reference tidak ditemukan", "code" => 403], "metadata" => []]);
             exit;
         }
         $id_service_feature = (int) $feature['id_service_feature'];

@@ -1,71 +1,120 @@
 ﻿# Laporan Pemeriksaan `DB/service_feature.json`
 
-Tanggal pemeriksaan: 10 Desember 2026
+Tanggal pemeriksaan: 12 Desember 2026
+
+## Cakupan dan metode
+
+- Membaca `.agent/.agentrules` terlebih dahulu. Pemeriksaan mengikuti ketentuan bahwa JSON ini merupakan referensi saat instalasi awal, bukan mekanisme validasi izin runtime.
+- Memuat dan menelusuri struktur JSON secara rekursif, termasuk `service_feature` bertingkat.
+- Mencocokkan path `endpoint` dengan file PHP di repositori (pencocokan path tidak membedakan kapitalisasi).
+- Memeriksa nama fitur duplikat, nilai `permission_access`, dan keberadaan pemanggilan `ValidatePermission()` pada endpoint yang terdaftar.
+- Pemeriksaan izin bersifat statis. Endpoint yang tidak menggunakan helper tersebut tetap perlu pemeriksaan manual untuk memastikan tidak ada pemeriksaan izin khusus dengan mekanisme lain.
 
 ## Ringkasan
 
-- Data diperiksa secara rekursif, termasuk subkategori di dalam `service_feature`.
-- Jumlah entri yang memiliki `endpoint`: **173**.
-- Endpoint yang cocok dengan file di repositori: **152**.
-- Endpoint yang tidak ditemukan: **21**.
-- Pencocokan path mengabaikan perbedaan kapitalisasi huruf, tetapi nama dan susunan folder harus cocok.
+| Pemeriksaan | Hasil |
+|---|---:|
+| Entri fitur dengan endpoint | 176 |
+| Entri dengan `permission_access: true` | 176 |
+| Path endpoint ditemukan | 172 |
+| Path endpoint tidak ditemukan | 4 |
+| Nama fitur yang terduplikasi | 1 nama (muncul 2 kali) |
+| Endpoint terdaftar tanpa pemanggilan eksplisit `ValidatePermission()` | 35 dari 172 endpoint yang ditemukan |
+| File PHP di `_API` yang tidak tercantum sebagai endpoint fitur | 12 |
 
-## Pemeriksaan istilah
+Struktur JSON dapat dibaca dan seluruh entri memiliki `feature_name`, `endpoint`, serta nilai boolean untuk `permission_access`. Tidak ditemukan endpoint duplikat.
 
-### Temuan yang disarankan untuk diperbaiki
+## Temuan yang perlu ditindaklanjuti
 
-| Nilai saat ini | Saran | Catatan |
+### 1. Path endpoint tidak ditemukan
+
+| Fitur | Path pada JSON | Temuan |
 |---|---|---|
-| `Aplication Credential` | `Application Credential` | Ejaan bahasa Inggris `Application` memakai dua huruf `p`. Nilai ini muncul di kategori utama dan berulang pada item `List Credential`. Item tersebut juga memiliki `feature_category` sendiri yang sebaiknya tidak diperlukan bila kategori induk sudah dipakai. |
-| `Vilage`, `List Vilage`, `Create Vilage`, `Update Vilage`, `Delete Vilage` | `Village`, `List Village`, `Create Village`, `Update Village`, `Delete Village` | Ejaan `Vilage` tidak baku dalam bahasa Inggris. Nama folder dan file endpoint saat ini juga memakai `Vilage`; jika penamaan dibetulkan, endpoint dan nama file perlu diselaraskan. |
-| `Care Plane` dan nama fitur terkait | `Care Plan` dan nama fitur terkait | Istilah layanan adalah *Care Plan*; `Plane` berarti pesawat/bidang, bukan rencana. Nama endpoint yang mengarah ke `_API/CarePlan/` sudah memakai ejaan `Plan`. |
-| `Create Account`: `Membuat, Menambah Akun Pengguna Baru` | `Membuat akun pengguna baru` atau `Menambahkan akun pengguna baru` | “Membuat” dan “menambah” menyampaikan tindakan yang berulang. Pilih satu kata kerja agar deskripsi ringkas. |
-| Beragam deskripsi memakai `Mengupdate`, `Memperbaharui`, serta sisipan `(INSERT)`, `(Update)`, `(Delete)` | Gunakan pola konsisten, misalnya `Memperbarui`, `Membuat`, dan `Menghapus` | Campuran ejaan, kapitalisasi, dan istilah teknis Inggris membuat gaya deskripsi tidak seragam. Istilah CRUD dapat dihilangkan bila tidak diperlukan pengguna. |
-| Deskripsi memakai `List` atau nama resource Inggris tanpa padanan Indonesia | Gunakan istilah Indonesia atau tetapkan gaya bilingual secara konsisten | Contoh: `Menampilkan List Daftar Nakes Dari Database` redundan (`List` dan `Daftar`) serta kapitalisasi kata tidak konsisten. |
+| Search Medical Personel By NIK | `_API/Reference/MedicalPersonel/SearchMedicalPersonelByNIK.php` | File yang ada bernama `SearchPractitionerByNik.php`; verifikasi apakah ini endpoint yang dimaksud, lalu samakan nama/path. |
+| List Coded Reference | `_API/Reference/Observation/Coded/Coded.php` | File `Coded.php` tidak ditemukan. Direktori tersebut hanya memiliki endpoint Create, Update, dan Delete Coded. Pastikan endpoint daftar memang belum dibuat atau path-nya keliru. |
+| List Range Reference | `_API/Reference/Observation/Range/ListRange.php` | File `ListRange.php` tidak ditemukan. Direktori Range hanya memiliki endpoint Create, Update, dan Delete Range. Pastikan endpoint daftar memang belum dibuat atau path-nya keliru. |
+| List Episode Of Care | `_API/EpisodeOfCare/ListEpisodeOfCare.php` | File daftar yang ada adalah `_API/EpisodeOfCare/EpisodeOfCare.php`; kemungkinan path pada JSON perlu disesuaikan. |
 
-### Catatan konsistensi nama
+### 2. Nama fitur duplikat
 
-- Nama kategori, fitur, dan deskripsi mencampur bahasa Indonesia dan Inggris. Ini dapat dipertahankan, tetapi sebaiknya ada pola tetap: misalnya nama fitur/kategori menggunakan istilah API Inggris, sedangkan deskripsi menggunakan bahasa Indonesia.
-- Ejaan seperti `Medical Personel` dipakai konsisten pada beberapa nama, path, serta nama file proyek. Jika ingin mengikuti bahasa Inggris baku (`Personnel`), perubahan perlu dilakukan serentak pada data dan file terkait. Ini bukan penyebab endpoint dianggap hilang karena pemeriksaan path tidak membedakan kapitalisasi.
-- Istilah `Satusehat` dan `SATUSEHAT` memiliki kapitalisasi berbeda dalam deskripsi. Tetapkan satu bentuk resmi.
-- `Ijin` pada deskripsi `Update Account Level Reference` sebaiknya ditulis `Izin`.
-- Deskripsi `Update Body Site` menyebut “Mengupdate Daftar Referensi” sementara aksi fiturnya memperbarui data; sesuaikan objek deskripsi dengan perilaku endpoint.
+`Update Account Level` digunakan oleh dua endpoint berbeda:
 
-## Pemeriksaan endpoint yang tidak cocok
+- `_API/Account/UpdateAccountLevel.php`
+- `_API/AccountLevel/UpdateAccountLevel.php`
 
-### Path kemungkinan salah nama atau lokasi
+Karena endpoint mengidentifikasi izin melalui nama fitur atau `id_service_feature`, nama yang sama berisiko membuat pemetaan izin ambigu, khususnya bila kode mencari `feature_name` dengan `LIMIT 1`. Berikan nama fitur yang unik dan konsisten dengan fungsi masing-masing setelah memastikan maksud kedua endpoint.
 
-| Kategori / fitur | Endpoint di JSON | Temuan / saran |
-|---|---|---|
-| Account / Update Password Account | `_API/Account/UpdatePasswordAccount.php` | Tidak ada. File yang tersedia: `_API/Account/UpdateAccountPassword.php`; kemungkinan endpoint perlu diarahkan ke file tersebut. |
-| Account / Update Foto Account | `_API/Account/UpdateFotoAccount.php` | Tidak ada. File yang tersedia: `_API/Account/UpdateAccountPhoto.php`; kemungkinan endpoint perlu diarahkan ke file tersebut. |
-| Reference / Observation / Coded / List Coded Reference | `_API/Reference/Observation/Coded/AgeGroup.php` | Tidak ada. File dengan nama yang sama ditemukan di `_API/Reference/Observation/AgeGroup/AgeGroup.php`; periksa apakah endpoint memang merujuk ke kelompok umur atau resource coded lain. |
-| Episode Of Care / List Episode Of Care | `_API/EpisodeOfCare/ListEpisodeOfCare.php` | Tidak ada. File daftar yang tersedia adalah `_API/EpisodeOfCare/EpisodeOfCare.php`; kemungkinan endpoint perlu diarahkan ke file tersebut. |
+### 3. Pemeriksaan izin pada endpoint
 
-### File endpoint tidak ditemukan di repositori
+Semua entri menyatakan `permission_access: true`, tetapi pada 35 endpoint yang file-nya tersedia tidak ditemukan pemanggilan eksplisit `ValidatePermission()`. Temuan ini bukan bukti otomatis bahwa endpoint tidak memiliki pemeriksaan izin: sebagian mungkin memiliki validasi khusus. Namun, deklarasi JSON perlu dicocokkan dengan implementasi aktual sesuai aturan `.agent/.agentrules`.
 
-Path berikut tidak memiliki file yang cocok, termasuk file dengan nama dasar yang sama di lokasi lain. Pastikan fitur memang tersedia; jika tersedia, koreksi path sesuai lokasi implementasi, dan jika belum, tandai sebagai belum diimplementasikan.
+Contoh yang terlihat hanya memvalidasi token aplikasi dan tidak terlihat memeriksa `account_token` atau permission pengguna:
 
-| Kategori / fitur | Endpoint di JSON |
-|---|---|
-| Reference / City / Create City | `_API/Reference/Region/City/CreateCity.php` |
-| Reference / City / Update City | `_API/Reference/Region/City/UpdateCity.php` |
-| Reference / City / Delete City | `_API/Reference/Region/City/DeleteCity.php` |
-| Reference / District / Create District | `_API/Reference/Region/District/CreateDistrict.php` |
-| Reference / District / Update District | `_API/Reference/Region/District/UpdateDistrict.php` |
-| Reference / District / Delete District | `_API/Reference/Region/District/DeleteDistrict.php` |
-| Reference / Vilage / Create Vilage | `_API/Reference/Region/Vilage/CreateVilage.php` |
-| Reference / Vilage / Update Vilage | `_API/Reference/Region/Vilage/UpdateVilage.php` |
-| Reference / Vilage / Delete Vilage | `_API/Reference/Region/Vilage/DeleteVilage.php` |
-| Reference / Body Site / Create Body Site | `_API/Reference/BodySite/CreateBodySite.php` |
-| Reference / Body Site / Update Body Site | `_API/Reference/BodySite/UpdateBodySite.php` |
-| Reference / Body Site / Delete Body Site | `_API/Reference/BodySite/DeleteBodySite.php` |
-| Reference / ICD / Create ICD | `_API/Reference/ICD/CreateICD.php` |
-| Reference / ICD / Update ICD | `_API/Reference/ICD/UpdateICD.php` |
-| Reference / ICD / Delete ICD | `_API/Reference/ICD/DeleteICD.php` |
-| Reference / Medical Personel / Search Medical Personel By NIK | `_API/Reference/MedicalPersonel/SearchMedicalPersonelByNIK.php` |
-| Reference / Observation / Range / List Range Reference | `_API/Reference/Observation/Range/ListRange.php` |
+- `_API/Account/ListAccount.php`
+- `_API/AccountLevel/ListAccountLevel.php`
+- `_API/Reference/Region/Province/Province.php`
+- `_API/Reference/Region/City/City.php`
+- `_API/Reference/BodySite/BodySite.php`
+- `_API/Reference/ICD/icd.php`
+- `_Proxy/ImageProxy/AccountImage.php`
+
+35 endpoint tanpa pemanggilan helper eksplisit (pemeriksaan manual diperlukan):
+
+- `_API/Account/ListAccount.php`
+- `_API/Account/UpdateAccountLevel.php`
+- `_API/AccountLevel/ListAccountLevel.php`
+- `_API/AccountLevel/DetailAccountLevel.php`
+- `_API/Reference/Region/ExportRegion.php`
+- `_API/Reference/Region/ImportRegion.php`
+- `_API/Reference/Region/Province/Province.php`
+- `_API/Reference/Region/Province/CreateProvince.php`
+- `_API/Reference/Region/Province/UpdateProvince.php`
+- `_API/Reference/Region/Province/DeleteProvince.php`
+- `_API/Reference/Region/City/City.php`
+- `_API/Reference/Region/City/CreateCity.php`
+- `_API/Reference/Region/City/UpdateCity.php`
+- `_API/Reference/Region/City/DeleteCity.php`
+- `_API/Reference/Region/District/District.php`
+- `_API/Reference/Region/District/CreateDistrict.php`
+- `_API/Reference/Region/District/UpdateDistrict.php`
+- `_API/Reference/Region/District/DeleteDistrict.php`
+- `_API/Reference/Region/Village/Village.php`
+- `_API/Reference/Region/Village/CreateVillage.php`
+- `_API/Reference/Region/Village/UpdateVillage.php`
+- `_API/Reference/Region/Village/DeleteVillage.php`
+- `_API/Reference/BodySite/BodySite.php`
+- `_API/Reference/BodySite/CreateBodySite.php`
+- `_API/Reference/BodySite/UpdateBodySite.php`
+- `_API/Reference/BodySite/DeleteBodySite.php`
+- `_API/Reference/ICD/icd.php`
+- `_API/Reference/ICD/CreateICD.php`
+- `_API/Reference/ICD/UpdateICD.php`
+- `_API/Reference/ICD/DeleteICD.php`
+- `_API/Reference/MedicalPersonel/MedicalPersonel.php`
+- `_API/Reference/Observation/AgeGroup/AgeGroup.php`
+- `_Proxy/ImageProxy/AccountImage.php`
+- `_Proxy/ImageProxy/MedicalPersonelImage.php`
+- `_Proxy/ImageProxy/PatientImage.php`
+
+### 4. Endpoint PHP yang belum terdaftar dalam JSON
+
+File berikut ditemukan di `_API`, tetapi tidak tercantum sebagai endpoint pada `service_feature.json`:
+
+- `_API/Account/ListServiceFeature.php`
+- `_API/Account/Login.php`
+- `_API/Account/Logout.php`
+- `_API/EpisodeOfCare/EpisodeOfCare.php`
+- `_API/Profile/DetailProfile.php`
+- `_API/Profile/ListFeaturesPermission.php`
+- `_API/Profile/UpdateFoto.php`
+- `_API/Profile/UpdatePassword.php`
+- `_API/Profile/UpdateProfile.php`
+- `_API/Reference/MedicalPersonel/SearchPractitionerByNik.php`
+- `_API/Reference/Polyclinic/SearchPolyclinicCode.php`
+- `_API/Token/get_token.php`
+
+Sebagian file tampak sebagai endpoint autentikasi atau utilitas yang mungkin memang tidak dikelola sebagai permission feature. Tetap verifikasi `EpisodeOfCare.php`, `SearchPractitionerByNik.php`, dan `SearchPolyclinicCode.php` karena fungsinya berdekatan dengan fitur referensi yang tercatat atau path yang tidak cocok.
 
 ## Kesimpulan
 
-Sebagian besar endpoint terdaftar mengarah ke file yang tersedia. Sebelum JSON dipakai sebagai daftar akses fitur, perbaiki empat path yang kemungkinan hanya berbeda nama dari file aktual, lalu verifikasi 17 path yang file implementasinya tidak ditemukan. Rapikan pula ejaan `Application`, `Village`, dan `Care Plan`, serta samakan pola penulisan nama dan deskripsi.
+Temuan utama adalah empat path endpoint yang tidak cocok dengan file aktual, duplikasi nama `Update Account Level`, serta ketidaksesuaian yang perlu diverifikasi antara `permission_access: true` dan implementasi validasi izin pada 35 endpoint. JSON sendiri berhasil dibaca dan seluruh entri memenuhi pemeriksaan bentuk dasar. Pemeriksaan ini hanya menghasilkan laporan; tidak ada perubahan pada JSON atau script endpoint.

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 11, 2026 at 10:45 AM
+-- Generation Time: Dec 12, 2026 at 01:50 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -618,6 +618,39 @@ CREATE TABLE IF NOT EXISTS `medication` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `medication_denominator`
+--
+
+DROP TABLE IF EXISTS `medication_denominator`;
+CREATE TABLE IF NOT EXISTS `medication_denominator` (
+  `medicationDenominatorId` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `medicationDenominatorName` varchar(255) NOT NULL COMMENT 'Nama denominator lokal',
+  `medicationDenominatorCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT 'Kode satuan denominator',
+  `medicationDenominatorDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama satuan denominator',
+  `medicationDenominatorSystem` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'System referensi yang digunakan',
+  PRIMARY KEY (`medicationDenominatorId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='satuan atau jumlah yang menjadi dasar pembanding dari jumlah bahan obat pada numerator';
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `medication_form_reference`
+--
+
+DROP TABLE IF EXISTS `medication_form_reference`;
+CREATE TABLE IF NOT EXISTS `medication_form_reference` (
+  `medicationFormId` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `medicationFormCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `medicationFormDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `medicationFormSystem` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `medicationFormCategory` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `medicationFormGroup` enum('Alkes','Obat') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Alkes, Obat',
+  PRIMARY KEY (`medicationFormId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `medication_multi_form`
 --
 
@@ -632,6 +665,22 @@ CREATE TABLE IF NOT EXISTS `medication_multi_form` (
   `conversionFactor` decimal(15,2) NOT NULL DEFAULT '1.00' COMMENT 'Faktor Konversi',
   PRIMARY KEY (`medicationMultiFormId`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Satuan multi obat';
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `medication_numerator`
+--
+
+DROP TABLE IF EXISTS `medication_numerator`;
+CREATE TABLE IF NOT EXISTS `medication_numerator` (
+  `medicationNumeratorId` int NOT NULL AUTO_INCREMENT,
+  `medicationNumeratorName` varchar(255) NOT NULL COMMENT 'Nama Numerator secara lokal',
+  `medicationNumeratorUnit` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Unit numerator',
+  `medicationNumeratorCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT 'Kode numerator',
+  `medicationNumeratorSystem` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'System numerator',
+  PRIMARY KEY (`medicationNumeratorId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='jumlah atau kekuatan bahan obat yang sedang dijelaskan';
 
 -- --------------------------------------------------------
 

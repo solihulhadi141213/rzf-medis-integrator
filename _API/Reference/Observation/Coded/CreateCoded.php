@@ -35,7 +35,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("create_coded");
+    $Limiter->check("Create Coded Reference");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -107,7 +107,7 @@
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
         // Permission
-        $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = 'create_coded' LIMIT 1");
+        $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = 'Create Coded Reference' LIMIT 1");
         $stmt->execute();
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature || !ValidatePermission($Conn, $loggedInAccountId, $feature['id_service_feature'])) {

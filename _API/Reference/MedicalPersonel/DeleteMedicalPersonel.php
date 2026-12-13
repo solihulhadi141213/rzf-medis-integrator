@@ -20,7 +20,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("delete_medical_personel");
+    $Limiter->check("Delete Medical Personel");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
@@ -141,15 +141,15 @@
 
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
-        // Validasi Permission (fitur delete_medical_personel)
+        // Validasi Permission (fitur Delete Medical Personel)
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'delete_medical_personel']);
+        $stmt->execute([':feature_name' => 'Delete Medical Personel']);
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature) {
             http_response_code(403);
             echo json_encode([
                 "response" => [
-                    "message" => "Fitur delete_medical_personel tidak ditemukan",
+                    "message" => "Fitur Delete Medical Personel tidak ditemukan",
                     "code" => 403
                 ],
                 "metadata" => []

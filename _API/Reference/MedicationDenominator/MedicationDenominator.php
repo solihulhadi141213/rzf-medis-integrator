@@ -22,7 +22,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_medication_denominator");
+    $Limiter->check("List Medication Denominator");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -91,13 +91,13 @@
         }
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
-        // Validasi Permission (fitur list_medication_denominator)
+        // Validasi Permission (fitur List Medication Denominator)
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'list_medication_denominator']);
+        $stmt->execute([':feature_name' => 'List Medication Denominator']);
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature) {
             http_response_code(403);
-            echo json_encode(["response" => ["message" => "Fitur list_medication_denominator tidak ditemukan", "code" => 403], "metadata" => []]);
+            echo json_encode(["response" => ["message" => "Fitur List Medication Denominator tidak ditemukan", "code" => 403], "metadata" => []]);
             exit;
         }
         $id_service_feature = (int) $feature['id_service_feature'];

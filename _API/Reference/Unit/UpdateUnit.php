@@ -31,7 +31,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("update_unit_reference");
+    $Limiter->check("Update Unit Reference");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
@@ -103,7 +103,7 @@
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
         // Permission
-        $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = 'update_unit_reference' LIMIT 1");
+        $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = 'Update Unit Reference' LIMIT 1");
         $stmt->execute();
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature || !ValidatePermission($Conn, $loggedInAccountId, $feature['id_service_feature'])) {

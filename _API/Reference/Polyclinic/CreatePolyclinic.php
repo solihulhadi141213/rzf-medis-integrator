@@ -23,7 +23,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("create_polyclinic");
+    $Limiter->check("Create Polyclinic");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -130,15 +130,15 @@
 
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
-        // Validasi Permission (fitur create_polyclinic)
+        // Validasi Permission (fitur Create Polyclinic)
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'create_polyclinic']);
+        $stmt->execute([':feature_name' => 'Create Polyclinic']);
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature) {
             http_response_code(403);
             echo json_encode([
                 "response" => [
-                    "message" => "Fitur create_polyclinic tidak ditemukan",
+                    "message" => "Fitur Create Polyclinic tidak ditemukan",
                     "code" => 403
                 ],
                 "metadata" => []

@@ -27,7 +27,7 @@ require "../../../_Config/RateLimiter.php";
 
 // --- 3. Rate Limiter ---
 $Limiter = new RateLimiter($Conn);
-$Limiter->check("detail_observation_reference");
+$Limiter->check("Detail Observation Reference");
 
 // --- 4. Validasi Method ---
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -107,13 +107,13 @@ try {
     }
     $loggedInAccountId = (int) $accountTokenData['accountId'];
 
-    // Validasi Permission (fitur detail_observation_reference)
+    // Validasi Permission (fitur Detail Observation Reference)
     $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-    $stmt->execute([':feature_name' => 'detail_observation_reference']);
+    $stmt->execute([':feature_name' => 'Detail Observation Reference']);
     $feature = $stmt->fetch(PDO::FETCH_ASSOC);
     if (!$feature) {
         http_response_code(403);
-        echo json_encode(["response" => ["message" => "Fitur detail_observation_reference tidak ditemukan", "code" => 403], "metadata" => []]);
+        echo json_encode(["response" => ["message" => "Fitur Detail Observation Reference tidak ditemukan", "code" => 403], "metadata" => []]);
         exit;
     }
     $id_service_feature = (int) $feature['id_service_feature'];

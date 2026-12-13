@@ -22,7 +22,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("list_unit_reference");
+    $Limiter->check("List Unit Reference");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -91,13 +91,13 @@
         }
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
-        // Validasi Permission (fitur list_unit_reference)
+        // Validasi Permission (fitur List Unit Reference)
         $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = :feature_name LIMIT 1");
-        $stmt->execute([':feature_name' => 'list_unit_reference']);
+        $stmt->execute([':feature_name' => 'List Unit Reference']);
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature) {
             http_response_code(403);
-            echo json_encode(["response" => ["message" => "Fitur list_unit_reference tidak ditemukan", "code" => 403], "metadata" => []]);
+            echo json_encode(["response" => ["message" => "Fitur List Unit Reference tidak ditemukan", "code" => 403], "metadata" => []]);
             exit;
         }
         $id_service_feature = (int) $feature['id_service_feature'];

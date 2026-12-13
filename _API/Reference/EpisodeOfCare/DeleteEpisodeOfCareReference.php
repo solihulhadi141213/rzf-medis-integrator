@@ -22,7 +22,7 @@
 
     // --- 3. Rate Limiter ---
     $Limiter = new RateLimiter($Conn);
-    $Limiter->check("delete_episode_of_care_reference");
+    $Limiter->check("Delete Episode Of Care Reference");
 
     // --- 4. Validasi Method ---
     if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
@@ -94,7 +94,7 @@
         $loggedInAccountId = (int) $accountTokenData['accountId'];
 
         // Permission
-        $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = 'delete_episode_of_care_reference' LIMIT 1");
+        $stmt = $Conn->prepare("SELECT id_service_feature FROM service_feature WHERE feature_name = 'Delete Episode Of Care Reference' LIMIT 1");
         $stmt->execute();
         $feature = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$feature || !ValidatePermission($Conn, $loggedInAccountId, $feature['id_service_feature'])) {
