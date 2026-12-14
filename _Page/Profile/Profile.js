@@ -241,11 +241,13 @@ $(function () {
     const $notice = $('#NotifikasiGantiFoto');
     if (!allowedTypes.includes(file.type) || file.size > 5 * 1024 * 1024) {
       this.value = '';
+      $('#dropzoneTextFoto').text('Seret foto ke sini atau klik untuk memilih');
       showNotice($notice, 'Pilih foto JPG, PNG, GIF, atau WebP dengan ukuran maksimal 5 MB.');
       return;
     }
 
     $notice.empty();
+    $('#dropzoneTextFoto').text(file.name);
     const reader = new FileReader();
     reader.onload = function (event) {
       const $image = $('<img>', {
@@ -256,6 +258,37 @@ $(function () {
     };
     reader.readAsDataURL(file);
   });
+
+  // Drag-and-drop untuk dropzone foto profil.
+  (function () {
+    const dropzone = document.getElementById('dropzoneFoto');
+    const fileInput = document.getElementById('file_foto');
+    const dropzoneText = document.getElementById('dropzoneTextFoto');
+
+    if (!dropzone || !fileInput || !dropzoneText) return;
+
+    dropzone.addEventListener('dragover', function (e) {
+      e.preventDefault();
+      dropzone.classList.add('drag-over');
+    });
+
+    dropzone.addEventListener('dragleave', function () {
+      dropzone.classList.remove('drag-over');
+    });
+
+    dropzone.addEventListener('drop', function (e) {
+      e.preventDefault();
+      dropzone.classList.remove('drag-over');
+      const files = e.dataTransfer.files;
+      if (files.length) {
+        const dt = new DataTransfer();
+        dt.items.add(files[0]);
+        fileInput.files = dt.files;
+        dropzoneText.textContent = files[0].name;
+        $(fileInput).trigger('change');
+      }
+    });
+  })();
 
   // Mengambil data profil dan hak akses saat halaman pertama kali dibuka.
   loadProfile(true);

@@ -65,5 +65,5 @@ Logs/*
 !Logs/.gitkeep
 
 # Agent
-.agent
+!.agent
 

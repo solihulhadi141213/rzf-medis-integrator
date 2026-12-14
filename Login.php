@@ -17,7 +17,7 @@
 
     <!-- Font (Poppins) & CSS halaman login -->
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
-    <link rel="stylesheet" href="assets/css/login.css" />
+    <link rel="stylesheet" href="assets/css/login.css?v=1" />
   </head>
   <body data-page="login">
     <div class="login-page">

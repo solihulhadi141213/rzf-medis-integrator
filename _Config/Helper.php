@@ -60,8 +60,36 @@
             return "Query Error: " . $e->getMessage();
         }
     }
+    // Validasi Permission Akses Berdasarkan Nama Fitur (feature_name)
+    function GetStatusAccess(PDO $Conn, int $accountId, string $feature_name): bool
+    {
+        $featureName = trim($feature_name);
+        if ($accountId <= 0 || $featureName === '') {
+            return false;
+        }
 
-    // Validasi Permission Akses
+        try {
+            $stmt = $Conn->prepare(
+                'SELECT 1
+                 FROM account_permission AS ap
+                 INNER JOIN service_feature AS sf
+                    ON sf.id_service_feature = ap.id_service_feature
+                 WHERE ap.accountId = :accountId
+                   AND sf.feature_name = :featureName
+                 LIMIT 1'
+            );
+            $stmt->execute([
+                ':accountId' => $accountId,
+                ':featureName' => $featureName,
+            ]);
+
+            return $stmt->fetchColumn() !== false;
+        } catch (Throwable $exception) {
+            error_log('[GetStatusAccess] ' . $exception->getMessage());
+            return false;
+        }
+    }
+    // Validasi Permission Akses Berdasarkan ID Fitur
     function ValidatePermission(PDO $Conn, int $accountId, string $id_service_feature): bool{
         $sql = "SELECT accountId
                 FROM account_permission

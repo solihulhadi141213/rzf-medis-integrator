@@ -92,6 +92,7 @@
             $SessionDateExpired  = $dateExpiredNew;
             $SessionToken        = $CookieAccountToken;
             $SessionUserTimezone = $DataSessionAkses['local_timezone_user'] ?? '';
+            $_SESSION['SessionUserTimezone'] = $SessionUserTimezone;
 
             $SessionIdAccountLevel = $DataSessionAkses['id_account_level'] ?? '';
             $SessionPhoto          = $SessionGambar;

@@ -1,4 +1,9 @@
 <?php
+/**
+ * ProfileCommon.php
+ * Fungsi dan kelas bersama untuk modul Profil.
+ */
+
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
@@ -9,10 +14,18 @@ class ProfileAuthException extends RuntimeException
 {
 }
 
+/**
+ * Mengambil data akun saat ini dari sesi login.
+ *
+ * @param PDO $connection Koneksi database
+ * @return array Data akun
+ * @throws ProfileAuthException Jika sesi tidak valid atau sudah berakhir
+ */
 function profileCurrentAccount(PDO $connection): array
 {
     $accountId = filter_var($_COOKIE['accountId'] ?? '', FILTER_VALIDATE_INT);
     $accountToken = trim((string) ($_COOKIE['account_token'] ?? ''));
+
     if ($accountId === false || $accountId === null || $accountId < 1 || $accountToken === '') {
         throw new ProfileAuthException('Sesi login tidak valid. Silakan login kembali.');
     }
@@ -40,6 +53,11 @@ function profileCurrentAccount(PDO $connection): array
     return $account;
 }
 
+/**
+ * Menghasilkan token CSRF untuk formulir profil.
+ *
+ * @return string Token CSRF
+ */
 function profileCsrfToken(): string
 {
     if (empty($_SESSION['profile_csrf_token'])) {
@@ -49,6 +67,11 @@ function profileCsrfToken(): string
     return (string) $_SESSION['profile_csrf_token'];
 }
 
+/**
+ * Memverifikasi token CSRF yang dikirim.
+ *
+ * @return bool true jika token valid, false jika tidak
+ */
 function profileVerifyCsrfToken(): bool
 {
     $submittedToken = (string) ($_POST['csrf_token'] ?? '');
@@ -57,6 +80,14 @@ function profileVerifyCsrfToken(): bool
     return $submittedToken !== '' && $sessionToken !== '' && hash_equals($sessionToken, $submittedToken);
 }
 
+/**
+ * Mengirimkan respons JSON dan menghentikan eksekusi.
+ *
+ * @param string $status Status respons (success/error)
+ * @param string $message Pesan respons
+ * @param int $httpCode Kode status HTTP
+ * @return void
+ */
 function profileJsonResponse(string $status, string $message, int $httpCode = 200): void
 {
     http_response_code($httpCode);
@@ -66,6 +97,13 @@ function profileJsonResponse(string $status, string $message, int $httpCode = 20
     exit;
 }
 
+/**
+ * Mengirimkan respons error dalam bentuk HTML alert dan menghentikan eksekusi.
+ *
+ * @param string $message Pesan error
+ * @param int $httpCode Kode status HTTP
+ * @return void
+ */
 function profileFormError(string $message, int $httpCode = 401): void
 {
     http_response_code($httpCode);
@@ -74,6 +112,12 @@ function profileFormError(string $message, int $httpCode = 401): void
     exit;
 }
 
+/**
+ * Melakukan escape string untuk output HTML.
+ *
+ * @param string $value Nilai string
+ * @return string String yang telah di-escape
+ */
 function profileHtml(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');

@@ -73,6 +73,7 @@ Menangani data master referensi yang sering digunakan dalam sistem kesehatan, se
 
 - Body Site Reference: menampilkan daftar referensi lokasi tubuh (`body_site`).
 - ICD Reference: menampilkan daftar referensi ICD (`icd`).
+- Allergen Reference: mengelola referensi alergen serta mengimpor data Excel dengan status dan keterangan untuk setiap baris.
 - Region Reference: menampilkan daftar provinsi, kabupaten/kota, kecamatan, dan desa.
 - Referensi ini mendukung pencarian, penyaringan, paging, dan pengurutan.
 

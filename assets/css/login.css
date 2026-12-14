@@ -27,7 +27,7 @@ body {
 /* Kolom kiri: gambar memenuhi tinggi layar (±55% lebar sesuai desain) */
 .login-image {
   flex: 0 0 54.7%;
-  background: url('../img/animate/image-login.png') center / cover no-repeat;
+  background: url('../animate/image-login.png') center / cover no-repeat;
 }
 
 /* Kolom kanan: sisa lebar, kartu diposisikan di tengah */

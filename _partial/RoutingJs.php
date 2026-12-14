@@ -21,6 +21,8 @@
     $pages = [
         'Profile' => '_Page/Profile/Profile.js',
         'Setting' => '_Page/Setting/Setting.js',
+        'Allergen' => '_Page/Allergen/Allergen.js',
+        'Supplier' => '_Page/Supplier/Supplier.js',
     ];
 
     if (isset($pages[$activePage]) && is_file(__DIR__ . '/../' . $pages[$activePage])) {

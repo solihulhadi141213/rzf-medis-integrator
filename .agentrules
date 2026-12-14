@@ -1,0 +1,297 @@
+# Aturan Ai Agent
+
+## Pendahuluan
+Project ini merupakan **backend** untuk aplikasi Apotek, Rumah Sakit, dan Klinik, dengan tujuan untuk mempermudah pemrosesan data, integrasi dan pengelolaan keamanan.
+Lebih lengkap mengenai spesifikasi sistem yang digunakan dapat membaca dokumentasi `README.md`.
+Dokumen ini berfungsi sebagai pedoman aturan yang berlaku untuk ai agent. 
+
+## Aturan Utama
+- Simpan setiap aturan yang konsisten dalam `.agent\.skills.md`.
+- Jangan pernah melakukan perubahan reverse berdasarkan commit.
+- Jangan pernah membuat folder/directory baru tanpa izin.
+- Jangan pernah generate atau membuat gambar, vidio atau media lainnya.
+- Jangan pernah menggunakan pustaka / dependensi dengan CDN tanpa ijin.
+- Jangan pernah menambahkan fitur apapun selain yang diminta.
+- Selalu mempertimbangkan optimalisasi kecepatan dan efisiensi
+- Untuk mempermudah developer atau pengguna, maka setiap kali perubahan perlu dokumentasi yang jelas dan tertulis pada `README.md`.
+- Jangan pernah membaca commit lebih dari 2 langkah terbaru pada repository. Anggap repository terbaru adalah perubahan yang paling relevan. 
+- Menggunakan script PHP yang **Kompatibel** sesuai `README.md`.
+- Jangan mengubah `DB\schema.sql` tanpa ijin
+
+## Aturan Penulisan `README.md`
+- Setiap kali ada penambahan, perubahan, atau penghapusan fitur, Ai agent **wajib** memperbarui file `README.md`.
+- File `README.md` harus selalu memuat daftar fitur aktif (*Active Features*) dan daftar kebutuhan (*Requirements*) yang selalu diperbaharui.
+- File `README.md` memuat pedoman cara instalasi aplikasi dan langkah-langkah cara untuk mempersiapkan aplikasi hingga siap digunakan.
+- File `README.md` memuat deskripsi aplikasi yang mudah dipahami, terdiri dari fungsi dan kegunaan aplikasi serta gambaran umum urgensinya.
+- File `README.md` memuat daftar dependensi dan pustaka yang digunakan.
+- File `README.md` menggunakan bahasa Indonesia yang mudah dipahami, sistematis dan berurutan.
+- File `README.md` juga memuat penjelasan dan informasi mekanisme penggunaan format waktu, zona waktu, logging dan rate limit.
+
+## Batasan Teknis
+- Pustaka dan depedensi NPM selalu dimuat pada folder `node_modules` dan tidak dipanggil menggunakan CDN.
+- Pustaka dan depedensi composer dimuat pada folder `vendor` yang sudah disediakan.
+- Pustaka dan depedensi yang tidak diinstal melalui NPM atau composer akan disimpan pada folder `assets\lib`.
+
+## Aturan Penulisan Kode
+Patuhi aturan cara penulisan script untuk semua bahasa pemrograman.
+- Gunakan gaya penulisan **indentation** atau **indentasi**
+- Code Formatting / Pretty-printing: Proses merapikan tata letak kode (termasuk indentasi, baris baru, dan spasi) agar mudah dibaca manusia.
+- Penulisan kode harus berbasis workflow yang dapat dijelaskan secara logis dan sesuai dengan tujuan dan fungsi.
+- Selalu menyertakan komentar pada setiap blok agar mudah dipahami dari segi fungsi dan tujuannya (Comment-Based Sectioning).
+- Script ditulis secara **PROSEDURAL**, bukan menggunakan pendekatan OOP secara keseluruhan.
+- Alur program berjalan dari **atas ke bawah** dengan pembagian proses yang jelas.
+- Memahami bagaimana gaya penulisan script secara dapat menggunakan **script yang sudah ada**.
+- Optimalisasikan Efisiensi baris kode dengan menggunakan helper yang sudah tersedia. Misalnya penggunaan `_Config\Helper.php`
+- Hindari penulisan code javascript/jquery yang disisipkan pada file PHP atau HTML. 
+
+## Bahasa
+- Dokumentasi, Komentar dan catatan teknis selalu menggunakan Basa Indonesia (Kecuali istilah tetap yang tidak bisa di terjemahkan)
+- Response API untuk penjelasan teknis dan kesalahan selalu menggunakan **Bahasa Inggris**
+- Agent AI dapat memberikan saran perbaikan istilah, nama variabel atau penjelasan teknis.
+
+## Penjelasan Fungsional
+### Script dan Dokumen Umum
+- `.agentrules`      : Menulis Aturan dasar untuk AI agent.
+- ` README.md`       : Dokumentasi Aplikasi.
+- `.gitignore`       : Kendali Version Control.
+- `package-lock.json`: Menjaga Konsistensi Lingkungan Dependensi dan Pustaka Javascript.
+- `package.json`     : Daftar Dependensi dan Pustaka Javascript.
+- `package-lock.json`: Memastikan konsistensi versi, mempercepat proses instalasi dan Keamanan & Integritas
+
+### Database
+- `DB\schema.sql` : Struktur database standar.
+
+### Config dan Helper
+- `_Config\Connection.php` : Koneksi database mysql dengan PDO.
+- `_Config\Helper.php`     : Helper secara umum.
+- `_Config\RateLimiter.php`: Batas jumlah **Hit** per satuan waktu yang diperbolehkan.
+- `_Config\Cors.php`       : Konfigurasi CORS dibuat terpusat (Centralized CORS Configuration)
+- `_Config\Environment.php`: Menetapkan lingkungan pengembangan yang digunakan.
+- `_Config\Session.php`    : Menetapkan sesi akses pengguna pada aplikasi ini. Berikikan informasi pengguna yang pada saat ini login.
+- `_Config\SettingGeneral.php` : Membuka pengaturan aplikasi secara global.
+
+### Proxy
+- `_Proxy\ImageProxy\AccountImage.php`        : Berfungsi menampilkan file image **pengguna** secara aman.
+- `_Proxy\ImageProxy\MedicalPersonelImage.php`: Berfungsi menampilkan file image **Tenaga Kesehatan** secara aman.
+- `_Proxy\ImageProxy\PatientImage.php`        : Berfungsi menampilkan file image **Pasien** secara aman.
+
+### .env
+- `.env.example` : Digunakan sebagai template environment yang digunakan. Perbaharui file ini jika terdapat perubahan atau penambahan variabel environment yang dibutuhkan.
+- `.env` : Menyimpan variabel informasi sensitif untuk dasar berjalannya aplikasi ini.
+
+## Pengaturan Metadata
+- Tidak mengijinkan melakukan **indexing** mesin pencari.
+- Halaman diharapkan **Kompatibel** untuk lingkungan browser apapun.
+
+## Zona Waktu
+- Database menyimpan informasi waktu dalam **UTC**.
+- Pada saat login, sistem akan menyimpan informasi `local_timezone_user` sebagai informasi dasar zona waktu yang digunakan user.
+- Sistem menyimpannya pada session
+- Informasi waktu dari API request akan di konversi ke **UTC** sebelum disimpan pada database.
+- Informasi waktu yang dikirim ke client (response API) menggunakan format sesuai `local_timezone_user` dengan format `YYYY-mm-dd HH:ii:ss T`.
+
+## Query
+- Jangan gunakan query langsung, selalu menggunakan **Prepared Statement** dan koneksi **PDO**
+- Optimalkan penggunaan query untuk relasi beberapa tabel dengan menggunakan **JOIN**
+
+# Pavicon
+Logo dan pavicon disimpan di `Storage\Img\favicon`
+
+# Standar Tampilan
+Selalu penuhi aturan tampilan yang ditulis pada :`.agent\style.rules.md`
+
+## Logging
+- Setiap proses pada script `_API` dicatat dalam format **JSON**.
+- Logging di hari yang sama disimpan pada 1 file **JSON** menggunakan nama sesuai waktu (ex: 01-01-2027.json)
+
+### Contoh Logging
+```
+{
+  "logs": [
+    {
+      "timestamp": "2026-12-04T09:15:30.125Z",
+      "level": "INFO",
+      "event": "api_request",
+      "request_id": "REQ-20261204-A001",
+      "service": "create_account",
+      "method": "POST",
+      "endpoint": "/API/Account/Create.php",
+      "ip": "192.168.1.10",
+      "status_code": 201,
+      "duration_ms": 125,
+      "message": "Account created successfully",
+      "context": {
+        "account_id": 1025
+      }
+    },
+    {
+      "timestamp": "2026-12-04T09:16:12.450Z",
+      "level": "WARNING",
+      "event": "validation_failed",
+      "request_id": "REQ-20261204-A002",
+      "service": "create_account",
+      "method": "POST",
+      "endpoint": "/API/Account/Create.php",
+      "ip": "192.168.1.10",
+      "status_code": 400,
+      "duration_ms": 15,
+      "message": "Email format is invalid",
+      "context": {
+        "field": "email"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T09:17:05.200Z",
+      "level": "ERROR",
+      "event": "database_error",
+      "request_id": "REQ-20261204-A003",
+      "service": "create_account",
+      "method": "POST",
+      "endpoint": "/API/Account/Create.php",
+      "ip": "192.168.1.10",
+      "status_code": 500,
+      "duration_ms": 85,
+      "message": "Database operation failed",
+      "context": {
+        "exception": "PDOException",
+        "error_code": "23000"
+      }
+    }
+  ]
+}
+```
+### Penjelasan Logging
+**1. Informasi Waktu dan Identitas**
+| Parameter | Tipe Data | Wajib | Penjelasan |
+|---|---|---|---|
+| `timestamp` | String | Ya | Waktu ketika aktivitas dicatat. Menggunakan format ISO 8601 dengan zona waktu UTC (`Z`). Contoh: `2026-12-04T09:15:30.125Z`. |
+| `request_id` | String | Ya | Identitas unik untuk setiap request API. Digunakan untuk menelusuri seluruh proses dan aktivitas yang berasal dari satu request. |
+
+**2. Klasifikasi Aktivitas**
+| Parameter | Tipe Data | Wajib | Penjelasan |
+|---|---|---|---|
+| `level` | String | Ya | Tingkat keparahan atau prioritas aktivitas yang dicatat. |
+| `event` | String | Ya | Kategori atau nama kejadian yang sedang dicatat. |
+| `service` | String | Ya | Nama service, modul, atau fungsi API yang menjalankan proses. |
+
+**3. Standar Nilai `level`**
+| Nilai | Penjelasan |
+|---|---|
+| `DEBUG` | Informasi detail untuk kebutuhan debugging dan pemeriksaan proses internal. |
+| `INFO` | Aktivitas normal yang berhasil dijalankan oleh sistem. |
+| `WARNING` | Kondisi tidak normal yang perlu diperhatikan, tetapi tidak menyebabkan kegagalan proses utama. |
+| `ERROR` | Aktivitas yang gagal dijalankan akibat kesalahan proses atau sistem. |
+| `CRITICAL` | Kegagalan serius yang dapat mengganggu operasional sistem dan membutuhkan penanganan segera. |
+
+**4. Contoh Nilai `event`**
+| Nilai | Penjelasan |
+|---|---|
+| `api_request` | Request API diterima atau diproses. |
+| `authentication_failed` | Proses autentikasi gagal. |
+| `authorization_failed` | Client tidak memiliki izin untuk mengakses resource atau menjalankan operasi. |
+| `validation_failed` | Data request tidak memenuhi ketentuan validasi. |
+| `account_created` | Akun berhasil dibuat. |
+| `account_updated` | Data akun berhasil diperbarui. |
+| `account_deleted` | Akun berhasil dihapus. |
+| `database_error` | Terjadi kesalahan pada proses database. |
+| `server_error` | Terjadi kesalahan pada sisi server. |
+
+Penamaan `event` disarankan menggunakan huruf kecil dengan pemisah underscore (`snake_case`) agar konsisten.
+
+**5. Informasi Request API**
+| Parameter | Tipe Data | Wajib | Penjelasan |
+|---|---|---|---|
+| `method` | String | Ya | HTTP method yang digunakan oleh client untuk mengakses API. Contoh: `GET`, `POST`, `PUT`, `PATCH`, atau `DELETE`. |
+| `endpoint` | String | Ya | Path endpoint API yang diakses oleh client. Contoh: `/API/Account/Create.php`. |
+| `ip` | String | Tidak | Alamat IP client yang melakukan request. Dapat menggunakan format IPv4 maupun IPv6. |
+| `status_code` | Integer | Ya | HTTP status code yang dikembalikan oleh API sebagai hasil pemrosesan request. |
+
+**6. Standar HTTP Status Code**
+| Status Code | Keterangan |
+|---|---|
+| `200` | OK - Request berhasil diproses. |
+| `201` | Created - Resource berhasil dibuat. |
+| `400` | Bad Request - Request tidak valid. |
+| `401` | Unauthorized - Autentikasi gagal atau tidak tersedia. |
+| `403` | Forbidden - Client tidak memiliki izin akses. |
+| `404` | Not Found - Resource atau endpoint tidak ditemukan. |
+| `405` | Method Not Allowed - HTTP method tidak diizinkan. |
+| `409` | Conflict - Terjadi konflik dengan kondisi data yang tersedia. |
+| `422` | Unprocessable Entity - Data dapat dibaca, tetapi tidak memenuhi ketentuan pemrosesan. |
+| `429` | Too Many Requests - Client melebihi batas request yang diizinkan. |
+| `500` | Internal Server Error - Terjadi kesalahan internal pada server. |
+| `503` | Service Unavailable - Service sementara tidak dapat digunakan. |
+
+**7. Informasi Performa**
+
+| Parameter | Tipe Data | Wajib | Penjelasan |
+|---|---|---|---|
+| `duration_ms` | Number | Ya | Total waktu yang dibutuhkan server untuk memproses request API, dihitung dalam milidetik (ms). |
+
+Contoh:
+
+- `15` = 15 milidetik.
+- `125` = 125 milidetik.
+- `1500` = 1,5 detik.
+
+Parameter ini dapat digunakan untuk menganalisis performa API, mengidentifikasi endpoint yang lambat, dan memantau perubahan waktu pemrosesan.
+
+**8. Informasi Kejadian**
+
+| Parameter | Tipe Data | Wajib | Penjelasan |
+|---|---|---|---|
+| `message` | String | Ya | Deskripsi singkat mengenai aktivitas, hasil proses, atau kesalahan yang terjadi. |
+| `context` | Object | Tidak | Informasi tambahan yang berkaitan dengan kejadian. Isinya bersifat fleksibel dan dapat disesuaikan dengan jenis aktivitas yang dicatat. |
+
+**9. Contoh Penggunaan `context`**
+
+**Aktivitas berhasil:**
+
+```json
+{
+  "account_id": 1025
+}
+```
+
+**Validasi gagal:**
+
+```json
+{
+  "field": "email",
+  "reason": "invalid_format"
+}
+```
+
+**Database error:**
+
+```json
+{
+  "exception": "PDOException",
+  "error_code": "23000"
+}
+```
+
+Objek `context` dapat berisi informasi tambahan seperti ID resource, nama tabel, kode kesalahan, jenis exception, atau informasi teknis lain yang diperlukan untuk analisis.
+
+Hindari memasukkan password, token API, access token, refresh token, session ID, atau informasi sensitif lainnya ke dalam objek ini.
+
+**9. Ketentuan Umum Logging**
+Untuk menjaga konsistensi dan keamanan pencatatan log, seluruh service API disarankan mengikuti ketentuan berikut:
+1. Setiap request API memiliki `request_id` yang unik.
+2. Seluruh timestamp menggunakan zona waktu UTC dengan format ISO 8601.
+3. Penamaan `level`, `event`, dan `service` harus konsisten.
+4. Nilai `status_code` harus sesuai dengan HTTP response yang benar-benar dikirimkan oleh API.
+5. Nilai `duration_ms` dihitung sejak request mulai diproses hingga proses selesai.
+6. Informasi tambahan yang tidak tersedia dapat menggunakan nilai `null` atau tidak disertakan, sesuai kebijakan implementasi.
+7. Objek `context` hanya berisi informasi yang relevan dengan kejadian.
+8. Data sensitif dan kredensial autentikasi tidak boleh dicatat dalam file log.
+
+## Default Features Permission
+`service_feature.json` menyimpan daftar fitur yang membutuhkan ijin akses.
+Daftar ijin fitur `DB\service_feature.json` akan disimpan pada tabel `service_feature`
+
+## Keamanan
+- Demi keamanan sistem, agent ai dapat secara inisiatif merekomendasikan, memasang atau mengimplementasikan teknik keamanan yang diperlukan.
+
+## Keterangan
+Dokumen `.agentrules` ini adalah acuan aturan yang sangat penting namun masih memungkinkan adanya kesalahan redaksi bahasa atau relevansi dengan konteks yang sedang dikerjakan. Jangan ragu untuk bertanya, melakukan evaluasi dan memperbaharui dokumen ini apabila terdapat kesalahan yang tidak diketahui developer (programer).

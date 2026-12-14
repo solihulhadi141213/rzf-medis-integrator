@@ -33,7 +33,8 @@ $(function () {
       dataType: 'json',
       data: {
         email: $('#email').val(),
-        password: $('#password').val()
+        password: $('#password').val(),
+        timezone_user: Intl.DateTimeFormat().resolvedOptions().timeZone
       }
     })
       .done(function (response) {
