@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 13, 2026 at 06:09 PM
+-- Generation Time: Dec 14, 2026 at 06:45 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -1163,7 +1163,8 @@ CREATE TABLE IF NOT EXISTS `setting` (
   `hospital_email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Email Resmi RS Untuk Kop',
   `hospital_code` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Kode Faskes Kemenkes',
   `hospital_manager` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Nama direktur/manajer RS',
-  `logo` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama File Logo RS/Faskes',
+  `logo_horizontal` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Nama File Logo RS/Faskes dalam mode horizontal (Secondary)',
+  `logo_square` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Nama File Logo Dalam Mode square (primary)',
   `status` tinyint(1) NOT NULL COMMENT '0: Inactive|1:Active',
   PRIMARY KEY (`id_setting`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Pengaturan umum aplikasi';
@@ -1171,64 +1172,36 @@ CREATE TABLE IF NOT EXISTS `setting` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tb_meta`
+-- Table structure for table `setting_email_gateway`
 --
 
-DROP TABLE IF EXISTS `tb_meta`;
-CREATE TABLE IF NOT EXISTS `tb_meta` (
-  `meta_id` int NOT NULL AUTO_INCREMENT,
-  `robots` varchar(20) DEFAULT NULL,
-  `refresh` int DEFAULT NULL,
-  `title` varchar(200) DEFAULT NULL,
-  `description` varchar(250) DEFAULT NULL,
-  `keywords` varchar(200) DEFAULT NULL,
-  `author` varchar(100) DEFAULT NULL,
-  `copyright` varchar(100) DEFAULT NULL,
-  `theme_color` varchar(10) DEFAULT NULL,
-  `domain_name` varchar(50) DEFAULT NULL,
-  `twitter_account` varchar(200) DEFAULT NULL,
-  `facebook_account` varchar(200) DEFAULT NULL,
-  `instagram_account` varchar(200) DEFAULT NULL,
-  `email_account` varchar(100) DEFAULT NULL,
-  `og_image` varchar(8) DEFAULT NULL,
-  `twitter_image` varchar(8) DEFAULT NULL,
-  `created_by` int DEFAULT NULL,
-  `created_date` datetime DEFAULT NULL,
-  `updated_by` int DEFAULT NULL,
-  `updated_date` datetime DEFAULT NULL,
-  PRIMARY KEY (`meta_id`)
+DROP TABLE IF EXISTS `setting_email_gateway`;
+CREATE TABLE IF NOT EXISTS `setting_email_gateway` (
+  `id_setting_email_gateway` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `email_gateway` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `password_gateway` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `url_provider` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `port_gateway` int NOT NULL,
+  `nama_pengirim` varchar(2555) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `url_service` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `status` tinyint(1) NOT NULL COMMENT '1/0',
+  PRIMARY KEY (`id_setting_email_gateway`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tb_profile`
+-- Table structure for table `setting_google`
 --
 
-DROP TABLE IF EXISTS `tb_profile`;
-CREATE TABLE IF NOT EXISTS `tb_profile` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `logoFaskes` varchar(7) DEFAULT NULL,
-  `logoCity` varchar(7) DEFAULT NULL,
-  `organizationName` varchar(30) DEFAULT NULL,
-  `organizationType` varchar(30) DEFAULT NULL,
-  `phone` varchar(16) DEFAULT NULL,
-  `email` varchar(50) DEFAULT NULL,
-  `website` varchar(50) DEFAULT NULL,
-  `address` varchar(50) DEFAULT NULL,
-  `cityName` varchar(20) DEFAULT NULL,
-  `postalCode` int DEFAULT NULL,
-  `province` int DEFAULT NULL,
-  `city` int DEFAULT NULL,
-  `district` int DEFAULT NULL,
-  `village` int DEFAULT NULL,
-  `latitude` varchar(50) DEFAULT NULL,
-  `longitude` varchar(50) DEFAULT NULL,
-  `createdBy` int DEFAULT NULL,
-  `createdDate` datetime DEFAULT NULL,
-  `updatedBy` int DEFAULT NULL,
-  `updatedDate` datetime DEFAULT NULL,
-  PRIMARY KEY (`id`)
+DROP TABLE IF EXISTS `setting_google`;
+CREATE TABLE IF NOT EXISTS `setting_google` (
+  `id_setting_google` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `credential_env` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `client_id` text NOT NULL,
+  `client_secret` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `status` tinyint(1) NOT NULL,
+  PRIMARY KEY (`id_setting_google`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------

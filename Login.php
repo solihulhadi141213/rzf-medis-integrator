@@ -7,9 +7,9 @@
     <title>Login | RZF Medis</title>
 
     <!-- Favicon & manifest -->
-    <link rel="icon" type="image/png" href="assets/img/favicon/favicon-32x32.png" />
-    <link rel="apple-touch-icon" href="assets/img/favicon/apple-touch-icon.png" />
-    <link rel="manifest" href="assets/img/favicon/site.webmanifest" />
+    <link rel="icon" type="image/png" href="assets/favicon/android-chrome-192x192.png" />
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/favicon/site.webmanifest" />
 
     <!-- Bootstrap 5 & Bootstrap Icons (dari node_modules) -->
     <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
@@ -29,7 +29,7 @@
         <div class="login-card">
           
           <!-- Logo -->
-          <img src="Storage/Img/logo/rzfmedis-logo.png" alt="RZF Medis" class="login-logo" />
+          <img src="assets/animate/Default-Landscape.png" alt="RZF Medis" class="login-logo" />
 
           <!-- Judul & deskripsi -->
           <h1 class="login-title">Digitalisasi Pelayanan Kesehatan</h1>

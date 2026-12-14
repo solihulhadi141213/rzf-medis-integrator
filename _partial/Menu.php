@@ -91,7 +91,7 @@
             'icon' => 'bi-gear-fill',
             'items' => [
                 ['title' => 'Pengaturan Umum', 'page' => 'SettingGeneral'],
-                ['title' => 'Satusehat', 'page' => 'Satusehat'],
+                ['title' => 'SATUSEHAT', 'page' => 'SatuSehat'],
                 ['title' => 'Api Key', 'page' => 'ApiKey'],
                 ['title' => 'Email Gateway', 'page' => 'EmailGateway'],
                 ['title' => 'Google API', 'page' => 'GoogleApi'],

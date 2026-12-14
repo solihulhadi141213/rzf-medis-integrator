@@ -1,6 +1,6 @@
 # Style Rules
 Berikut ini adalah aturan penting yang harus dipatuhi dalam membuat tampilan pada project ini.
-Aturan ini berlaku secara global tanpa terkecuali, dengan tujuan untuk membuat tampilan yang konsiten dan mudah dikembangkan.
+Aturan ini berlaku secara global tanpa terkecuali, dengan tujuan untuk membuat tampilan yang konsisten dan mudah dikembangkan.
 
 ## Pilot Project
 Jadikan `_Page\Allergen` sebagai contoh acuan atau Pilot Project untuk fitur lainnya.
@@ -20,7 +20,7 @@ Berikut ini cara menampilkan judul feature.
     <a href="">Judul Feature</a>
 </h1>
 ```
-**Keterangan :** Komponen `<a></a>` pada judul feature bertujuan agar judul feature dapat di click sebagai prilaku kebiasaan user melakukan reload halaman.
+**Keterangan :** Komponen `<a></a>` pada judul feature bertujuan agar judul feature dapat di click sebagai perilaku kebiasaan user melakukan reload halaman.
 
 ### Breadcrumb
 Bertujuan agar user mengetahui fitur induk yang digunakan. 
@@ -117,14 +117,14 @@ Berikut ini adalah struktur umum card tabel tersebut :
 - Judul data merepresentasikan data tabel yang akan ditampilkan.
 - Bagian thead menampilkan header tabel, posisi text menyesuaikan fungsional informasi. Misalnya untuk Status dan Opsi akan diletakan di tengah.
 - tbody akan menampilkan row data,
-- colspan menyesuakan jumlah kolom
+- colspan menyesuaikan jumlah kolom
 
 ## Modal
 - Modal difungsikan untuk menampilkan form, menampilkan data optional dan berbagai informasi yang akan diproses pada halaman yang sama.
-- Semua modal wajim menyertakan atribut `ata-bs-backdrop="static"`.
+- Semua modal wajib menyertakan atribut `data-bs-backdrop="static"`.
 
 ### Ukuran Modal
-Ukurn modal mengikuti fungsional konten yang akan ditampilkan didalamnya.
+Ukuran modal mengikuti fungsional konten yang akan ditampilkan didalamnya.
 - `modal-md` : Digunakan untuk menampilkan data ringkas (singkat), Menampilkan Form singkat (<= 5 parameter)
 - `modal-lg` : Berfungsi menampilkan form besar (banyak), dan data besar.
 - `modal-xl` : Berfungsi menampilkan tabel, form besar (banyak), dan data besar.
@@ -144,6 +144,20 @@ Contoh :
         </button>
     </div>
 ```
+**Modal Berdasarkan Fungsinya :**
+- Modal Tambah Data : Modal yang menampilkan form untuk menambah data.
+  - Apabila form banyak dan memerlukan input yang banyak, maka gunakan modal-md, modal-lg atau modal-xl
+  - Apabila form sedikit, gunakan modal-md
+  - Setiap kali proses berhasil, sistem akan menutup modal ini.
+- Modal Edit Data : Modal yang menampilkan form untuk edit data
+  - Apabila form banyak dan memerlukan input yang banyak, maka gunakan modal-md, modal-lg atau modal-xl
+  - Apabila form sedikit, gunakan modal-md
+  - Setiap kali proses berhasil, sistem akan menutup modal ini.
+- Modal Detail Data : Modal yang menampilkan informasi detail data
+- Modal Delete Data : 
+  ` Modal yang menampilkan detail data yang akan dihapus beserta redaksi konfirmasi "Apakah Anda Yakin Akan Menghapus Data Ini?"
+  - Sebelum redaksi konfirmasi hapus, sertakan preview informasi detail data (tidak perlu semua ditampilkan)
+- Modal Tabel Data : Modal yang menampilkan tabel data.
 
 ## Form
 Aturan tampilan form meliputi penggunaan posisi form, label, dan tipe form.
@@ -177,7 +191,7 @@ Aturan tampilan form meliputi penggunaan posisi form, label, dan tipe form.
 </div>
 ```
 
-- Untuk Form Besar (>5 Parameter) gunakan label dan form secara horisontal. Contohnya :
+- Untuk Form Besar (>5 Parameter) gunakan label dan form secara horizontal. Contohnya :
 ```
 <div class="row mb-3">
     <div class="col-4">
@@ -245,3 +259,4 @@ Seterusnya sampai lebih dari 5 Form
 - Tipe text berfungsi menyimpan data text, sertakan placeholder untuk mempermudah user mengetahui cara pengisian.
 - Tipe number, berfungsi menyimpan data decimal atau angka bilangan bulat, sertakan atribut min, step dan max (jika diperlukan)
 - Gunakan pustaka Select2 dalam kondisi tertentu.
+- Untuk form type file, gunakan DROPZONE.

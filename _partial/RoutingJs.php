@@ -19,10 +19,14 @@
 
     // Daftar halaman dan lokasi file JavaScript-nya.
     $pages = [
-        'Profile' => '_Page/Profile/Profile.js',
-        'Setting' => '_Page/Setting/Setting.js',
+        'Profile'  => '_Page/Profile/Profile.js',
+        'Setting'  => '_Page/Setting/Setting.js',
         'Allergen' => '_Page/Allergen/Allergen.js',
         'Supplier' => '_Page/Supplier/Supplier.js',
+
+          // Setting
+        'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.js',
+        'SatuSehat' => '_Page/SatuSehat/SatuSehat.js',
     ];
 
     if (isset($pages[$activePage]) && is_file(__DIR__ . '/../' . $pages[$activePage])) {

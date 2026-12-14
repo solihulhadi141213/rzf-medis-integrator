@@ -1260,5 +1260,40 @@
                 "permission_access"  : true
             }
         ]
+    },
+    {
+        "feature_category": "Setting",
+        "service_feature" : [
+            {
+                "feature_name"       : "Pengaturan Umum",
+                "feature_description": "Mengelola Pengaturan Umum Aplikasi",
+                "endpoint"           : "_API/SettingGeneral/SettingGeneral.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Satusehat",
+                "feature_description": "Mengelola pengaturan satusehat",
+                "endpoint"           : "_API/Satusehat/Satusehat.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "API Key",
+                "feature_description": "Mengelola API Key",
+                "endpoint"           : "_API/ApiKey/ApiKey.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Email Gateway",
+                "feature_description": "Mengelola Pengaturan Email Gateway",
+                "endpoint"           : "_API/EmailGateway/EmailGateway.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Google API",
+                "feature_description": "Mengelola Pengaturan Google API",
+                "endpoint"           : "_API/GoogleApi/GoogleApi.php",
+                "permission_access"  : true
+            }
+        ]
     }
 ]

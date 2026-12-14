@@ -12,11 +12,15 @@
 
     // Peta halaman -> file modal; gunakan satu sumber kebenaran agar mudah ditambah.
     $modalRoutes = [
-        ''        => '_Page/Dashboard/ModalDashboard.php',
-        'Profile' => '_Page/Profile/ModalProfile.php',
-        'Setting' => '_Page/Setting/ModalSetting.php',
-        'Allergen' => '_Page/Allergen/ModalAllergen.php',
-        'Supplier' => '_Page/AllerSuppliergen/ModalSupplier.php',
+        ''               => '_Page/Dashboard/ModalDashboard.php',
+        'Profile'        => '_Page/Profile/ModalProfile.php',
+        'Setting'        => '_Page/Setting/ModalSetting.php',
+        'Allergen'       => '_Page/Allergen/ModalAllergen.php',
+        'Supplier'       => '_Page/AllerSuppliergen/ModalSupplier.php',
+
+        // Setting
+        'SettingGeneral' => '_Page/SettingGeneral/ModalSettingGeneral.php',
+        'SatuSehat' => '_Page/SatuSehat/ModalSatuSehat.php',
     ];
 
     foreach ($globalModals as $modalPath) {

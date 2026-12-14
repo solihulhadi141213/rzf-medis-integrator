@@ -45,19 +45,20 @@ try {
     $nextYearStart = sprintf('%04d-01-01 00:00:00', $year + 1);
 
     // Ambil identitas rumah sakit dan gunakan nilai aman jika belum dikonfigurasi.
-    $settingStmt = $Conn->query(
-        'SELECT base_url, hospital_name, hospital_address, hospital_contact, hospital_email, logo
-         FROM setting WHERE status = 1 ORDER BY id_setting DESC LIMIT 1'
+    $settingStmt = $Conn->prepare(
+        'SELECT base_url, hospital_name, hospital_address, hospital_contact, hospital_email, logo_horizontal
+         FROM setting WHERE status = :status ORDER BY id_setting DESC LIMIT 1'
     );
+    $settingStmt->execute([':status' => 1]);
     $hospital = $settingStmt->fetch(PDO::FETCH_ASSOC) ?: [
         'base_url' => '',
         'hospital_name' => 'Nama fasilitas kesehatan belum diatur',
         'hospital_address' => '',
         'hospital_contact' => '',
         'hospital_email' => '',
-        'logo' => 'Default-Landscape.png',
+        'logo_horizontal' => 'Default-Landscape.png',
     ];
-    $logoFile = basename(trim((string) ($hospital['logo'] ?? '')));
+    $logoFile = basename(trim((string) ($hospital['logo_horizontal'] ?? '')));
     $logoPath = __DIR__ . '/../../Storage/Img/logo/' . $logoFile;
     $hospital['logoUrl'] = $logoFile !== '' && is_file($logoPath)
         ? 'Storage/Img/logo/' . rawurlencode($logoFile)

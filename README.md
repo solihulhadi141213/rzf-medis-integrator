@@ -77,6 +77,20 @@ Menangani data master referensi yang sering digunakan dalam sistem kesehatan, se
 - Region Reference: menampilkan daftar provinsi, kabupaten/kota, kecamatan, dan desa.
 - Referensi ini mendukung pencarian, penyaringan, paging, dan pengurutan.
 
+## General Settings
+
+- Pengaturan umum menyediakan filter, paging, detail, tambah, edit, dan hapus data pada tabel `setting`.
+- Dialog hapus menampilkan detail konfigurasi yang akan dihapus, tanpa memuat berkas logo.
+- Data mencakup environment, base URL, profil fasilitas kesehatan, dua logo, dan status aktif. Mengaktifkan satu data akan menonaktifkan data aktif lainnya.
+- Logo persegi dan horizontal dapat dipilih atau diseret ke area dropzone, lalu disimpan di `Storage/Img/logo` dengan nama acak. Format yang diterima JPG, PNG, GIF, BMP, WEBP, dan SVG dengan ukuran maksimal 2 MB per file.
+
+## Pengaturan Kredensial SATUSEHAT
+
+- Mengelola kredensial koneksi SATUSEHAT melalui filter, paging, detail, tambah, edit, dan hapus.
+- Hanya satu kredensial dapat berstatus aktif; saat kredensial diaktifkan, kredensial aktif lainnya otomatis dinonaktifkan.
+- Uji koneksi memverifikasi endpoint OAuth melalui HTTPS dengan validasi sertifikat TLS. Token uji tidak disimpan dan nilai client secret maupun token tidak ditampilkan di antarmuka.
+- Nilai rahasia disimpan di database dan tidak dikirim kembali saat membaca detail; saat edit, kolom rahasia boleh dikosongkan untuk mempertahankan nilai sebelumnya.
+
 ## Storage
 
 Media penyimpanan untuk berbagai file.
@@ -296,6 +310,7 @@ Sebelum instalasi pastikan telah tersedia:
 - php_json
 - php_mbstring
 - php_fileinfo
+- php_dom
 - Hak database untuk membuat database dan tabel saat instalasi
 
 ## Dependensi

@@ -3,11 +3,15 @@
     // Script Ini Berfungsi Menentukan Fitur Yang Ditampilkan pada `<main class="content" id="appContent" aria-live="polite"></main>`
     $routes = [
         // Fitur Global
-        'Dashboard'                 => '_Page/Dashboard/Dashboard.php',
-        'Profile'                   => '_Page/Profile/Profile.php',
-        'Setting'                   => '_Page/Setting/Setting.php',
-        'Allergen'                   => '_Page/Allergen/Allergen.php',
-        'Supplier'                   => '_Page/Supplier/Supplier.php',
+        'Dashboard' => '_Page/Dashboard/Dashboard.php',
+        'Profile'   => '_Page/Profile/Profile.php',
+        'Setting'   => '_Page/Setting/Setting.php',
+        'Allergen'  => '_Page/Allergen/Allergen.php',
+        'Supplier'  => '_Page/Supplier/Supplier.php',
+
+        // Setting
+        'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.php',
+        'SatuSehat' => '_Page/SatuSehat/SatuSehat.php',
     ];
 
 

@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Simpan Client Key sekali saja agar dapat ditampilkan pada modal sukses.
             $_SESSION['api_key_created'] = $createdApiKey;
             $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
-            header('Location: index.php?api_key_created=1#api-key', true, 303);
+            header('Location: install.php?api_key_created=1#api-key', true, 303);
             exit;
         } catch (Throwable $exception) {
             error_log('[API Key Setup] ' . $exception::class . ': ' . $exception->getMessage());
@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             installerRun($_POST);
             $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
             $_SESSION['database_setup_success'] = true;
-            header('Location: index.php?database_saved=1', true, 303);
+            header('Location: install.php?database_saved=1', true, 303);
             exit;
         } catch (Throwable $exception) {
             error_log('[Database Setup] ' . $exception::class . ': ' . $exception->getMessage());
@@ -102,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
-            header('Location: index.php?installed=1#account', true, 303);
+            header('Location: install.php?installed=1#account', true, 303);
             exit;
         } catch (Throwable $exception) {
             error_log('[Installation Wizard] ' . $exception::class . ': ' . $exception->getMessage());
@@ -210,7 +210,7 @@ $showDatabaseModal = $databaseError !== '';
                     <div class="feature-copy"><p>Agar sistem dapat menerima request dengan aman, atur API Key untuk pertama kali. Pengaturan ini memerlukan `.env` dan database yang siap, tanpa menunggu akun dibuat.</p><p class="muted-copy">Sistem membuat Client ID berawalan <code>clinet_</code> dan Client Key secara acak. Status API Key otomatis Aktif. Simpan kedua kredensial dari modal sukses.</p></div>
                     <div class="feature-form-wrap">
                         <?php if ($apiKeyError !== ''): ?><div class="notice notice-error" role="alert"><?= $escape($apiKeyError) ?></div><?php endif; ?>
-                        <form method="post" action="index.php#api-key" autocomplete="off" data-loading-form>
+                        <form method="post" action="install.php#api-key" autocomplete="off" data-loading-form>
                             <input type="hidden" name="csrf_token" value="<?= $escape($_SESSION['installer_csrf']) ?>">
                             <input type="hidden" name="setup_mode" value="create_api_key">
                             <h3>Buat API Key</h3>
@@ -244,7 +244,7 @@ $showDatabaseModal = $databaseError !== '';
             <?php elseif ($status['mode'] === 'admin' && $apiKeyCount !== null && $apiKeyCount > 0): ?>
                 <p class="account-intro">Database dan konfigurasi sudah siap. Buat akun administrator pertama untuk menyelesaikan instalasi.</p>
                 <?php if ($installError !== ''): ?><div class="notice notice-error" role="alert"><?= $escape($installError) ?></div><?php endif; ?>
-                <form method="post" action="index.php#account" autocomplete="off" data-loading-form>
+                <form method="post" action="install.php#account" autocomplete="off" data-loading-form>
                     <input type="hidden" name="csrf_token" value="<?= $escape($_SESSION['installer_csrf']) ?>"><input type="hidden" name="setup_mode" value="create_admin">
                     <div class="form-grid">
                         <label>Full Name<input id="admin_name" name="admin_name" required maxlength="255" placeholder="Masukkan nama lengkap" value="<?= $escape($_POST['admin_name'] ?? '') ?>"></label>
@@ -279,7 +279,7 @@ $showDatabaseModal = $databaseError !== '';
         <h2 id="database-modal-title">Konfigurasi Aplikasi & Database</h2>
         <p id="database-modal-description">Isi parameter koneksi dan aplikasi. Database baru akan dibuat, lalu skema dipasang jika database masih kosong.</p>
         <?php if ($databaseError !== ''): ?><div class="notice notice-error" role="alert"><?= $escape($databaseError) ?></div><?php endif; ?>
-        <form method="post" action="index.php#database-modal" autocomplete="off" data-loading-form>
+        <form method="post" action="install.php#database-modal" autocomplete="off" data-loading-form>
             <input type="hidden" name="csrf_token" value="<?= $escape($_SESSION['installer_csrf']) ?>">
             <input type="hidden" name="setup_mode" value="save_database">
             <div class="form-grid">
@@ -313,7 +313,7 @@ $showDatabaseModal = $databaseError !== '';
 </div>
 <?php endif; ?>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/install.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26/dist/sweetalert2.all.min.js"></script>
 <?php if ($databaseSetupSuccess): ?>
 <script>
@@ -324,11 +324,11 @@ if (window.Swal) {
         icon: 'success',
         confirmButtonText: 'Lanjutkan'
     }).then(function () {
-        window.location.replace('index.php');
+        window.location.replace('install.php');
     });
 } else {
     window.alert('Pengaturan database berhasil disimpan.');
-    window.location.replace('index.php');
+    window.location.replace('install.php');
 }
 </script>
 <?php endif; ?>

@@ -39,7 +39,7 @@
         'Pelayanan'       => 'Indikator Pelayanan',
         'Keuangan'        => 'Keuangan',
         'SettingGeneral'  => 'Pengaturan Umum',
-        'Satusehat'       => 'Satusehat',
+        'SatuSehat'       => 'Pengaturan Kredensial SATUSEHAT',
         'ApiKey'          => 'Api Key',
         'EmailGateway'    => 'Email Gateway',
         'GoogleApi'       => 'Google API',
