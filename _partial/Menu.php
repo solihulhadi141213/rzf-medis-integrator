@@ -92,7 +92,7 @@
             'items' => [
                 ['title' => 'Pengaturan Umum', 'page' => 'SettingGeneral'],
                 ['title' => 'SATUSEHAT', 'page' => 'SatuSehat'],
-                ['title' => 'Api Key', 'page' => 'ApiKey'],
+                ['title' => 'API Key', 'page' => 'ApiKey'],
                 ['title' => 'Email Gateway', 'page' => 'EmailGateway'],
                 ['title' => 'Google API', 'page' => 'GoogleApi'],
             ],

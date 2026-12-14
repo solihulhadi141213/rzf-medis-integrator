@@ -6,6 +6,23 @@ $(function () {
   const $notification = $('#NotifikasiLogin');
   const originalButtonHtml = $button.html();
 
+  // Tampilkan pesan Google berdasarkan kode tetap dari callback, tanpa merender nilai URL.
+  const googleErrorMessages = {
+    configuration: 'Konfigurasi URL aplikasi untuk login Google belum benar.',
+    unavailable: 'Login Google belum tersedia. Hubungi administrator.',
+    cancelled: 'Proses login Google dibatalkan.',
+    invalid_state: 'Sesi login Google tidak valid. Silakan coba kembali.',
+    invalid_response: 'Respons login Google tidak valid.',
+    verification_failed: 'Identitas Google tidak dapat diverifikasi.',
+    account_not_allowed: 'Akun Google tidak memiliki akses ke aplikasi ini.',
+    login_failed: 'Login dengan Google gagal. Silakan coba kembali.'
+  };
+  const googleError = new URLSearchParams(window.location.search).get('google_error');
+  if (googleError && googleErrorMessages[googleError]) {
+    showError(googleErrorMessages[googleError]);
+    window.history.replaceState(null, document.title, window.location.pathname);
+  }
+
   $('#togglePassword').on('click', function () {
     const $password = $('#password');
     const isVisible = $password.attr('type') === 'text';

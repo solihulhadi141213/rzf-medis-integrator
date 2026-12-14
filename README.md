@@ -61,10 +61,11 @@ Saat ini aplikasi telah memiliki fitur berikut.
 
 ## API Key Management
 
-- Generate API Key: membuat kredensial API awal 1 kali melalui `index.php` setelah `.env` dan skema database siap, tanpa validasi akun, serta pengelolaan API Key berikutnya melalui endpoint API.
-- List API Key: menampilkan daftar API Key yang terdaftar.
-- Update API Key: memperbarui informasi dan status API Key.
-- Delete API Key: menghapus API Key dari sistem.
+- Pengelolaan melalui halaman menyediakan filter, paging, detail, tambah, edit, dan hapus API Key.
+- Maksimal 10 API Key dapat terdaftar dan beberapa API Key dapat aktif secara bersamaan. Penghapusan API Key turut mencabut token yang terkait.
+- `client_id` ditampilkan pada detail dan dapat disalin. `client_key` disimpan sebagai hash autentikasi sehingga hanya ditampilkan satu kali setelah dibuat atau diganti; setelah halaman dimuat ulang nilainya tidak dapat dipulihkan dan harus diganti untuk memperoleh key baru.
+- Pembuatan API Key awal tetap tersedia melalui `index.php` setelah `.env` dan skema database siap.
+- Token Issuance: endpoint token untuk mendapatkan akses token dari API Key.
 - Token Issuance: endpoint token untuk mendapatkan akses token dari API Key.
 
 ## Reference Data
@@ -83,6 +84,18 @@ Menangani data master referensi yang sering digunakan dalam sistem kesehatan, se
 - Dialog hapus menampilkan detail konfigurasi yang akan dihapus, tanpa memuat berkas logo.
 - Data mencakup environment, base URL, profil fasilitas kesehatan, dua logo, dan status aktif. Mengaktifkan satu data akan menonaktifkan data aktif lainnya.
 - Logo persegi dan horizontal dapat dipilih atau diseret ke area dropzone, lalu disimpan di `Storage/Img/logo` dengan nama acak. Format yang diterima JPG, PNG, GIF, BMP, WEBP, dan SVG dengan ukuran maksimal 2 MB per file.
+- Email Gateway mengelola koneksi pengiriman email melalui provider gateway pada tabel `setting_email_gateway`, dengan filter, paging, detail, tambah, edit, hapus, dan tombol kirim email uji.
+- Field provider menerima hostname SMTP seperti `smtp.hostinger.com`; nilainya tidak harus berupa URL lengkap.
+- Hanya satu data email gateway yang aktif; mengaktifkan data akan menonaktifkan data aktif lainnya.
+- Password gateway disimpan di database dan tidak ditampilkan kembali pada halaman. Formulir edit hanya menerima password baru bila diisi.
+- Tombol kirim email uji memakai parameter data yang dipilih dan menampilkan hasil respons provider.
+
+## Pengaturan dan Login Google
+
+- Pengaturan Google API mengelola satu konfigurasi aktif pada tabel `setting_google`. Client Secret disimpan di server dan tidak dikirim kembali ke browser saat membaca detail.
+- Pada Google Cloud Console, buat OAuth Client ID bertipe Web Application dan daftarkan Redirect URI yang ditampilkan pada form pengaturan. Bentuknya `{APP_URL}/_Page/GoogleApi/GoogleLoginCallback.php`; alamat tersebut harus sama persis dengan `APP_URL` aplikasi.
+- Tombol “Masuk dengan Google” memakai Authorization Code flow dengan pemeriksaan `state`, `nonce`, PKCE, signature dan klaim ID token. Login hanya tersedia untuk satu akun lokal aktif dengan email terverifikasi yang sama; akun tidak dibuat otomatis.
+- Untuk lingkungan publik, `APP_URL` harus memakai HTTPS. HTTP dibolehkan hanya untuk `localhost` saat pengembangan.
 
 ## Pengaturan Kredensial SATUSEHAT
 

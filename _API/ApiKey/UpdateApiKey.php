@@ -236,11 +236,6 @@
         $stmt = $Conn->prepare("UPDATE api_key SET " . implode(', ', $setClauses) . " WHERE id_api_key = :id_api_key");
         $stmt->execute($params);
 
-        if (isset($updateValues['status']) && $updateValues['status'] === 1) {
-            $stmt = $Conn->prepare("UPDATE api_key SET status = 0 WHERE id_api_key <> :id_api_key");
-            $stmt->execute([':id_api_key' => $id_api_key]);
-        }
-
         $Conn->commit();
 
         http_response_code(200);

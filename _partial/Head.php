@@ -40,9 +40,9 @@
         'Keuangan'        => 'Keuangan',
         'SettingGeneral'  => 'Pengaturan Umum',
         'SatuSehat'       => 'Pengaturan Kredensial SATUSEHAT',
-        'ApiKey'          => 'Api Key',
+        'ApiKey'          => 'Pengaturan API Key',
         'EmailGateway'    => 'Email Gateway',
-        'GoogleApi'       => 'Google API',
+        'GoogleApi'       => 'Pengaturan Google API',
         'Features'        => 'Kode Fitur',
         'AccountLevel'    => 'Level Akses',
         'Account'         => 'Akses Pengguna',
@@ -71,5 +71,5 @@
     <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css" />
 
     <!-- Style aplikasi -->
-    <link rel="stylesheet" href="assets/css/main.css?v=3" />
+    <link rel="stylesheet" href="assets/css/main.css?v=12" />
 </head>

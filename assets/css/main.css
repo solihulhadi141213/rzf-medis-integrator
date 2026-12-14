@@ -760,6 +760,112 @@ textarea:focus-visible {
   border: 0 !important;
 }
 
+/* Modal pengaturan Google API menggunakan body scrollable dan footer tombol tetap terlihat. */
+.google-api-scroll-form .modal-content > form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.google-api-scroll-form .modal-body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Form modal Email Gateway dibuat ringkas dan tidak memakai scroll di dalam modal. */
+.email-gateway-modal .modal-body {
+  overflow: visible;
+}
+
+.modal-dialog.email-gateway-modal {
+  margin-bottom: 0;
+}
+
+@media (max-height: 800px) {
+  .email-gateway-modal .modal-header,
+  .email-gateway-modal .modal-footer {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .email-gateway-modal .modal-body {
+    padding: 16px;
+  }
+
+  .email-gateway-modal .form-control,
+  .email-gateway-modal .form-select {
+    min-height: 44px;
+  }
+}
+
+@media (max-height: 720px) {
+  .email-gateway-modal .modal-header,
+  .email-gateway-modal .modal-footer {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .email-gateway-modal .modal-body {
+    padding: 12px;
+  }
+
+  .email-gateway-modal .form-control,
+  .email-gateway-modal .form-select {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 991.98px) and (max-height: 800px) {
+  .email-gateway-modal .form-text {
+    display: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .modal-dialog.email-gateway-modal .gw-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+@media (max-width: 575.98px) and (max-height: 600px) {
+  .email-gateway-modal .modal-header,
+  .email-gateway-modal .modal-footer {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .email-gateway-modal .modal-body {
+    padding: 8px;
+  }
+
+  .email-gateway-modal .form-control,
+  .email-gateway-modal .form-select {
+    min-height: 36px;
+  }
+
+  .email-gateway-modal .modal-title {
+    font-size: 16px;
+  }
+
+  .email-gateway-modal .row {
+      --bs-gutter-y: .5rem;
+    }
+
+    .email-gateway-modal .row.mb-2 {
+      margin-bottom: .25rem !important;
+    }
+
+    .email-gateway-modal #FormHapusEmailGateway .alert-warning {
+      display: none;
+    }
+
+    .email-gateway-modal #FormHapusEmailGateway > p {
+      margin-bottom: .5rem;
+    }
+  }
+
 .app-table-wrap {
   padding: 8px 20px;
   overflow-x: auto;

@@ -24,9 +24,12 @@
         'Allergen' => '_Page/Allergen/Allergen.js',
         'Supplier' => '_Page/Supplier/Supplier.js',
 
-          // Setting
+        // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.js',
-        'SatuSehat' => '_Page/SatuSehat/SatuSehat.js',
+        'SatuSehat'      => '_Page/SatuSehat/SatuSehat.js',
+        'ApiKey'         => '_Page/ApiKey/ApiKey.js',
+        'EmailGateway'   => '_Page/EmailGateway/EmailGateway.js',
+        'GoogleApi'      => '_Page/GoogleApi/GoogleApi.js',
     ];
 
     if (isset($pages[$activePage]) && is_file(__DIR__ . '/../' . $pages[$activePage])) {

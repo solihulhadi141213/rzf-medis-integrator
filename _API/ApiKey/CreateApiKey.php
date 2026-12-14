@@ -228,11 +228,6 @@
 
         $insertId = (int) $Conn->lastInsertId();
 
-        if ($status === 1) {
-            $stmt = $Conn->prepare("UPDATE api_key SET status = 0 WHERE id_api_key <> :id_api_key");
-            $stmt->execute([':id_api_key' => $insertId]);
-        }
-
         $Conn->commit();
 
         http_response_code(201);

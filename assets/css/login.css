@@ -200,6 +200,43 @@ body {
   background-color: var(--login-primary-hover);
 }
 
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  color: #7b8492;
+  font-size: 0.85rem;
+}
+
+.login-divider::before,
+.login-divider::after {
+  height: 1px;
+  flex: 1;
+  background: #e4e8ee;
+  content: "";
+}
+
+.btn-google-login {
+  display: flex;
+  height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 1px solid #d5dae1;
+  border-radius: 10px;
+  background: #fff;
+  color: #303846;
+  font-weight: 600;
+}
+
+.btn-google-login:hover,
+.btn-google-login:focus-visible {
+  border-color: #aeb8c5;
+  background: #f8fafc;
+  color: #202936;
+}
+
 /* ---------- 6. Responsif ---------- */
 @media (max-width: 575.98px) {
   .login-panel {

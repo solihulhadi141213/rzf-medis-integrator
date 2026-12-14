@@ -11,7 +11,10 @@
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.php',
-        'SatuSehat' => '_Page/SatuSehat/SatuSehat.php',
+        'SatuSehat'      => '_Page/SatuSehat/SatuSehat.php',
+        'ApiKey'         => '_Page/ApiKey/ApiKey.php',
+        'EmailGateway'   => '_Page/EmailGateway/EmailGateway.php',
+        'GoogleApi'      => '_Page/GoogleApi/GoogleApi.php',
     ];
 
 

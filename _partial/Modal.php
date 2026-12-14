@@ -20,7 +20,10 @@
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/ModalSettingGeneral.php',
-        'SatuSehat' => '_Page/SatuSehat/ModalSatuSehat.php',
+        'SatuSehat'      => '_Page/SatuSehat/ModalSatuSehat.php',
+        'ApiKey'         => '_Page/ApiKey/ModalApiKey.php',
+        'EmailGateway'   => '_Page/EmailGateway/ModalEmailGateway.php',
+        'GoogleApi'      => '_Page/GoogleApi/ModalGoogleApi.php',
     ];
 
     foreach ($globalModals as $modalPath) {

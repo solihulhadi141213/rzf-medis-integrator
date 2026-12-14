@@ -17,7 +17,7 @@
 
     <!-- Font (Poppins) & CSS halaman login -->
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
-    <link rel="stylesheet" href="assets/css/login.css?v=1" />
+    <link rel="stylesheet" href="assets/css/login.css?v=2" />
   </head>
   <body data-page="login">
     <div class="login-page">
@@ -94,6 +94,11 @@
               <i class="bi bi-door-open"></i> Masuk
             </button>
 
+            <div class="login-divider" aria-hidden="true"><span>atau</span></div>
+            <a href="_Page/GoogleApi/GoogleLoginStart.php" class="btn btn-google-login w-100 mb-3">
+              <i class="bi bi-google" aria-hidden="true"></i> Masuk dengan Google
+            </a>
+
             <div class="text-center small">
               Belum memiliki akses?
               <a href="javascript:void(0);" id="linkPengajuanAkses" class="fw-semibold text-decoration-none">
@@ -107,6 +112,6 @@
 
     <script src="node_modules/jquery/dist/jquery.min.js"></script>
     <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="_Page/Login/Login.js?v=2"></script>
+    <script src="_Page/Login/Login.js?v=3"></script>
   </body>
 </html>
