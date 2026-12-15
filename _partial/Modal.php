@@ -16,6 +16,7 @@
         'Profile'        => '_Page/Profile/ModalProfile.php',
         'Setting'        => '_Page/Setting/ModalSetting.php',
         'Allergen'       => '_Page/Allergen/ModalAllergen.php',
+        'BodySite'       => '_Page/BodySite/ModalBodySite.php',
         'Supplier'       => '_Page/AllerSuppliergen/ModalSupplier.php',
 
         // Setting

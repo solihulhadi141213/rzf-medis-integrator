@@ -7,6 +7,7 @@
         'Profile'   => '_Page/Profile/Profile.php',
         'Setting'   => '_Page/Setting/Setting.php',
         'Allergen'  => '_Page/Allergen/Allergen.php',
+        'BodySite'  => '_Page/BodySite/BodySite.php',
         'Supplier'  => '_Page/Supplier/Supplier.php',
 
         // Setting

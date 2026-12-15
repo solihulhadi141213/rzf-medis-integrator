@@ -1305,6 +1305,36 @@ textarea:focus-visible {
   font-weight: 500;
 }
 
+/* ---------- Dropzone Body Site ---------- */
+.dropzone-body-site {
+  border: 2px dashed var(--login-primary);
+  border-radius: 10px;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  background: rgba(26, 114, 176, 0.05);
+  color: var(--login-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.dropzone-body-site:hover {
+  background: rgba(26, 114, 176, 0.1);
+  border-color: var(--login-primary-hover);
+}
+.dropzone-body-site.drag-over {
+  background: rgba(26, 114, 176, 0.15);
+  border-color: var(--login-primary-hover);
+  transform: scale(1.02);
+}
+.dropzone-body-site i {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  color: var(--login-primary);
+}
+.dropzone-body-site .dropzone-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
 /* ---------- Referensi Wilayah ---------- */
 .wilayah-tabs .nav-link {
   color: var(--text-muted);
@@ -1396,6 +1426,17 @@ textarea:focus-visible {
 .dropzone-setting.drag-over {
   border-color: var(--login-primary-hover);
   background: rgba(26, 114, 176, 0.12);
+}
+
+.btn-light {
+  background-color: #eaf5da !important;
+  border: 1px solid #76c010 !important;
+  color: #000 !important;
+}
+
+.btn-light:hover {
+  background-color: #d9e8c8 !important;
+  border: 1px solid #6ba80e !important;
 }
 
 .dropzone-setting:focus-visible {

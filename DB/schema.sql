@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 14, 2026 at 06:45 PM
+-- Generation Time: Dec 15, 2026 at 09:25 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -30,6 +30,7 @@ SET time_zone = "+00:00";
 DROP TABLE IF EXISTS `account`;
 CREATE TABLE IF NOT EXISTS `account` (
   `accountId` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `id_account_request` int UNSIGNED DEFAULT NULL COMMENT 'ID Permintaan Akses Pengguna',
   `id_account_level` int UNSIGNED DEFAULT NULL COMMENT 'From Account Level',
   `photo` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
@@ -42,7 +43,8 @@ CREATE TABLE IF NOT EXISTS `account` (
   `updatedBy` int UNSIGNED DEFAULT NULL COMMENT 'accountId updater',
   `updatedDate` datetime DEFAULT NULL,
   PRIMARY KEY (`accountId`),
-  KEY `account_to_level` (`id_account_level`)
+  KEY `account_to_level` (`id_account_level`),
+  KEY `account_to_request` (`id_account_request`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Tabel akun user';
 
 -- --------------------------------------------------------
@@ -90,6 +92,27 @@ CREATE TABLE IF NOT EXISTS `account_permission` (
   KEY `permission_to_account` (`accountId`),
   KEY `permission_to_features` (`id_service_feature`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Menghubungkan aantara account dan service feature ';
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `account_request`
+--
+
+DROP TABLE IF EXISTS `account_request`;
+CREATE TABLE IF NOT EXISTS `account_request` (
+  `id_account_request` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nik` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nomor KTP/Identitas',
+  `nama` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama lengkap',
+  `kontak` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Ex: 6289601154726',
+  `email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Alamat email',
+  `deskripsi` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Tujuan pengajuan',
+  `status` enum('Pending','Diterima','Ditolak') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Pending, Diterima, Ditolak',
+  `keterangan` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'keterangan penolakan',
+  `create_at` datetime NOT NULL COMMENT 'Tanggal, Jam Dibuat',
+  `update_at` datetime DEFAULT NULL COMMENT 'Tanggal, Jam Terakhir Diperbaharui',
+  PRIMARY KEY (`id_account_request`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Permintaan akses pengguna';
 
 -- --------------------------------------------------------
 
@@ -201,6 +224,23 @@ CREATE TABLE IF NOT EXISTS `api_token` (
   PRIMARY KEY (`id_api_token`),
   KEY `id_api_access` (`id_api_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Untuk menampung API token';
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `backup`
+--
+
+DROP TABLE IF EXISTS `backup`;
+CREATE TABLE IF NOT EXISTS `backup` (
+  `id_backup` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Backup',
+  `file_name` varchar(255) NOT NULL COMMENT 'Nama file backup',
+  `file_size` bigint NOT NULL COMMENT 'Ukuran file backup',
+  `creat_at` datetime NOT NULL COMMENT 'Tanggal, Jam Backup',
+  `creat_by` int UNSIGNED DEFAULT NULL COMMENT 'ID Account',
+  PRIMARY KEY (`id_backup`),
+  KEY `backup_to_account` (`creat_by`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Menyimpan riwayat backup';
 
 -- --------------------------------------------------------
 
@@ -1207,6 +1247,32 @@ CREATE TABLE IF NOT EXISTS `setting_google` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `supplier`
+--
+
+DROP TABLE IF EXISTS `supplier`;
+CREATE TABLE IF NOT EXISTS `supplier` (
+  `id_supplier` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Supplier',
+  `company_name` varchar(255) NOT NULL COMMENT 'Nama Perusahaan',
+  `company_contact` varchar(20) NOT NULL COMMENT 'Nomor Kontak Perusahaan',
+  `company_email` varchar(255) NOT NULL COMMENT 'Email perusahaan',
+  `company_address` varchar(255) NOT NULL COMMENT 'Alamat perusahaan',
+  `pic_name` varchar(255) NOT NULL COMMENT 'Nama Person in Charge',
+  `pic_contact` varchar(20) NOT NULL COMMENT 'Contact Person in Charge',
+  `bank_name` varchar(255) NOT NULL COMMENT 'Nama Bank Rekening',
+  `account_number` varchar(34) NOT NULL COMMENT 'Nomor Rekening',
+  `create_at` datetime NOT NULL COMMENT 'Tanggal, waktu dibuat',
+  `create_by` int UNSIGNED DEFAULT NULL COMMENT 'user yang membuat',
+  `update_at` datetime NOT NULL COMMENT 'Tanggal Waktu diubah',
+  `update_by` int UNSIGNED DEFAULT NULL COMMENT 'User yang mengubah',
+  PRIMARY KEY (`id_supplier`),
+  KEY `create_to_account` (`create_by`),
+  KEY `update_to_account` (`update_by`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='master Data Supplier';
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `unit_reference`
 --
 
@@ -1228,7 +1294,8 @@ CREATE TABLE IF NOT EXISTS `unit_reference` (
 -- Constraints for table `account`
 --
 ALTER TABLE `account`
-  ADD CONSTRAINT `account_to_level` FOREIGN KEY (`id_account_level`) REFERENCES `account_level` (`id_account_level`) ON DELETE SET NULL;
+  ADD CONSTRAINT `account_to_level` FOREIGN KEY (`id_account_level`) REFERENCES `account_level` (`id_account_level`) ON DELETE SET NULL,
+  ADD CONSTRAINT `account_to_request` FOREIGN KEY (`id_account_request`) REFERENCES `account_request` (`id_account_request`) ON DELETE SET NULL ON UPDATE RESTRICT;
 
 --
 -- Constraints for table `account_level_reference`
@@ -1272,6 +1339,12 @@ ALTER TABLE `allergy`
 --
 ALTER TABLE `api_token`
   ADD CONSTRAINT `token_to_api` FOREIGN KEY (`id_api_key`) REFERENCES `api_key` (`id_api_key`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `backup`
+--
+ALTER TABLE `backup`
+  ADD CONSTRAINT `backup_to_account` FOREIGN KEY (`creat_by`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
 
 --
 -- Constraints for table `body_site`
@@ -1482,6 +1555,13 @@ ALTER TABLE `region_village`
 ALTER TABLE `schedule`
   ADD CONSTRAINT `schedule_to_medical_personel` FOREIGN KEY (`medicalPersonelId`) REFERENCES `medical_personel` (`medicalPersonelId`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `schedule_to_polyclinic` FOREIGN KEY (`polyclinicId`) REFERENCES `polyclinic` (`polyclinicId`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `supplier`
+--
+ALTER TABLE `supplier`
+  ADD CONSTRAINT `create_to_account` FOREIGN KEY (`create_by`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `update_to_account` FOREIGN KEY (`update_by`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

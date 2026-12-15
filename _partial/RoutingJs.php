@@ -22,6 +22,7 @@
         'Profile'  => '_Page/Profile/Profile.js',
         'Setting'  => '_Page/Setting/Setting.js',
         'Allergen' => '_Page/Allergen/Allergen.js',
+        'BodySite' => '_Page/BodySite/BodySite.js',
         'Supplier' => '_Page/Supplier/Supplier.js',
 
         // Setting
