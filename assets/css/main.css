@@ -1305,6 +1305,41 @@ textarea:focus-visible {
   font-weight: 500;
 }
 
+/* ---------- Referensi ICD ---------- */
+.icd-card .card-header,
+.icd-card .card-body,
+.icd-card .card-footer {
+  border: 0;
+}
+
+.icd-dropzone {
+  min-height: 132px;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border: 2px dashed #b8c6d8;
+  border-radius: 10px;
+  background: #f8fbfe;
+  color: var(--login-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.icd-dropzone:hover,
+.icd-dropzone.drag-over,
+.icd-dropzone:focus-visible {
+  background: #edf5fb;
+  border-color: var(--login-primary);
+}
+
+.icd-import-results {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
 /* ---------- Dropzone Body Site ---------- */
 .dropzone-body-site {
   border: 2px dashed var(--login-primary);

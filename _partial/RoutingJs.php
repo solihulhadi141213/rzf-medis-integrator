@@ -23,6 +23,7 @@
         'Setting'  => '_Page/Setting/Setting.js',
         'Allergen' => '_Page/Allergen/Allergen.js',
         'BodySite' => '_Page/BodySite/BodySite.js',
+        'icd'      => '_Page/Icd/Icd.js',
         'Supplier' => '_Page/Supplier/Supplier.js',
 
         // Setting

@@ -95,10 +95,12 @@ Patuhi aturan cara penulisan script untuk semua bahasa pemrograman.
 - Optimalkan penggunaan query untuk relasi beberapa tabel dengan menggunakan **JOIN**
 
 # Pavicon
-Logo dan pavicon disimpan di `Storage\Img\favicon`
+Logo dan pavicon disimpan di `assets\favicon`
 
 # Standar Tampilan
-Selalu penuhi aturan tampilan yang ditulis pada :`.agent\style.rules.md`
+Selalu penuhi aturan tampilan yang ditulis pada :
+- `.agent\Allergen.CodingRules.md`
+- `.agent\Allergen.CodingSkill.md`
 
 ## Logging
 - Setiap proses pada script `_API` dicatat dalam format **JSON**.
@@ -286,6 +288,8 @@ Untuk menjaga konsistensi dan keamanan pencatatan log, seluruh service API disar
 7. Objek `context` hanya berisi informasi yang relevan dengan kejadian.
 8. Data sensitif dan kredensial autentikasi tidak boleh dicatat dalam file log.
 
+## Pencarian/Filter
+Selalu auto focus pada form kata kunci pencarian.
 ## Default Features Permission
 `service_feature.json` menyimpan daftar fitur yang membutuhkan ijin akses.
 Daftar ijin fitur `DB\service_feature.json` akan disimpan pada tabel `service_feature`
