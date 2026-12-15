@@ -61,7 +61,7 @@ $featuresCsrf = featureEscape(featureCsrfToken());
                         <label class="form-label" for="features_short_by">Arah urutan</label>
                         <select class="form-select" id="features_short_by" name="short_by">
                             <option value="ASC">A ke Z / kecil ke besar</option>
-                            <option value="DESC">Z ke A / besar ke kecil</option>
+                            <option value="DESC" selected>Z ke A / besar ke kecil</option>
                         </select>
                     </div>
                 </div>

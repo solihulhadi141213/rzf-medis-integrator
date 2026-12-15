@@ -26,7 +26,7 @@ if (!in_array($orderBy, $allowedOrder, true)) {
     $orderBy = 'id_service_feature';
 }
 if (!in_array($sortBy, ['ASC', 'DESC'], true)) {
-    $sortBy = 'ASC';
+    $sortBy = 'DESC';
 }
 
 $limitValue = filter_var($_POST['limit'] ?? 10, FILTER_VALIDATE_INT);
@@ -73,7 +73,7 @@ try {
         $sql = 'SELECT id_service_feature, feature_name, feature_category, feature_description FROM service_feature'
             . $whereSql
             . ' ORDER BY ' . $orderBy . ' ' . $sortBy
-            . ', id_service_feature ASC LIMIT :limit OFFSET :offset';
+            . ', id_service_feature DESC LIMIT :limit OFFSET :offset';
         $stmt = $Conn->prepare($sql);
 
         foreach ($params as $key => $value) {

@@ -56,6 +56,7 @@ Saat ini aplikasi telah memiliki fitur berikut.
 - JWT/Token Authentication: validasi token API pada setiap request yang memerlukan hak akses.
 - Account Management: pembuatan, pembaruan, dan pengelolaan data akun pengguna.
 - Permission Management: pengaturan hak akses fitur berdasarkan akun.
+- Account Level: pengelolaan level akses melalui filter, paging, detail, tambah, edit, dan hapus; setiap aksi memeriksa permission terkait. Hak fitur dipilih berdasarkan kategori dan disimpan pada `account_level_reference`; pengeditan menyelaraskan referensi yang ditambah atau dihapus. Pengurutan awal menggunakan ID terbaru, dan penghapusan level sendiri dilarang. Dialog konfirmasi hapus menggunakan ukuran ringkas dengan tombol aksi yang seragam.
 - Logout: mengakhiri sesi dan menonaktifkan token jika diperlukan.
 ![Authentication & Credential Lifecycle Workflow](Storage\Documentation\workflow-credential.svg)
 
@@ -101,7 +102,7 @@ Menangani data master referensi yang sering digunakan dalam sistem kesehatan, se
 
 ## Kode Fitur
 
-- Halaman Kode Fitur mengelola kolom `feature_name`, `feature_category`, dan `feature_description` pada tabel runtime `service_feature`, dengan filter, sorting, paging, detail, tambah, edit metadata, dan hapus terjaga.
+- Halaman Kode Fitur mengelola kolom `feature_name`, `feature_category`, dan `feature_description` pada tabel runtime `service_feature`, dengan filter, sorting, paging, detail, tambah, edit metadata, dan hapus terjaga. Urutan bawaan menampilkan ID terbaru lebih dahulu.
 - `feature_name` adalah kunci izin dan tidak dapat diubah. Hapus diblokir selama kode masih dirujuk oleh `account_level_reference` atau `account_permission`.
 - Form filter, tambah, dan edit tersusun vertikal. Tombol Reset memakai garis luar orange.
 - Perubahan melalui halaman runtime tidak menyinkronkan `DB/service_feature.json`. Tidak ada perubahan schema atau dependensi baru.

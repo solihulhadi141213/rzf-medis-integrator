@@ -24,7 +24,10 @@
         'ApiKey'         => '_Page/ApiKey/ModalApiKey.php',
         'EmailGateway'   => '_Page/EmailGateway/ModalEmailGateway.php',
         'GoogleApi'      => '_Page/GoogleApi/ModalGoogleApi.php',
-        'Features'       => '_Page/Features/ModalFeatures.php',
+
+        // Sistem
+        'Features'     => '_Page/Features/ModalFeatures.php',
+        'AccountLevel' => '_Page/AccountLevel/ModalAccountLevel.php',
     ];
 
     foreach ($globalModals as $modalPath) {

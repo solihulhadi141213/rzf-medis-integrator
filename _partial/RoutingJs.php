@@ -30,7 +30,10 @@
         'ApiKey'         => '_Page/ApiKey/ApiKey.js',
         'EmailGateway'   => '_Page/EmailGateway/EmailGateway.js',
         'GoogleApi'      => '_Page/GoogleApi/GoogleApi.js',
-        'Features'       => '_Page/Features/Features.js',
+
+        // Sistem
+        'Features'     => '_Page/Features/Features.js',
+        'AccountLevel' => '_Page/AccountLevel/AccountLevel.js',
     ];
 
     if (isset($pages[$activePage]) && is_file(__DIR__ . '/../' . $pages[$activePage])) {

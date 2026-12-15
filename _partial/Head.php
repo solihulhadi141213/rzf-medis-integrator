@@ -71,5 +71,5 @@
     <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css" />
 
     <!-- Style aplikasi -->
-    <link rel="stylesheet" href="assets/css/main.css?v=15" />
+    <link rel="stylesheet" href="assets/css/main.css?v=16" />
 </head>

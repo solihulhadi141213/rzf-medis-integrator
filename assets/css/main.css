@@ -778,6 +778,42 @@ textarea:focus-visible {
   overflow: visible;
 }
 
+/* Form Level Akses dijaga vertikal dan tetap dapat dicapai di viewport pendek. */
+.account-level-form-dialog .modal-body {
+  overflow: visible;
+}
+
+.account-level-filter-fields .form-label {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.account-level-feature-picker,
+.account-level-detail-features {
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 0.5rem;
+}
+
+.account-level-feature-group .form-check-input {
+  flex: 0 0 auto;
+}
+
+.account-level-feature-group .list-group-item > span {
+  min-width: 0;
+}
+
+.account-level-modal-action {
+  min-height: 48px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+}
+
 /* Tombol reset filter memakai garis luar orange untuk membedakannya dari aksi utama. */
 .features-reset-button {
   display: inline-flex;

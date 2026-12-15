@@ -15,7 +15,10 @@
         'ApiKey'         => '_Page/ApiKey/ApiKey.php',
         'EmailGateway'   => '_Page/EmailGateway/EmailGateway.php',
         'GoogleApi'      => '_Page/GoogleApi/GoogleApi.php',
-        'Features'       => '_Page/Features/Features.php',
+
+        // Sistem
+        'Features'     => '_Page/Features/Features.php',
+        'AccountLevel' => '_Page/AccountLevel/AccountLevel.php',
     ];
 
 
