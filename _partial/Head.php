@@ -63,13 +63,13 @@
     <title><?= $pageTitle ?> | RZF Medis</title>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="Storage/Img/favicon/android-chrome-192x192.png" />
-    <link rel="apple-touch-icon" href="Storage/Img/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="assets/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
 
     <!-- Bootstrap 5 + Bootstrap Icons dari node_modules -->
     <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css" />
 
     <!-- Style aplikasi -->
-    <link rel="stylesheet" href="assets/css/main.css?v=12" />
+    <link rel="stylesheet" href="assets/css/main.css?v=15" />
 </head>

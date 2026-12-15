@@ -6,6 +6,15 @@
 
     $escapeMenu = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 
+    // Memakai logo horizontal dari pengaturan jika file tersedia, selain itu gunakan logo bawaan.
+    $logoHorizontalName = trim((string) ($logo_horizontal ?? ''));
+    $logoHorizontalName = basename(str_replace('\\', '/', $logoHorizontalName));
+    $logoHorizontalPath = __DIR__ . '/../Storage/Img/logo/' . $logoHorizontalName;
+    if ($logoHorizontalName === '' || !is_file($logoHorizontalPath)) {
+        $logoHorizontalName = 'Default-Landscape.png';
+    }
+    $logoHorizontalSrc = 'Storage/Img/logo/' . rawurlencode($logoHorizontalName);
+
     $menuGroups = [
         [
             'id' => 'menuReferensi',
@@ -114,7 +123,7 @@
     ];
 ?>
 <div class="sidebar-brand">
-  <img src="Storage/Img/logo/Default-Landscape.png" alt="RZF Medis">
+  <img src="<?= $escapeMenu($logoHorizontalSrc) ?>" alt="RZF Medis">
   <span class="brand-fallback">RZF<span>Medis</span></span>
 </div>
 

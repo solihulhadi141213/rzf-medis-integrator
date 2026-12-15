@@ -14,9 +14,9 @@ $(function () {
     $('#welcomeKontak').text(contactParts.join(', ') || 'Kontak belum diatur');
 
     const $logo = $('#welcomeLogo');
-    $logo.off('error.dashboard').attr('src', data.logoUrl || 'Storage/Img/logo/Default-Landscape.png');
+    $logo.off('error.dashboard').attr('src', data.logoUrl || 'Storage/Img/logo/Default.png');
     $logo.on('error.dashboard', function () {
-      $(this).off('error.dashboard').attr('src', 'Storage/Img/logo/Default-Landscape.png');
+      $(this).off('error.dashboard').attr('src', 'Storage/Img/logo/Default.png');
     });
 
     const $baseUrl = $('#welcomeBaseUrl');

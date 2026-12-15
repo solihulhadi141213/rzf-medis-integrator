@@ -83,6 +83,8 @@ Menangani data master referensi yang sering digunakan dalam sistem kesehatan, se
 - Pengaturan umum menyediakan filter, paging, detail, tambah, edit, dan hapus data pada tabel `setting`.
 - Dialog hapus menampilkan detail konfigurasi yang akan dihapus, tanpa memuat berkas logo.
 - Data mencakup environment, base URL, profil fasilitas kesehatan, dua logo, dan status aktif. Mengaktifkan satu data akan menonaktifkan data aktif lainnya.
+- Logo horizontal pada menu memakai `Storage/Img/logo/Default-Landscape.png` bila nilai `logo_horizontal` kosong atau file yang dirujuk tidak ditemukan.
+- Logo fasilitas pada kartu sambutan Dashboard memakai `logo_square`; jika nilainya kosong atau file tidak ditemukan, Dashboard memakai `Storage/Img/logo/Default.png`.
 - Logo persegi dan horizontal dapat dipilih atau diseret ke area dropzone, lalu disimpan di `Storage/Img/logo` dengan nama acak. Format yang diterima JPG, PNG, GIF, BMP, WEBP, dan SVG dengan ukuran maksimal 2 MB per file.
 - Email Gateway mengelola koneksi pengiriman email melalui provider gateway pada tabel `setting_email_gateway`, dengan filter, paging, detail, tambah, edit, hapus, dan tombol kirim email uji.
 - Field provider menerima hostname SMTP seperti `smtp.hostinger.com`; nilainya tidak harus berupa URL lengkap.
@@ -96,6 +98,14 @@ Menangani data master referensi yang sering digunakan dalam sistem kesehatan, se
 - Pada Google Cloud Console, buat OAuth Client ID bertipe Web Application dan daftarkan Redirect URI yang ditampilkan pada form pengaturan. Bentuknya `{APP_URL}/_Page/GoogleApi/GoogleLoginCallback.php`; alamat tersebut harus sama persis dengan `APP_URL` aplikasi.
 - Tombol “Masuk dengan Google” memakai Authorization Code flow dengan pemeriksaan `state`, `nonce`, PKCE, signature dan klaim ID token. Login hanya tersedia untuk satu akun lokal aktif dengan email terverifikasi yang sama; akun tidak dibuat otomatis.
 - Untuk lingkungan publik, `APP_URL` harus memakai HTTPS. HTTP dibolehkan hanya untuk `localhost` saat pengembangan.
+
+## Kode Fitur
+
+- Halaman Kode Fitur mengelola kolom `feature_name`, `feature_category`, dan `feature_description` pada tabel runtime `service_feature`, dengan filter, sorting, paging, detail, tambah, edit metadata, dan hapus terjaga.
+- `feature_name` adalah kunci izin dan tidak dapat diubah. Hapus diblokir selama kode masih dirujuk oleh `account_level_reference` atau `account_permission`.
+- Form filter, tambah, dan edit tersusun vertikal. Tombol Reset memakai garis luar orange.
+- Perubahan melalui halaman runtime tidak menyinkronkan `DB/service_feature.json`. Tidak ada perubahan schema atau dependensi baru.
+- Halaman memerlukan izin `List Kode Fitur`. Tombol tambah, aksi detail/edit/hapus, serta endpoint server masing-masing memeriksa `Create Kode Fitur`, `Detail Kode Fitur`, `Update Kode Fitur`, dan `Delete Kode Fitur`.
 
 ## Pengaturan Kredensial SATUSEHAT
 
@@ -126,6 +136,8 @@ Proxy digunakan agar file tidak diakses secara langsung dari folder storage.
 - CORS: seluruh service API menggunakan `_Config/Cors.php` melalui `_Config/Helper.php`. Atur origin yang diizinkan pada `CORS_ALLOWED_ORIGINS` di `.env`; preflight `OPTIONS` dan header CORS dikelola secara terpusat.
 - Rate Limiter: membatasi jumlah request per interval waktu untuk mencegah penyalahgunaan.
 - Installation Wizard: menyiapkan `.env` dan skema database melalui modal terpisah dari pembuatan akun administrator.
+- `index.php` mengarahkan pengguna ke `install.php` sebelum koneksi database jika `.env` tidak ada, kosong, atau nilai konfigurasi wajib belum diisi. `DB_PASSWORD` boleh kosong untuk database lokal tanpa password, dan `CORS_ALLOWED_ORIGINS` boleh kosong jika tidak ada origin browser yang perlu diizinkan.
+- Bootstrap `index.php` memuat `_Config/Helper.php` satu kali meskipun helper juga dipakai oleh pemeriksaan konfigurasi installer.
 - API Key Setup pada `index.php`: formulir penambahan kredensial `api_key` awal yang hanya aktif ketika `.env` lengkap dan tabel `api_key` masih kosong (maksimal 1 kali dari halaman awal), dengan proteksi CSRF, hashing `client_key`, dan pencatatan waktu UTC; tidak memerlukan akun administrator.
 - Halaman utama menampilkan dokumentasi lokal dari `README.md`.
 - Dashboard `index.php` memeriksa konfigurasi `.env` dan kesiapan database, menampilkan alert pada section API Key dan Account sampai database siap, lalu menyediakan pengaturan database melalui modal dengan indikator proses, pesan error, dan SweetAlert sukses yang memuat ulang halaman saat ditutup. Dashboard juga menyediakan status `APP_ENV`, navigasi section dengan outline pada section aktif, pembuatan akun administrator dan API Key pada section terpisah, tautan Postman, serta README dalam mode preview dan Markdown; gaya dan interaksi halaman dimuat dari `assets/css/style.css` dan `assets/js/main.js`.
@@ -383,7 +395,7 @@ Perintah ini memasang Dotenv untuk membaca konfigurasi lokal dan Parsedown untuk
 
 Buka alamat project pada browser. Jika konfigurasi belum siap, klik **Start Now** untuk membuka modal pengaturan URL aplikasi, koneksi database, origin CORS, dan batas rate limit.
 
-Wizard menyimpan `.env`, membuat database yang ditentukan pada `DB_NAME`, dan mengimpor `DB/schema.sql` hanya jika database masih kosong. Setelah halaman dimuat ulang, buat API Key awal pada section **API Key**; langkah ini hanya memerlukan `.env` lengkap dan tabel `api_key`, tanpa akun administrator. Setelah itu, buat akun administrator pertama pada section **Account**. Proses pembuatan akun memuat daftar fitur dari `DB/service_feature.json`, menghubungkan fitur ke level Admin melalui `account_level_reference`, dan memberikan izin fitur tersebut ke akun melalui `account_permission`. Pengguna database harus memiliki izin `CREATE DATABASE`, `CREATE TABLE`, `ALTER`, `SELECT`, dan `INSERT`. Password administrator minimal 12 karakter, dan nomor telepon bersifat opsional (maksimal 15 karakter). Wizard tidak membuat pengaturan profil fasilitas.
+Wizard menyimpan `.env`, membuat database yang ditentukan pada `DB_NAME`, dan mengimpor `DB/schema.sql` hanya jika database masih kosong. Setelah halaman dimuat ulang, buat API Key awal pada section **API Key**; langkah ini hanya memerlukan `.env` lengkap dan tabel `api_key`, tanpa akun administrator. Setelah itu, buat akun administrator pertama pada section **Account**. Form akun tersusun vertikal dalam satu kolom, dari nama lengkap, nomor kontak, alamat email, password, ulangi password, opsi tampilkan password, hingga tombol simpan akun. Setelah akun administrator tersedia, tombol **Ke Halaman Aplikasi ->** membuka `index.php`. Proses pembuatan akun memuat daftar fitur dari `DB/service_feature.json`, menghubungkan fitur ke level Admin melalui `account_level_reference`, dan memberikan izin fitur tersebut ke akun melalui `account_permission`. Pengguna database harus memiliki izin `CREATE DATABASE`, `CREATE TABLE`, `ALTER`, `SELECT`, dan `INSERT`. Password administrator minimal 12 karakter, dan nomor telepon bersifat opsional (maksimal 15 karakter). Wizard tidak membuat pengaturan profil fasilitas.
 
 Halaman utama `index.php` menampilkan form **API Key** jika `.env` lengkap, tabel `api_key` tersedia, dan belum ada kredensial. Form hanya meminta nama API, deskripsi, dan durasi token dalam jam. Sistem membuat Client ID berawalan `clinet_`, Client Key acak, dan menetapkan status Aktif; Client Key disimpan menggunakan `password_hash`. Pembuatan awal hanya dapat dilakukan satu kali. Simpan Client ID dan Client Key dari modal sukses. Setelah kredensial awal terdaftar, pengelolaan API Key berikutnya dilakukan melalui `POST /_API/ApiKey/CreateApiKey.php`, dan klien dapat meminta token melalui `POST /_API/Token/get_token.php`.
 

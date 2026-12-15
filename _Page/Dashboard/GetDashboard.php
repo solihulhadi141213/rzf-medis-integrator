@@ -46,7 +46,7 @@ try {
 
     // Ambil identitas rumah sakit dan gunakan nilai aman jika belum dikonfigurasi.
     $settingStmt = $Conn->prepare(
-        'SELECT base_url, hospital_name, hospital_address, hospital_contact, hospital_email, logo_horizontal
+        'SELECT base_url, hospital_name, hospital_address, hospital_contact, hospital_email, logo_square
          FROM setting WHERE status = :status ORDER BY id_setting DESC LIMIT 1'
     );
     $settingStmt->execute([':status' => 1]);
@@ -56,13 +56,13 @@ try {
         'hospital_address' => '',
         'hospital_contact' => '',
         'hospital_email' => '',
-        'logo_horizontal' => 'Default-Landscape.png',
+        'logo_square' => 'Default.png',
     ];
-    $logoFile = basename(trim((string) ($hospital['logo_horizontal'] ?? '')));
+    $logoFile = basename(trim((string) ($hospital['logo_square'] ?? '')));
     $logoPath = __DIR__ . '/../../Storage/Img/logo/' . $logoFile;
     $hospital['logoUrl'] = $logoFile !== '' && is_file($logoPath)
         ? 'Storage/Img/logo/' . rawurlencode($logoFile)
-        : 'Storage/Img/logo/Default-Landscape.png';
+        : 'Storage/Img/logo/Default.png';
 
     // Hitung total data untuk empat kartu ringkasan dashboard.
     $stats = [

@@ -1,4 +1,30 @@
 <?php
+    // Arahkan ke wizard sebelum aplikasi mencoba membuka koneksi database.
+    require_once __DIR__ . '/_Config/Installer.php';
+    $environmentFile = __DIR__ . DIRECTORY_SEPARATOR . '.env';
+    $environmentValues = installerReadEnvironmentFile();
+    $requiredEnvironmentKeys = installerRequiredEnvironmentKeys();
+    $environmentIncomplete = !is_file($environmentFile) || trim((string) @file_get_contents($environmentFile)) === '';
+
+    foreach ($requiredEnvironmentKeys as $environmentKey) {
+        if (!array_key_exists($environmentKey, $environmentValues)) {
+            $environmentIncomplete = true;
+            break;
+        }
+
+        // Password database dan daftar origin CORS boleh kosong sesuai konfigurasi lokal.
+        if (!in_array($environmentKey, ['DB_PASSWORD', 'CORS_ALLOWED_ORIGINS'], true)
+            && trim((string) $environmentValues[$environmentKey]) === '') {
+            $environmentIncomplete = true;
+            break;
+        }
+    }
+
+    if ($environmentIncomplete) {
+        header('Location: install.php', true, 302);
+        exit;
+    }
+
     // Zona Waktu
     date_default_timezone_set('Asia/Jakarta');
 
@@ -9,7 +35,7 @@
     include "_Config/SettingGeneral.php";
 
     // Simrs Function
-    include "_Config/Helper.php";
+    require_once __DIR__ . '/_Config/Helper.php';
 
     // Session
     include "_Config/Session.php";
@@ -25,14 +51,14 @@
 <!doctype html>
 <html lang="id">
     <?php
-        include "_Partial/Head.php";
+        include "_partial/Head.php";
     ?>
   
   <body data-page="index">
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar" aria-label="Menu utama">
         <?php
-            include "_Partial/Menu.php";
+            include "_partial/Menu.php";
         ?>
     </aside>
 
@@ -50,10 +76,10 @@
         <div class="topbar-right">
           <?php
             // Profile
-            include "_Partial/Profile.php";
+            include "_partial/Profile.php";
 
             // Notifikasi Bell
-            include "_Partial/Notifikasi.php";
+            include "_partial/Notifikasi.php";
           ?>
          
           <button class="btn-icon-plain" id="btnFullscreen" type="button" aria-label="Layar penuh">
@@ -66,7 +92,7 @@
       <main class="content" id="appContent" aria-live="polite">
         <?php
             // Routing Modal
-            include "_Partial/RoutingPage.php";
+            include "_partial/RoutingPage.php";
         ?>
       </main>
 
@@ -78,7 +104,7 @@
 
     <?php
         // Routing Modal
-        include "_Partial/Modal.php";
+        include "_partial/Modal.php";
     ?>
     
     <!-- Toast -->
@@ -106,7 +132,7 @@
 
     <!-- Routing Javascript -->
     <?php
-        include "_Partial/RoutingJs.php";
+        include "_partial/RoutingJs.php";
     ?>
   </body>
 </html>

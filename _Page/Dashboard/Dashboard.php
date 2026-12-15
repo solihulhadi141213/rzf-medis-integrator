@@ -14,7 +14,7 @@
       <div class="col-12 col-lg-4">
         <article class="dash-card welcome-card h-100">
           <div class="welcome-logo">
-            <img id="welcomeLogo" src="Storage/Img/logo/Default-Landscape.png" alt="Logo fasilitas kesehatan">
+            <img id="welcomeLogo" src="Storage/Img/logo/Default.png" alt="Logo fasilitas kesehatan">
             <i class="bi bi-plus-circle-fill" aria-hidden="true"></i>
           </div>
           <p class="welcome-greet">Selamat datang</p>

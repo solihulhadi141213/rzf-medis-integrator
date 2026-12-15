@@ -1,149 +1,149 @@
 <?php
-require_once __DIR__ . DIRECTORY_SEPARATOR . '_Config' . DIRECTORY_SEPARATOR . 'Environment.php';
-require_once __DIR__ . DIRECTORY_SEPARATOR . '_Config' . DIRECTORY_SEPARATOR . 'Installer.php';
+    require_once __DIR__ . DIRECTORY_SEPARATOR . '_Config' . DIRECTORY_SEPARATOR . 'Environment.php';
+    require_once __DIR__ . DIRECTORY_SEPARATOR . '_Config' . DIRECTORY_SEPARATOR . 'Installer.php';
 
-// Inisialisasi sesi untuk proteksi CSRF pada formulir wizard dan API Key.
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_set_cookie_params([
-        'httponly' => true,
-        'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
-        'samesite' => 'Strict',
-    ]);
-    session_start();
-}
+    // Inisialisasi sesi untuk proteksi CSRF pada formulir wizard dan API Key.
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_set_cookie_params([
+            'httponly' => true,
+            'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+            'samesite' => 'Strict',
+        ]);
+        session_start();
+    }
 
-if (empty($_SESSION['installer_csrf'])) {
-    $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
-}
+    if (empty($_SESSION['installer_csrf'])) {
+        $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
+    }
 
-// Periksa status kesiapan instalasi aplikasi.
-$status = installerGetStatus();
-$environment = installerReadEnvironmentFile();
-$environmentKeysReady = array_diff(installerRequiredEnvironmentKeys(), array_keys($environment)) === [];
-$environmentConfigured = is_file(__DIR__ . DIRECTORY_SEPARATOR . '.env') && $environmentKeysReady;
-$databaseReady = $environmentConfigured && in_array($status['mode'], ['admin', 'complete'], true);
-$installError = '';
-$databaseError = '';
-$apiKeyError = '';
+    // Periksa status kesiapan instalasi aplikasi.
+    $status = installerGetStatus();
+    $environment = installerReadEnvironmentFile();
+    $environmentKeysReady = array_diff(installerRequiredEnvironmentKeys(), array_keys($environment)) === [];
+    $environmentConfigured = is_file(__DIR__ . DIRECTORY_SEPARATOR . '.env') && $environmentKeysReady;
+    $databaseReady = $environmentConfigured && in_array($status['mode'], ['admin', 'complete'], true);
+    $installError = '';
+    $databaseError = '';
+    $apiKeyError = '';
 
-// Proses penyimpanan database, pembuatan admin, atau penambahan API Key.
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $csrfToken = (string) ($_POST['csrf_token'] ?? '');
-    $setupMode = (string) ($_POST['setup_mode'] ?? 'install');
+    // Proses penyimpanan database, pembuatan admin, atau penambahan API Key.
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $csrfToken = (string) ($_POST['csrf_token'] ?? '');
+        $setupMode = (string) ($_POST['setup_mode'] ?? 'install');
 
-    if (!hash_equals((string) $_SESSION['installer_csrf'], $csrfToken)) {
-        $csrfMessage = 'Sesi formulir tidak valid. Muat ulang halaman lalu coba kembali.';
-        if ($setupMode === 'create_api_key') {
-            $apiKeyError = $csrfMessage;
-        } elseif ($setupMode === 'save_database') {
-            $databaseError = $csrfMessage;
-        } else {
-            $installError = $csrfMessage;
-        }
-    } elseif ($setupMode === 'create_api_key') {
-        try {
-            if (!$environmentConfigured || !$databaseReady) {
-                throw new InvalidArgumentException('Selesaikan pengaturan koneksi database terlebih dahulu.');
-            }
-
-            $connection = installerConnectToDatabase($environment);
-            $createdApiKey = installerCreateApiKey($connection, $_POST);
-
-            // Simpan Client Key sekali saja agar dapat ditampilkan pada modal sukses.
-            $_SESSION['api_key_created'] = $createdApiKey;
-            $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
-            header('Location: install.php?api_key_created=1#api-key', true, 303);
-            exit;
-        } catch (Throwable $exception) {
-            error_log('[API Key Setup] ' . $exception::class . ': ' . $exception->getMessage());
-            $apiKeyError = $exception instanceof InvalidArgumentException
-                ? $exception->getMessage()
-                : 'Kredensial API Key gagal disimpan. Periksa koneksi database dan log server.';
-            $status = installerGetStatus();
-        }
-    } elseif ($setupMode === 'save_database') {
-        try {
-            installerRun($_POST);
-            $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
-            $_SESSION['database_setup_success'] = true;
-            header('Location: install.php?database_saved=1', true, 303);
-            exit;
-        } catch (Throwable $exception) {
-            error_log('[Database Setup] ' . $exception::class . ': ' . $exception->getMessage());
-            $databaseError = $exception instanceof InvalidArgumentException
-                ? $exception->getMessage()
-                : 'Pengaturan database gagal disimpan. Periksa koneksi, izin database, dan log server.';
-            $status = installerGetStatus();
-        }
-    } else {
-        try {
-            if ($setupMode === 'create_admin') {
-                if (!$databaseReady) {
-                    throw new InvalidArgumentException('Selesaikan pengaturan database terlebih dahulu.');
-                }
-                $adminPassword = (string) ($_POST['admin_password'] ?? '');
-                if ($adminPassword !== (string) ($_POST['admin_password_confirm'] ?? '')) {
-                    throw new InvalidArgumentException('Password dan konfirmasi password harus sama.');
-                }
-                $environment = installerReadEnvironmentFile();
-                $connection = installerConnectToDatabase($environment);
-                if (installerCountApiKeys($connection) < 1) {
-                    throw new InvalidArgumentException('Buat API Key awal sebelum membuat akun administrator.');
-                }
-                installerCreateInitialAdmin(
-                    $connection,
-                    trim((string) ($_POST['admin_name'] ?? '')),
-                    trim((string) ($_POST['admin_email'] ?? '')),
-                    $adminPassword,
-                    trim((string) ($_POST['admin_phone'] ?? ''))
-                );
+        if (!hash_equals((string) $_SESSION['installer_csrf'], $csrfToken)) {
+            $csrfMessage = 'Sesi formulir tidak valid. Muat ulang halaman lalu coba kembali.';
+            if ($setupMode === 'create_api_key') {
+                $apiKeyError = $csrfMessage;
+            } elseif ($setupMode === 'save_database') {
+                $databaseError = $csrfMessage;
             } else {
-                throw new InvalidArgumentException('Jenis pengaturan tidak valid.');
+                $installError = $csrfMessage;
             }
+        } elseif ($setupMode === 'create_api_key') {
+            try {
+                if (!$environmentConfigured || !$databaseReady) {
+                    throw new InvalidArgumentException('Selesaikan pengaturan koneksi database terlebih dahulu.');
+                }
 
-            $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
-            header('Location: install.php?installed=1#account', true, 303);
-            exit;
-        } catch (Throwable $exception) {
-            error_log('[Installation Wizard] ' . $exception::class . ': ' . $exception->getMessage());
-            $installError = $exception instanceof InvalidArgumentException
-                ? $exception->getMessage()
-                : 'Instalasi tidak berhasil. Periksa konfigurasi database, izin CREATE DATABASE, dan log server.';
-            $status = installerGetStatus();
+                $connection = installerConnectToDatabase($environment);
+                $createdApiKey = installerCreateApiKey($connection, $_POST);
+
+                // Simpan Client Key sekali saja agar dapat ditampilkan pada modal sukses.
+                $_SESSION['api_key_created'] = $createdApiKey;
+                $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
+                header('Location: install.php?api_key_created=1#api-key', true, 303);
+                exit;
+            } catch (Throwable $exception) {
+                error_log('[API Key Setup] ' . $exception::class . ': ' . $exception->getMessage());
+                $apiKeyError = $exception instanceof InvalidArgumentException
+                    ? $exception->getMessage()
+                    : 'Kredensial API Key gagal disimpan. Periksa koneksi database dan log server.';
+                $status = installerGetStatus();
+            }
+        } elseif ($setupMode === 'save_database') {
+            try {
+                installerRun($_POST);
+                $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
+                $_SESSION['database_setup_success'] = true;
+                header('Location: install.php?database_saved=1', true, 303);
+                exit;
+            } catch (Throwable $exception) {
+                error_log('[Database Setup] ' . $exception::class . ': ' . $exception->getMessage());
+                $databaseError = $exception instanceof InvalidArgumentException
+                    ? $exception->getMessage()
+                    : 'Pengaturan database gagal disimpan. Periksa koneksi, izin database, dan log server.';
+                $status = installerGetStatus();
+            }
+        } else {
+            try {
+                if ($setupMode === 'create_admin') {
+                    if (!$databaseReady) {
+                        throw new InvalidArgumentException('Selesaikan pengaturan database terlebih dahulu.');
+                    }
+                    $adminPassword = (string) ($_POST['admin_password'] ?? '');
+                    if ($adminPassword !== (string) ($_POST['admin_password_confirm'] ?? '')) {
+                        throw new InvalidArgumentException('Password dan konfirmasi password harus sama.');
+                    }
+                    $environment = installerReadEnvironmentFile();
+                    $connection = installerConnectToDatabase($environment);
+                    if (installerCountApiKeys($connection) < 1) {
+                        throw new InvalidArgumentException('Buat API Key awal sebelum membuat akun administrator.');
+                    }
+                    installerCreateInitialAdmin(
+                        $connection,
+                        trim((string) ($_POST['admin_name'] ?? '')),
+                        trim((string) ($_POST['admin_email'] ?? '')),
+                        $adminPassword,
+                        trim((string) ($_POST['admin_phone'] ?? ''))
+                    );
+                } else {
+                    throw new InvalidArgumentException('Jenis pengaturan tidak valid.');
+                }
+
+                $_SESSION['installer_csrf'] = bin2hex(random_bytes(32));
+                header('Location: install.php?installed=1#account', true, 303);
+                exit;
+            } catch (Throwable $exception) {
+                error_log('[Installation Wizard] ' . $exception::class . ': ' . $exception->getMessage());
+                $installError = $exception instanceof InvalidArgumentException
+                    ? $exception->getMessage()
+                    : 'Instalasi tidak berhasil. Periksa konfigurasi database, izin CREATE DATABASE, dan log server.';
+                $status = installerGetStatus();
+            }
         }
     }
-}
 
-// Siapkan jumlah kredensial api_key bila konfigurasi .env sudah lengkap.
-$apiKeyCount = null;
-if ($environmentConfigured) {
-    try {
-        $connection = installerConnectToDatabase($environment);
-        $apiKeyCount = installerCountApiKeys($connection);
-    } catch (Throwable $exception) {
-        error_log('[API Key Status] ' . $exception::class . ': ' . $exception->getMessage());
+    // Siapkan jumlah kredensial api_key bila konfigurasi .env sudah lengkap.
+    $apiKeyCount = null;
+    if ($environmentConfigured) {
+        try {
+            $connection = installerConnectToDatabase($environment);
+            $apiKeyCount = installerCountApiKeys($connection);
+        } catch (Throwable $exception) {
+            error_log('[API Key Status] ' . $exception::class . ': ' . $exception->getMessage());
+        }
     }
-}
 
-$createdApiKey = null;
-if (isset($_GET['api_key_created']) && isset($_SESSION['api_key_created']) && is_array($_SESSION['api_key_created'])) {
-    $createdApiKey = $_SESSION['api_key_created'];
-    unset($_SESSION['api_key_created']);
-}
-$databaseSetupSuccess = isset($_GET['database_saved'], $_SESSION['database_setup_success'])
-    && $_SESSION['database_setup_success'] === true;
-unset($_SESSION['database_setup_success']);
+    $createdApiKey = null;
+    if (isset($_GET['api_key_created']) && isset($_SESSION['api_key_created']) && is_array($_SESSION['api_key_created'])) {
+        $createdApiKey = $_SESSION['api_key_created'];
+        unset($_SESSION['api_key_created']);
+    }
+    $databaseSetupSuccess = isset($_GET['database_saved'], $_SESSION['database_setup_success'])
+        && $_SESSION['database_setup_success'] === true;
+    unset($_SESSION['database_setup_success']);
 
-$readmePath = __DIR__ . DIRECTORY_SEPARATOR . 'README.md';
-$readmeContent = is_file($readmePath) ? file_get_contents($readmePath) : '# Dokumentasi belum tersedia';
-$markdown = new Parsedown();
-$markdown->setSafeMode(true);
-$readmeHtml = $markdown->text($readmeContent === false ? '' : $readmeContent);
-$readmeMarkdown = $readmeContent === false ? '' : $readmeContent;
-$escape = static fn(mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-$canCreateInitialApiKey = $databaseReady && $environmentConfigured && $apiKeyCount === 0;
-$appEnvironment = strtolower((string) ($environment['APP_ENV'] ?? 'development'));
-$showDatabaseModal = $databaseError !== '';
+    $readmePath = __DIR__ . DIRECTORY_SEPARATOR . 'README.md';
+    $readmeContent = is_file($readmePath) ? file_get_contents($readmePath) : '# Dokumentasi belum tersedia';
+    $markdown = new Parsedown();
+    $markdown->setSafeMode(true);
+    $readmeHtml = $markdown->text($readmeContent === false ? '' : $readmeContent);
+    $readmeMarkdown = $readmeContent === false ? '' : $readmeContent;
+    $escape = static fn(mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $canCreateInitialApiKey = $databaseReady && $environmentConfigured && $apiKeyCount === 0;
+    $appEnvironment = strtolower((string) ($environment['APP_ENV'] ?? 'development'));
+    $showDatabaseModal = $databaseError !== '';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -234,7 +234,7 @@ $showDatabaseModal = $databaseError !== '';
         </article>
     </section>
 
-    <section class="section-wrap" id="account">
+    <section class="section-wrap mb-4" id="account">
         <article class="feature-card account-card">
             <div class="feature-heading"><span class="feature-icon" aria-hidden="true">♙</span><h2>Account</h2></div>
             <?php if (!$databaseReady): ?>
@@ -246,24 +246,29 @@ $showDatabaseModal = $databaseError !== '';
                 <?php if ($installError !== ''): ?><div class="notice notice-error" role="alert"><?= $escape($installError) ?></div><?php endif; ?>
                 <form method="post" action="install.php#account" autocomplete="off" data-loading-form>
                     <input type="hidden" name="csrf_token" value="<?= $escape($_SESSION['installer_csrf']) ?>"><input type="hidden" name="setup_mode" value="create_admin">
-                    <div class="form-grid">
-                        <label>Full Name<input id="admin_name" name="admin_name" required maxlength="255" placeholder="Masukkan nama lengkap" value="<?= $escape($_POST['admin_name'] ?? '') ?>"></label>
+                    <div class="form-grid account-form-grid">
+                        <label>Nama Lengkap<input id="admin_name" name="admin_name" required maxlength="255" placeholder="Masukkan nama lengkap" value="<?= $escape($_POST['admin_name'] ?? '') ?>"></label>
+                        <label>Nomor Kontak<input id="admin_phone" name="admin_phone" type="tel" maxlength="15" placeholder="Masukkan nomor telepon"></label>
+                        <label>Alamat Email<input id="admin_email" name="admin_email" type="email" required maxlength="255" placeholder="nama@contoh.com" value="<?= $escape($_POST['admin_email'] ?? '') ?>"></label>
                         <label>Password<input id="admin_password" name="admin_password" type="password" minlength="12" autocomplete="new-password" required placeholder="Minimal 12 karakter"></label>
-                        <label>Contact<input id="admin_phone" name="admin_phone" type="tel" maxlength="15" placeholder="Masukkan nomor telepon"></label>
-                        <label>Re-Enter Password<input id="admin_password_confirm" name="admin_password_confirm" type="password" minlength="12" autocomplete="new-password" required placeholder="Masukkan ulang kata sandi"></label>
-                        <label>Email<input id="admin_email" name="admin_email" type="email" required maxlength="255" placeholder="nama@contoh.com" value="<?= $escape($_POST['admin_email'] ?? '') ?>"></label>
-                        <span class="password-toggle"><input id="show-admin-password" type="checkbox" data-show-passwords="admin_password,admin_password_confirm"><label for="show-admin-password">Show Password</label></span>
+                        <label>Ulangi Password<input id="admin_password_confirm" name="admin_password_confirm" type="password" minlength="12" autocomplete="new-password" required placeholder="Masukkan ulang kata sandi"></label>
+                        <span class="password-toggle"><input id="show-admin-password" type="checkbox" data-show-passwords="admin_password,admin_password_confirm"><label for="show-admin-password">Tampilkan Password</label></span>
                     </div>
-                    <button class="button button-primary button-wide account-submit" type="submit"><span class="button-label">Simpan akun</span><span class="button-spinner" aria-hidden="true"></span></button>
+                    <button class="button button-primary button-wide account-submit" type="submit"><span class="button-label">Simpan Akun</span><span class="button-spinner" aria-hidden="true"></span></button>
                 </form>
             <?php else: ?>
                 <?php if ($installError !== ''): ?><div class="notice notice-error" role="alert"><?= $escape($installError) ?></div><?php endif; ?>
                 <div class="notice notice-error" role="alert">Buat API Key awal terlebih dahulu. Form pembuatan akun akan tersedia setelah API Key berhasil disimpan.</div>
             <?php endif; ?>
         </article>
+        <?php if ($status['ready']): ?>
+            <a class="button button-primary button-wide account-app-link mb-4" href="index.php">
+                Ke Halaman Aplikasi <i class="bi bi-arrow-right-circle"></i>
+            </a>
+        <?php endif; ?>
     </section>
 
-    <section class="section-wrap readme-section" id="readme">
+    <section class="section-wrap readme-section mt-4" id="readme">
         <div class="readme-heading"><h2><span aria-hidden="true">.</span>Readme</h2><div class="readme-tabs" role="group" aria-label="Mode tampilan README"><button class="is-active" type="button" data-readme-mode="preview" aria-pressed="true">Preview</button><button type="button" data-readme-mode="markdown" aria-pressed="false">Markdown</button></div></div>
         <div class="readme-panel" data-readme-panel="preview"><div class="doc-content"><?= $readmeHtml ?></div></div>
         <pre class="readme-panel markdown-panel" data-readme-panel="markdown" hidden><code><?= $escape($readmeMarkdown) ?></code></pre>

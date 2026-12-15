@@ -141,6 +141,41 @@
         ]
     },
     {
+        "feature_category": "Kode Fitur",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Kode Fitur",
+                "feature_description": "Menampilkan Daftar Kode Fitur",
+                "endpoint"           : "_API/Features/Features.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Kode Fitur",
+                "feature_description": "Menampilkan Detail Kode Fitur",
+                "endpoint"           : "_API/Features/DetailFeatures.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Kode Fitur",
+                "feature_description": "Membuat/menambah Kode Fitur Baru",
+                "endpoint"           : "_API/Features/CreatFeatures.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Kode Fitur",
+                "feature_description": "Mengupdate Kode Fitur",
+                "endpoint"           : "_API/Features/UpdateFeatures.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Kode Fitur",
+                "feature_description": "Menghapus Kode Fitur",
+                "endpoint"           : "_API/Features/DeleteFeatures.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
         "feature_category": "Satusehat Credential",
         "service_feature" : [
             {

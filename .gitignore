@@ -5,6 +5,11 @@ Storage/Img/Account
 !Storage/Img/Account/
 Storage/Img/Account/*
 !Storage/Img/Account/No-Image.png
+Storage/Img/logo
+!Storage/Img/logo/
+Storage/Img/logo/*
+!Storage/Img/logo/Default-Landscape.png
+!Storage/Img/logo/Default.png
 Storage/Img/MedicalPersonel
 !Storage/Img/MedicalPersonel/
 Storage/Img/MedicalPersonel/*

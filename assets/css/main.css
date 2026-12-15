@@ -773,6 +773,54 @@ textarea:focus-visible {
   overflow-y: auto;
 }
 
+/* Form Kode Fitur dijaga ringkas tanpa scroll internal pada modal. */
+.features-form-dialog .modal-body {
+  overflow: visible;
+}
+
+/* Tombol reset filter memakai garis luar orange untuk membedakannya dari aksi utama. */
+.features-reset-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px;
+  color: #b45309;
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  background-color: #fff;
+  font-weight: 500;
+}
+
+.features-reset-button:hover,
+.features-reset-button:focus-visible {
+  color: #92400e;
+  border-color: #d97706;
+  background-color: #fff7ed;
+}
+
+.features-filter-fields .form-label {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+@media (max-height: 700px) {
+  .features-form-dialog .modal-header,
+  .features-form-dialog .modal-footer {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .features-form-dialog .modal-body {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .features-form-dialog .form-text {
+    margin-top: 2px;
+  }
+}
+
 /* Form modal Email Gateway dibuat ringkas dan tidak memakai scroll di dalam modal. */
 .email-gateway-modal .modal-body {
   overflow: visible;
