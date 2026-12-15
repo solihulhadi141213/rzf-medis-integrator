@@ -138,7 +138,7 @@ $accountLevelCsrf = accountLevelEscape(accountLevelCsrfToken());
                 </div>
                 <div class="modal-body">
                     <div id="account_level_delete_detail"><div class="text-center text-muted">Memuat pratinjau...</div></div>
-                    <p class="mt-3 mb-0">Data yang sudah Dihapus Tidak Bisa Dikembalikan Lagi. Apakah Anda Yakin Akan Menghapus Data Ini?</p>
+                    <div class="alert alert-warning mt-3 mb-0" role="alert">Data yang sudah Dihapus Tidak Bisa Dikembalikan Lagi. Apakah Anda Yakin Akan Menghapus Data Ini?</div>
                     <div class="alert alert-danger d-none mt-3 mb-0" id="account_level_delete_error" role="alert"></div>
                 </div>
                 <div class="modal-footer">

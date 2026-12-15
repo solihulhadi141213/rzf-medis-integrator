@@ -54,9 +54,9 @@ Saat ini aplikasi telah memiliki fitur berikut.
 
 - Login User: melakukan autentikasi akun dan menghasilkan token untuk akses API.
 - JWT/Token Authentication: validasi token API pada setiap request yang memerlukan hak akses.
-- Account Management: pembuatan, pembaruan, dan pengelolaan data akun pengguna.
+- Account Management: halaman `index.php?Page=Account` menyediakan filter, paging, tambah, detail, edit, pengelolaan izin langsung pada `account_permission`, dan hapus akun; daftar ditampilkan berdasarkan ID terbaru. Detail akun menampilkan semua `service_feature` berdasarkan kategori dan checklist status izin akun. Saat akun dibuat, fitur dari `account_level_reference` level terpilih disalin ke `account_permission`. Aksi memeriksa izin pada `DB/service_feature.json`, upload foto memakai dropzone, dan akun sendiri tidak dapat dihapus.
 - Permission Management: pengaturan hak akses fitur berdasarkan akun.
-- Account Level: pengelolaan level akses melalui filter, paging, detail, tambah, edit, dan hapus; setiap aksi memeriksa permission terkait. Hak fitur dipilih berdasarkan kategori dan disimpan pada `account_level_reference`; pengeditan menyelaraskan referensi yang ditambah atau dihapus. Pengurutan awal menggunakan ID terbaru, dan penghapusan level sendiri dilarang. Dialog konfirmasi hapus menggunakan ukuran ringkas dengan tombol aksi yang seragam.
+- Account Level: pengelolaan level akses melalui filter, paging, detail, tambah, edit, dan hapus; setiap aksi memeriksa permission terkait. Hak fitur dipilih berdasarkan kategori dan disimpan pada `account_level_reference`; pengeditan menyelaraskan referensi yang ditambah atau dihapus. Pengurutan awal menggunakan ID terbaru, dan penghapusan level sendiri dilarang. Dialog konfirmasi hapus menggunakan ukuran ringkas, tombol aksi seragam, dan peringatan `alert-warning`.
 - Logout: mengakhiri sesi dan menonaktifkan token jika diperlukan.
 ![Authentication & Credential Lifecycle Workflow](Storage\Documentation\workflow-credential.svg)
 
@@ -76,7 +76,8 @@ Menangani data master referensi yang sering digunakan dalam sistem kesehatan, se
 - Body Site Reference: menampilkan daftar referensi lokasi tubuh (`body_site`).
 - ICD Reference: menampilkan daftar referensi ICD (`icd`).
 - Allergen Reference: mengelola referensi alergen serta mengimpor data Excel dengan status dan keterangan untuk setiap baris.
-- Region Reference: menampilkan daftar provinsi, kabupaten/kota, kecamatan, dan desa.
+- Region Reference: halaman `index.php?Page=Wilayah` mengelola referensi provinsi, kabupaten/kota, kecamatan, dan desa secara bertingkat. Navigasi tab hanya maju sesuai induk yang dipilih, nama wilayah diurutkan A-Z, tabel mendukung paging, pencarian global mencari nama maupun kode BPS, serta detail/edit/hapus tersedia sesuai izin per tingkat. Hapus induk mengikuti relasi cascade sampai tingkat desa.
+- Wilayah dapat diekspor dari data desa/kelurahan ke Excel dan diimpor melalui template Excel berkolom No, Provinsi, BPS Provinsi, Kabupaten, BPS Kabupaten, Kecamatan, BPS Kecamatan, Desa, dan BPS Desa. Import memproses setiap baris, menampilkan status berhasil/gagal beserta penyebab kegagalan, dan aman diulang untuk data yang sudah sama.
 - Referensi ini mendukung pencarian, penyaringan, paging, dan pengurutan.
 
 ## General Settings

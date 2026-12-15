@@ -34,6 +34,8 @@
         // Sistem
         'Features'     => '_Page/Features/Features.js',
         'AccountLevel' => '_Page/AccountLevel/AccountLevel.js',
+        'Account'      => '_Page/Account/Account.js',
+        'Wilayah'      => '_Page/Wilayah/Wilayah.js',
     ];
 
     if (isset($pages[$activePage]) && is_file(__DIR__ . '/../' . $pages[$activePage])) {

@@ -28,6 +28,8 @@
         // Sistem
         'Features'     => '_Page/Features/ModalFeatures.php',
         'AccountLevel' => '_Page/AccountLevel/ModalAccountLevel.php',
+        'Account'      => '_Page/Account/ModalAccount.php',
+        'Wilayah'      => '_Page/Wilayah/ModalWilayah.php',
     ];
 
     foreach ($globalModals as $modalPath) {
