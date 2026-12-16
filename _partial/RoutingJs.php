@@ -17,12 +17,18 @@
         echo $scriptTag('_Page/Dashboard/Dashboard.js');
     }
 
+    // Select2 (diperlukan oleh halaman Procedure).
+    if ($activePage === 'Procedure') {
+        echo $scriptTag('node_modules/select2/dist/js/select2.min.js');
+    }
+
     // Daftar halaman dan lokasi file JavaScript-nya.
     $pages = [
         'Profile'  => '_Page/Profile/Profile.js',
         'Setting'  => '_Page/Setting/Setting.js',
         'Allergen' => '_Page/Allergen/Allergen.js',
         'BodySite' => '_Page/BodySite/BodySite.js',
+        'Procedure' => '_Page/Procedure/Procedure.js',
         'icd'      => '_Page/Icd/Icd.js',
         'Supplier' => '_Page/Supplier/Supplier.js',
 

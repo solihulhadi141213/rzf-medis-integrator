@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 15, 2026 at 09:25 PM
+-- Generation Time: Dec 16, 2026 at 07:10 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -448,11 +448,19 @@ CREATE TABLE IF NOT EXISTS `episode_of_care` (
 
 DROP TABLE IF EXISTS `episode_of_care_reference`;
 CREATE TABLE IF NOT EXISTS `episode_of_care_reference` (
-  `episodeOfCareReferenceId` int UNSIGNED NOT NULL AUTO_INCREMENT,
-  `episodeOfCareTypeCode` varchar(50) NOT NULL,
-  `episodeOfCareTypeDisplay` varchar(255) NOT NULL,
-  `episodeOfCareTypeSystem` varchar(255) NOT NULL,
-  PRIMARY KEY (`episodeOfCareReferenceId`)
+  `EpisodeOfCareReferenceId` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `EpisodeOfCareReferenseCategory` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Kategori Episode Perawatan',
+  `EpisodeOfCareReferenseName` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama lokal episode perawatan',
+  `EpisodeOfCareReferenseDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Display Episode Perawatan Berdasarkan Referensi',
+  `EpisodeOfCareReferenseCode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Kode Episode Perawatan',
+  `EpisodeOfCareTypeSystem` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Sistem Referensi Episode Perawatan',
+  `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'accountId Pembuat',
+  `CreateAt` datetime NOT NULL COMMENT 'Tanggal dan Waktu Dibuat',
+  `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'accountId Updater',
+  `UpdateAt` datetime DEFAULT NULL COMMENT 'Tanggal dan Waktu Update Terakhir',
+  PRIMARY KEY (`EpisodeOfCareReferenceId`),
+  KEY `episode_to_creator` (`CreateBy`),
+  KEY `episode_to_updater` (`UpdateBy`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Referenci Episode Of Care';
 
 -- --------------------------------------------------------
@@ -465,25 +473,25 @@ DROP TABLE IF EXISTS `general_consent`;
 CREATE TABLE IF NOT EXISTS `general_consent` (
   `id_general_consent` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `id_consent` varchar(255) NOT NULL COMMENT 'SATUSEHAT',
-  `id_kunjungan` int UNSIGNED NOT NULL,
-  `id_pasien` int UNSIGNED NOT NULL,
+  `encounterId` int UNSIGNED NOT NULL COMMENT 'ID Kunjungan',
+  `patientId` int UNSIGNED NOT NULL COMMENT 'ID Pasien',
   `metode_consent` enum('Manual','Digital') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Manual (Cetak), Digital (Signature)',
   `petugas_edukasi_id` int UNSIGNED DEFAULT NULL COMMENT 'ID Akses Petugas',
   `petugas_edukasi_nama` varchar(255) NOT NULL COMMENT 'Nama Petugas (text)',
   `petugas_edukasi_nik` varchar(255) DEFAULT NULL COMMENT 'Dari tabel akses',
-  `petugas_edukasi_ttd` longtext COMMENT 'bas64',
-  `penandatangan_tipe` enum('Pasien','Keluarga','Penanggung Jawab') NOT NULL,
-  `penandatangan_nama` varchar(255) NOT NULL,
+  `petugas_edukasi_ttd` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'bas64-tanda tangan petugas',
+  `penandatangan_tipe` enum('Pasien','Keluarga','Penanggung Jawab') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Pihak yang menandatangani',
+  `penandatangan_nama` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama orang yang menandatangani',
   `penandatangan_nik` varchar(255) DEFAULT NULL COMMENT 'Jika pasien maka dari tabel ''Pasien''',
-  `penandatangan_ttd` longtext,
-  `policy_rule` enum('opt-in','opt-out') NOT NULL,
-  `pernyataan_pasien` json NOT NULL,
-  `status` tinyint(1) NOT NULL,
-  `datetime_create` datetime NOT NULL,
-  `datetime_update` datetime NOT NULL,
+  `penandatangan_ttd` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'Baseg4 tanda tangan pihak pasien',
+  `policy_rule` enum('opt-in','opt-out') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'opt-out:Pasien dianggap MENYETUJUI secara default, kecuali pasien menolak.| opt-in:Pasien dianggap BELUM menyetujui sampai pasien memberikan persetujuan secara eksplisit.',
+  `pernyataan_pasien` json NOT NULL COMMENT '[\r\n    "Saya menyetujui untuk mendapatkan pelayanan kesehatan di rumah sakit.",\r\n    "Saya bersedia memberikan informasi kesehatan yang benar dan lengkap.",\r\n    "Saya memahami hak dan kewajiban sebagai pasien selama mendapatkan pelayanan kesehatan.",\r\n    "Saya memberikan persetujuan penggunaan data medis untuk kepentingan pelayanan kesehatan sesuai ketentuan yang berlaku.",\r\n    "Saya memahami bahwa persetujuan tindakan medis tertentu akan dimintakan secara terpisah."\r\n]',
+  `status` tinyint(1) NOT NULL COMMENT '1:Active|0:Inactive',
+  `datetime_create` datetime NOT NULL COMMENT 'Tanggal dan waktu dibuat',
+  `datetime_update` datetime NOT NULL COMMENT 'Tanggal dan waktu diupdate',
   PRIMARY KEY (`id_general_consent`),
-  KEY `id_kunjungan` (`id_kunjungan`),
-  KEY `id_pasien` (`id_pasien`),
+  KEY `id_kunjungan` (`encounterId`),
+  KEY `id_pasien` (`patientId`),
   KEY `petugas_edukasi_id` (`petugas_edukasi_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Pernyataan Pasien';
 
@@ -1407,6 +1415,13 @@ ALTER TABLE `episode_of_care`
   ADD CONSTRAINT `eoc_to_encounter` FOREIGN KEY (`encounterId`) REFERENCES `encounter` (`encounterId`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `eoc_to_medical_personel` FOREIGN KEY (`medicalPersonelId`) REFERENCES `medical_personel` (`medicalPersonelId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `eoc_to_patient` FOREIGN KEY (`patientId`) REFERENCES `patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `episode_of_care_reference`
+--
+ALTER TABLE `episode_of_care_reference`
+  ADD CONSTRAINT `episode_to_creator` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `episode_to_updater` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
 
 --
 -- Constraints for table `inpatient_bed`

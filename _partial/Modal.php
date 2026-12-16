@@ -15,10 +15,13 @@
         ''               => '_Page/Dashboard/ModalDashboard.php',
         'Profile'        => '_Page/Profile/ModalProfile.php',
         'Setting'        => '_Page/Setting/ModalSetting.php',
-        'Allergen'       => '_Page/Allergen/ModalAllergen.php',
-        'BodySite'       => '_Page/BodySite/ModalBodySite.php',
-        'icd'            => '_Page/Icd/ModalIcd.php',
-        'Supplier'       => '_Page/AllerSuppliergen/ModalSupplier.php',
+
+        // Referensi
+        'Allergen'  => '_Page/Allergen/ModalAllergen.php',
+        'BodySite'  => '_Page/BodySite/ModalBodySite.php',
+        'icd'       => '_Page/Icd/ModalIcd.php',
+        'Procedure' => '_Page/Procedure/ModalProcedure.php',
+        'Supplier'  => '_Page/AllerSuppliergen/ModalSupplier.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/ModalSettingGeneral.php',

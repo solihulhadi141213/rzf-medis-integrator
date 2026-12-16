@@ -76,6 +76,7 @@ Menangani data master referensi yang sering digunakan dalam sistem kesehatan, se
 - Body Site Reference: mengelola data referensi lokasi tubuh (`body_site`) melalui halaman `index.php?Page=BodySite` dengan filter, paging, tambah, detail, edit, hapus, ekspor, dan impor. Setiap aksi memeriksa izin terkait (`List Body Site`, `Create Body Site`, `Update Body Site`, `Delete Body Site`). Data diurutkan berdasarkan ID terbaru ke terlama. Kode body site divalidasi agar tidak duplikat. Ekspor dihasilkan ke file Excel (.xlsx) melalui PHPOffice PhpSpreadsheet. Impor menerima file Excel (.xlsx/.xls) melalui dropzone, menyimpan data baris per baris, dan menampilkan notifikasi hasil per baris dengan keterangannya.
 - ICD Reference: halaman `index.php?Page=icd` mengelola referensi ICD (`icd`) dengan filter, paging, detail, tambah, edit, dan hapus sesuai izin `List ICD`, `Create ICD`, `Update ICD`, dan `Delete ICD`. Urutan awal berdasarkan `id_icd` terbaru ke terlama dan kode ICD harus unik. Deskripsi panjang dan pendek ditampilkan maksimal 30 karakter pada tabel dengan teks lengkap pada atribut judul. Data dapat diekspor ke Excel serta diimpor dari template `_Page/Icd/TemplateIcd.xlsx`; impor memproses setiap baris, melaporkan hasil dan penyebab kegagalan, serta membatasi ukuran file hingga 2 MB.
 - Allergen Reference: mengelola referensi alergen serta mengimpor data Excel dengan status dan keterangan untuk setiap baris.
+- Procedure Reference: mengelola referensi tindakan medis (`procedure_reference`) melalui halaman `index.php?Page=Procedure` dengan filter, paging, tambah, detail, edit, hapus, dan ekspor ke Excel. Setiap aksi memeriksa izin terkait (`List Procedure Reference`, `Create Procedure Reference`, `Update Procedure Reference`, `Delete Procedure Reference`). Data diurutkan berdasarkan `procedureReferenceId` terbaru ke terlama. Kode tindakan (`procedureCode`) divalidasi agar tidak duplikat. Tabel menampilkan Kategori, Nama Tindakan, Body Site, ICD9, Status, dan opsi Detail/Edit/Hapus. Form tambah/edit menggunakan Select2 dengan pencarian dan infinite scroll untuk Kategori Tindakan, Body Site, dan ICD9. Kolom teks dibatasi maksimal 30 karakter pada tabel dengan teks lengkap pada atribut `title`. Ekspor data dihasilkan ke file Excel (`.xlsx`) melalui PhpSpreadsheet.
 - Region Reference: halaman `index.php?Page=Wilayah` mengelola referensi provinsi, kabupaten/kota, kecamatan, dan desa secara bertingkat. Navigasi tab hanya maju sesuai induk yang dipilih, nama wilayah diurutkan A-Z, tabel mendukung paging, pencarian global mencari nama maupun kode BPS, serta detail/edit/hapus tersedia sesuai izin per tingkat. Hapus induk mengikuti relasi cascade sampai tingkat desa.
 - Wilayah dapat diekspor dari data desa/kelurahan ke Excel dan diimpor melalui template Excel berkolom No, Provinsi, BPS Provinsi, Kabupaten, BPS Kabupaten, Kecamatan, BPS Kecamatan, Desa, dan BPS Desa. Import memproses setiap baris, menampilkan status berhasil/gagal beserta penyebab kegagalan, dan aman diulang untuk data yang sudah sama.
 - Referensi ini mendukung pencarian, penyaringan, paging, dan pengurutan.
@@ -181,6 +182,11 @@ Beberapa endpoint API yang tersedia di folder `_API`:
 - `_API/Reference/BodySite/CreateBodySite.php`: menambahkan body site baru dengan validasi nama unik.
 - `_API/Reference/BodySite/UpdateBodySite.php`: memperbarui body site berdasarkan `id_body_site` dengan validasi nama unik.
 - `_API/Reference/BodySite/DeleteBodySite.php`: menghapus body site berdasarkan `id_body_site`.
+- `_API/Reference/Procedure/ProcedureReference.php`: menampilkan daftar referensi tindakan dengan paginasi, sorting, dan pencarian.
+- `_API/Reference/Procedure/CreateProcedureReference.php`: menambahkan referensi tindakan baru dengan validasi kode unik.
+- `_API/Reference/Procedure/UpdateProcedureReference.php`: memperbarui referensi tindakan berdasarkan `procedureReferenceId` dengan validasi kode unik.
+- `_API/Reference/Procedure/DeleteProcedureReference.php`: menghapus referensi tindakan berdasarkan `procedureReferenceId`.
+- `_API/Reference/Procedure/ProsesExport.php`: Mengekspor data referensi tindakan ke file Excel (`.xlsx`) menggunakan PhpSpreadsheet.
 - `_API/Reference/ICD/icd.php`: referensi ICD.
 - `_API/Reference/ICD/CreateIcd.php`: menambahkan data ICD baru dengan validasi kode unik.
 - `_API/Reference/ICD/UpdateIcd.php`: memperbarui data ICD berdasarkan `id_icd` dengan validasi kode unik.
@@ -515,6 +521,70 @@ PUT    /_API/ApiKey/UpdateApiKey.php
 
 DELETE /_API/ApiKey/DeleteApiKey.php
 ```
+
+## Procedure
+
+```http
+POST   /_API/Reference/Procedure/CreateProcedureReference.php
+PUT    /_API/Reference/Procedure/UpdateProcedureReference.php?procedureReferenceId=<id>
+DELETE /_API/Reference/Procedure/DeleteProcedureReference.php?procedureReferenceId=<id>
+GET    /_API/Reference/Procedure/ProcedureReference.php?limit=10&page=1&order_by=procedureReferenceId&short_by=DESC
+```
+
+### Ekspor Data (di halaman Procedure)
+
+```http
+GET    _Page/Procedure/ProsesExport.php?OrderBy=<field>&ShortBy=<ASC|DESC>&keyword_by=<field>&keyword=<text>
+```
+Dari halaman UI: klik dropdown **Export/Import** → **Export**.  
+Semua baris data diekspor ke file Excel `.xlsx` tanpa limit. Kolom yang ditampilkan mencakup No, Kategori Pemeriksaan, Kode Kategori, Display Kategori, Sistem Referensi Kategori, Nama Pemeriksaan, Kode Pemeriksaan, Display Pemeriksaan, Sistem Referensi Pemeriksaan, Nama Body Site, Kode Body Site, Display Body Site, Sistem Referensi Body Site, Kode ICD9, Deskripsi ICD9.
+
+### Import Data (di halaman Procedure)
+
+```http
+POST   _Page/Procedure/ProsesImport.php
+```
+Dari halaman UI: klik dropdown **Export/Import** → **Import**.  
+- Menampilkan modal dengan petunjuk penggunaan dan template file Excel.
+- Format file: `.xlsx` atau `.xls`.
+- Drag & drop atau klik untuk memilih file.
+- Validasi mandatory, duplikat kode, batas karakter per kolom.
+- Jika `bodySiteCode` baru ditemukan, sistem akan auto-insert ke tabel `body_site`.
+- Menampilkan tabel hasil proses import per baris (Berhasil/Gagal) dengan notifikasi scroll.
+
+Header yang dibutuhkan (untuk API Export/Import Server-side):
+- `token`: API token yang valid dan belum kedaluwarsa.
+- `account_token`: Sesi token akun yang valid dan belum kedaluwarsa.
+```
+
+Header yang dibutuhkan:
+- `token`: API token yang valid dan belum kedaluwarsa.
+- `account_token`: Sesi token akun yang valid dan belum kedaluwarsa.
+
+Body untuk `CreateProcedureReference.php` (JSON):
+- `procedureCategoryName` (wajib): Kategori tindakan.
+- `procedureCategoryCode`: Kode kategori.
+- `procedureCategoryDipsplay`: Display kategori.
+- `procedureCategorySystem`: Sistem referensi kategori.
+- `procedureName` (wajib): Nama tindakan.
+- `procedureCode`: Kode tindakan (harus unik).
+- `procedureDisplay`: Display tindakan.
+- `procedureSystem`: Sistem referensi tindakan.
+- `bodySiteName` (wajib): Nama body site.
+- `bodySiteCode`: Kode body site.
+- `bodySiteDisplay`: Display body site.
+- `bodySiteSystem`: Sistem referensi body site.
+- `icd9Code`: Kode ICD9.
+- `icd9Description`: Deskripsi ICD9.
+- `status`: 1 untuk Active, 0 untuk Inactive.
+
+Body untuk `UpdateProcedureReference.php` (JSON, minimal satu field):
+- Sama dengan field create di atas.
+
+Query parameter untuk `UpdateProcedureReference.php` dan `DeleteProcedureReference.php`:
+- `procedureReferenceId`: ID referensi tindakan yang akan diubah atau dihapus.
+
+--- 
 
 ## BodySite
 

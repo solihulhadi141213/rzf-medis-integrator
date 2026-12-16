@@ -70,6 +70,10 @@
     <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css" />
 
+    <!-- Select2 -->
+    <link rel="stylesheet" href="node_modules/select2/dist/css/select2.min.css" />
+    <link rel="stylesheet" href="node_modules/select2-bootstrap-5-theme/dist/select2-bootstrap-5-theme.min.css" />
+
     <!-- Style aplikasi -->
-    <link rel="stylesheet" href="assets/css/main.css?v=18" />
+    <link rel="stylesheet" href="assets/css/main.css?v=19" />
 </head>
