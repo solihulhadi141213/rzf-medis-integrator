@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 16, 2026 at 07:10 PM
+-- Generation Time: Dec 16, 2026 at 07:16 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -449,11 +449,11 @@ CREATE TABLE IF NOT EXISTS `episode_of_care` (
 DROP TABLE IF EXISTS `episode_of_care_reference`;
 CREATE TABLE IF NOT EXISTS `episode_of_care_reference` (
   `EpisodeOfCareReferenceId` int UNSIGNED NOT NULL AUTO_INCREMENT,
-  `EpisodeOfCareReferenseCategory` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Kategori Episode Perawatan',
-  `EpisodeOfCareReferenseName` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama lokal episode perawatan',
-  `EpisodeOfCareReferenseDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Display Episode Perawatan Berdasarkan Referensi',
-  `EpisodeOfCareReferenseCode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Kode Episode Perawatan',
-  `EpisodeOfCareTypeSystem` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Sistem Referensi Episode Perawatan',
+  `EpisodeOfCareReferenceCategory` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Kategori Episode Perawatan',
+  `EpisodeOfCareReferenceName` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama lokal episode perawatan',
+  `EpisodeOfCareReferenceDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Display Episode Perawatan Berdasarkan Referensi',
+  `EpisodeOfCareReferenceCode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Kode Episode Perawatan',
+  `EpisodeOfCareReferenceSystem` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Sistem Referensi Episode Perawatan',
   `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'accountId Pembuat',
   `CreateAt` datetime NOT NULL COMMENT 'Tanggal dan Waktu Dibuat',
   `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'accountId Updater',

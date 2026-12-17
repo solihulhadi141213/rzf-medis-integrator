@@ -1421,6 +1421,66 @@ textarea:focus-visible {
   display: none;
 }
 
+/* ---------- Referensi Episode Perawatan ---------- */
+.episode-of-care-card .app-card-header,
+.episode-of-care-card .app-card-footer {
+  border: 0 !important;
+}
+
+#tabel_episode_of_care {
+  transition: filter 200ms ease, opacity 150ms ease;
+}
+
+.dropzone-episode-of-care {
+  min-height: 132px;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px dashed #b8c6d8;
+  border-radius: 10px;
+  background: #f8fbfe;
+  color: var(--login-primary);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dropzone-episode-of-care:hover,
+.dropzone-episode-of-care.drag-over,
+.dropzone-episode-of-care:focus-visible {
+  background: #edf5fb;
+  border-color: var(--login-primary);
+}
+
+.dropzone-episode-of-care:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(26, 114, 176, 0.25);
+}
+
+.dropzone-episode-of-care i {
+  font-size: 2rem;
+}
+
+.dropzone-episode-of-care .dropzone-text {
+  font-weight: 500;
+}
+
+.episode-of-care-import-results {
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  padding: 0.75rem;
+  background: #f8f9fa;
+}
+
+.episode-of-care-import-results:empty {
+  display: none;
+}
+
 /* ---------- Referensi Wilayah ---------- */
 .wilayah-tabs .nav-link {
   color: var(--text-muted);

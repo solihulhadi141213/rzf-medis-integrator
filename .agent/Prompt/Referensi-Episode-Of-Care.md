@@ -41,6 +41,7 @@ Jika menemukan perubahan pada beberap file ini maka baca ulang dan pelajari.
 - Membuat Script PHP untuk : 
   - Menampilkan baris tabel data.
   - Proses submit tambah, edit dan delete data.
+  - Data Referensi `EpisodeOfCareReferenceCategory` untuk select2.
   - Proses Export data ke excel menggunakan pustakan PHPOffice.
   - Proses Import data ke excel menggunakan pustakan PHPOffice.
 
@@ -52,70 +53,42 @@ Jika menemukan perubahan pada beberap file ini maka baca ulang dan pelajari.
 - Tidak perlu ada garis pemisah antara header, body dan footer Card data tabel.
 
 **Validasi**
-- Lakukan Validasi pada saat tambah atau edit data `episodeOfCareTypeCode` tidak boleh duplikat.
-- Lakukan validasi pada saat tambah atau edit untuk atribut `episodeOfCareTypeSystem` harus berbentuk URL yang valid 
+- Lakukan Validasi pada saat tambah atau edit data `EpisodeOfCareReferenseCode` tidak boleh duplikat.
+- Lakukan validasi pada saat tambah atau edit untuk atribut `EpisodeOfCareTypeSystem` harus berbentuk URL yang valid 
   
 ## Tabel Data 
 - Secara default, urutkan data berdasarkan ID primary key secara descanding. 
 - Sehingga data yang ditampilkan secara default dari data terbaru ke data yang paling lama.
 - Berikut ini kolom yang ditampilkan :
-  - No       : Nomor Urut Data
-  - Kategori : Menampilkan `procedureCategoryName`
-  - Tindakan : Menampilkan `procedureName`
-  - Body Site: Menampilkan `bodySiteName`
-  - ICD9     : Menampilkan `icd9Description`
-  - Status   : Menampilkan `status` Inactiver | Active
-  - Opsi     : Menampilkan Dropdown Detail, Edit, Hapus
-- Batasi jumlah karakter yang ditampilkan maksimal 30 karakter untuk kolom `procedureCategoryName`, `procedureName`, `bodySiteName` dan `icd9Description`.
-- Tampilkan karakter lengkap dalam atribut title.
+  - No      : Nomor Urut Data
+  - Kategori: `EpisodeOfCareReferenceCategory`
+  - Nama    : `EpisodeOfCareReferenceName`
+  - Display : `EpisodeOfCareReferenceDisplay`
+  - Kode    : `EpisodeOfCareReferenceCode`
+  - Opsi    : Menampilkan Dropdown Detail, Edit, Hapus
 
 ## Tambah Data
-Form tambah data terdiri dari beberapa segment.
-- Form kategori Tindakan, Terdiri dari :
-  - Kategori Tindakan        : Seletc2 
-    - Menampilkan 10 data terbaru dari tabel `procedure_reference`, 
-    - Infinite Scroll
-    - Pencarian
-    - Bisa Input Manual
-    - Jika memilih dari database maka form selanjutnya terisi otomatis.
-  - Kode Kategori            : Input text
-  - Display Kategori         : Input text
-  - Sistem Referensi Kategori: Input text
-- Form Tindakan, Terdiri dari :
-  - Nama Tindakan            : Input text
-  - Kode Tindakan            : Input text
-  - Display Tindakan         : Input text
-  - Sistem Referensi Tindakan: Input text
-- Lokasi Tubuh/Body Site, terdiri dari :
-  - Nama Body Site            : Seletc2
-    - Menampilkan 10 data terbaru dari tabel `body_site`
-    - Infinite Scroll
-    - Pencarian
-    - Tidak Bisa Input Manual
-    - Setelah memillih dari database maka form selanjutnya terisi otomatis.
-  - Kode Body Site            : Input text (Readonly)
-  - Display Body Site         : Input text (Readonly)
-  - Sistem Referensi Body Site: Input text (Readonly)
-- ICD9, terdiri dari :
-  - Deskripsi ICD9: Seletc2
-    - Menampilkan 10 data terbaru dari tabel `icd` dengan filter ICD=ICD9
-    - Infinite Scroll
-    - Pencarian
-    - Tidak Bisa Input Manual
-    - Setelah memillih dari database maka form selanjutnya terisi otomatis.
-  - Kode ICD9     : Input text (Readonly)
-
+Form tambah data terdiri :
+- Kategori Episode Perawatan: `EpisodeOfCareReferenceCategory` (Select2)
+  - Theme bootstrap5, 
+  - pagging, 
+  - infinity Scroll, 
+  - Tags true, 
+  - Manual Entry
+- Nama Episode Perawatan    : `EpisodeOfCareReferenceName` (Input Text)
+- Display Episode Perawatan : `EpisodeOfCareReferenceDisplay` (Input Text)
+- Kode Episode Perawatan    : `EpisodeOfCareReferenceCode` (Input Text)
+- Sistem Referensi          : `EpisodeOfCareReferenceSystem` (Input URL)
 ## Edit Data
 - Form Edit tidak jauh berbeda dengan form tambah.
-- Tetap menggunakan select2 untuk mempermudah perubahan.
-- Untuk form kategori tindakan, Nama Tindakan, Body Site dan ICD9 otomatis terisi sesuai data yang dipilig.
+- Tetap menggunakan select2 pada "kategori Episode Perawatan" untuk mempermudah perubahan.
 
 ## Detail Data
 - Menampilkan modal detail
-- Menampilkan informasi tindakan berdasarkan database
+- Menampilkan informasi Referensi episode perawatan berdasarkan database
 
 ## Hapus Data
-- Modal hapus data menampilkan detail informasi Referensi Tindakan
+- Modal hapus data menampilkan detail informasi Referensi episode perawatan.
 - Dibawahnya kemudian terdapat redaksi konfirmasi hapus "Data yang sudah dihapus tidak dapat dikembalikan lagi. Apakah anda yakun akan menghapus data ini"
 - Redaksi konfirmasi hapus dibungkus oleh alert-warning.
 
@@ -123,55 +96,34 @@ Form tambah data terdiri dari beberapa segment.
 Jika ada yang tidak jelas, atau ada yang perlu dikonfirmasi silahkan ajukan pertanyaan!
 
 **Export/Import :**
-- Ubah tombol export menjadi Export/Import.
+- Terdapat tombol  Export/Import disebelah kiri filter.
 - Ketika di click akan menampilkan dropdown yang terdiri dari Export dan Import.
 
 **Export :**
 - Pada Tombol Export, informasi total baris data dalam bentuk text bold biasa (Bukan Form) dan menampilkan jumlah baris data dari tabel `procedure_reference`.
-- Saat ini masih belum terisi atau menampilkan jumlah yang benar.
-- File hasil export berformat excel.
+- File hasil export berformat excel menggunakan pustaka PHPoffice.
 - Semua baris data di export (tidak perlu dibatasi).
 - Data/kolom yang ditampilkan :
-  - No                          : Nomor Urut Data
-  - Kategori Pemeriksaan        : `procedureCategoryName`
-  - Kode Kategori               : `procedureCategoryCode`
-  - Display Kategori            : `procedureCategoryDipsplay`
-  - Sistem Referensi Kategori   : `procedureCategorySystem`
-  - Nama Pemeriksaan            : `procedureName`
-  - Kode Pemeriksaan            : `procedureCode`
-  - Display Pemeriksaan         : `procedureDisplay`
-  - Sistem Referensi Pemeriksaan: `procedureSystem`
-  - Nama Body Site              : `bodySiteName`
-  - Kode Body Site              : `bodySiteCode`
-  - Display Body Site           : `bodySiteDisplay`
-  - Sistem Referensi Bodysite   : `bodySiteSystem`
-  - Kode ICD9                   : `icd9Code`
-  - Deskripsi ICD9              : `icd9Description`
+    - No                          : Nomor Urut Data
+    - Nama Episode Perawatan    : `EpisodeOfCareReferenceName`
+    - Display Episode Perawatan : `EpisodeOfCareReferenceDisplay`
+    - Kode Episode Perawatan    : `EpisodeOfCareReferenceCode`
+    - Sistem Referensi          : `EpisodeOfCareReferenceSystem`
 
 **Import :**
 - pada saat user click tombol import, maka sistem akan menampilkn form modal import.
-- Pada modal import akan menampilkan text petunjuk cara import berikut dengan link template file excel `_Page\Procedure\TemplateProcedure.xlsx`.
+- Pada modal import akan menampilkan text petunjuk cara import 
+- Sertakan link template file excel `_Page\EpisodeOfCare\TemplateEpisodeOfCare.xlxs`.
 - Form input type file import dalam bentuk DropZone (Lihat Contohnya di `_Page\Allergen\ModalAllergen.php`).
 - File Template berisikan tabel siap diisi yang menampilkan kolom :
-  - No                          : Nomor Urut Data
-  - Kategori Pemeriksaan        : `procedureCategoryName`
-  - Kode Kategori               : `procedureCategoryCode`
-  - Display Kategori            : `procedureCategoryDipsplay`
-  - Sistem Referensi Kategori   : `procedureCategorySystem`
-  - Nama Pemeriksaan            : `procedureName`
-  - Kode Pemeriksaan            : `procedureCode`
-  - Display Pemeriksaan         : `procedureDisplay`
-  - Sistem Referensi Pemeriksaan: `procedureSystem`
-  - Nama Body Site              : `bodySiteName`
-  - Kode Body Site              : `bodySiteCode`
-  - Display Body Site           : `bodySiteDisplay`
-  - Sistem Referensi Bodysite   : `bodySiteSystem`
-  - Kode ICD9                   : `icd9Code`
-  - Deskripsi ICD9              : `icd9Description`
+    - No                          : Nomor Urut Data
+    - Nama Episode Perawatan    : `EpisodeOfCareReferenceName`
+    - Display Episode Perawatan : `EpisodeOfCareReferenceDisplay`
+    - Kode Episode Perawatan    : `EpisodeOfCareReferenceCode`
+    - Sistem Referensi          : `EpisodeOfCareReferenceSystem`
 - Proses Import meliputi :
   - Lakukan Validasi Mandatory pada setiap baris data yang akan diinput.
-  - Lakukan validasi `procedureCode` tidak boleh duplikat pada setiap baris data yang akan diinput.
+  - Lakukan validasi `EpisodeOfCareReferenceCode` tidak boleh duplikat pada setiap baris data yang akan diinput.
   - Lakukan validasi jumlah karakter pada masing-masing kolom setiap barisnya sesuai struktur tabel.
-  - Apabila terdapat `bodySiteCode` baru yang tidak terdaftar pada tabel `body_site` maka sistem akan melakukan insert pada tabel tersebut.
   - Tampilkan tabel hasil proses import, beri keterangan apakah data berhasil atau tidak.
   - Tabel notifikasi proses import tersebut dibungkus komponen scroll.

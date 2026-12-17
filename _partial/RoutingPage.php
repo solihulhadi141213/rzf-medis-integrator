@@ -9,6 +9,7 @@
         'Allergen'  => '_Page/Allergen/Allergen.php',
         'BodySite'  => '_Page/BodySite/BodySite.php',
         'Procedure' => '_Page/Procedure/Procedure.php',
+        'EpisodeOfCare' => '_Page/EpisodeOfCare/EpisodeOfCare.php',
         'icd'       => '_Page/Icd/Icd.php',
         'Supplier'  => '_Page/Supplier/Supplier.php',
 

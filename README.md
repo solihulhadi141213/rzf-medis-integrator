@@ -77,6 +77,7 @@ Menangani data master referensi yang sering digunakan dalam sistem kesehatan, se
 - ICD Reference: halaman `index.php?Page=icd` mengelola referensi ICD (`icd`) dengan filter, paging, detail, tambah, edit, dan hapus sesuai izin `List ICD`, `Create ICD`, `Update ICD`, dan `Delete ICD`. Urutan awal berdasarkan `id_icd` terbaru ke terlama dan kode ICD harus unik. Deskripsi panjang dan pendek ditampilkan maksimal 30 karakter pada tabel dengan teks lengkap pada atribut judul. Data dapat diekspor ke Excel serta diimpor dari template `_Page/Icd/TemplateIcd.xlsx`; impor memproses setiap baris, melaporkan hasil dan penyebab kegagalan, serta membatasi ukuran file hingga 2 MB.
 - Allergen Reference: mengelola referensi alergen serta mengimpor data Excel dengan status dan keterangan untuk setiap baris.
 - Procedure Reference: mengelola referensi tindakan medis (`procedure_reference`) melalui halaman `index.php?Page=Procedure` dengan filter, paging, tambah, detail, edit, hapus, dan ekspor ke Excel. Setiap aksi memeriksa izin terkait (`List Procedure Reference`, `Create Procedure Reference`, `Update Procedure Reference`, `Delete Procedure Reference`). Data diurutkan berdasarkan `procedureReferenceId` terbaru ke terlama. Kode tindakan (`procedureCode`) divalidasi agar tidak duplikat. Tabel menampilkan Kategori, Nama Tindakan, Body Site, ICD9, Status, dan opsi Detail/Edit/Hapus. Form tambah/edit menggunakan Select2 dengan pencarian dan infinite scroll untuk Kategori Tindakan, Body Site, dan ICD9. Kolom teks dibatasi maksimal 30 karakter pada tabel dengan teks lengkap pada atribut `title`. Ekspor data dihasilkan ke file Excel (`.xlsx`) melalui PhpSpreadsheet.
+- Episode Of Care Reference: mengelola referensi episode perawatan (`episode_of_care_reference`) melalui halaman `index.php?Page=EpisodeOfCare` dengan filter, paging, tambah, detail, edit, hapus, ekspor, dan impor. Setiap aksi memeriksa izin terkait (`List Episode Of Care Reference`, `Create Episode Of Care Reference`, `Update Episode Of Care Reference`, `Delete Episode Of Care Reference`). Data ditampilkan berdasarkan ID terbaru ke terlama dengan kolom No, Kategori, Nama, Display, Kode, dan Opsi. Kategori memakai Select2 (tema bootstrap-5, paging/infinite scroll, pencarian, tags, dan input manual). Kode episode perawatan (`EpisodeOfCareReferenceCode`) divalidasi agar tidak duplikat dan sistem referensi (`EpisodeOfCareReferenceSystem`) harus berbentuk URL yang valid. Ekspor seluruh data ke Excel (`.xlsx`) melalui PhpSpreadsheet dengan kolom No, Nama Episode Perawatan, Display Episode Perawatan, Kode Episode Perawatan, dan Sistem Referensi. Impor menerima file Excel (`.xlsx`/`.xls`) melalui dropzone memakai template `_Page/EpisodeOfCare/TemplateEpisodeOfCare.xlsx` berkolom No, Kategori Episode Perawatan, Nama Episode Perawatan, Display Episode Perawatan, Kode Episode Perawatan, dan Sistem Referensi; validasi meliputi mandatory, duplikat kode antar baris maupun terhadap database, panjang kolom maksimal 255 karakter, dan URL sistem referensi, dengan hasil per baris ditampilkan dalam area scroll.
 - Region Reference: halaman `index.php?Page=Wilayah` mengelola referensi provinsi, kabupaten/kota, kecamatan, dan desa secara bertingkat. Navigasi tab hanya maju sesuai induk yang dipilih, nama wilayah diurutkan A-Z, tabel mendukung paging, pencarian global mencari nama maupun kode BPS, serta detail/edit/hapus tersedia sesuai izin per tingkat. Hapus induk mengikuti relasi cascade sampai tingkat desa.
 - Wilayah dapat diekspor dari data desa/kelurahan ke Excel dan diimpor melalui template Excel berkolom No, Provinsi, BPS Provinsi, Kabupaten, BPS Kabupaten, Kecamatan, BPS Kecamatan, Desa, dan BPS Desa. Import memproses setiap baris, menampilkan status berhasil/gagal beserta penyebab kegagalan, dan aman diulang untuk data yang sudah sama.
 - Referensi ini mendukung pencarian, penyaringan, paging, dan pengurutan.
@@ -585,6 +586,31 @@ Query parameter untuk `UpdateProcedureReference.php` dan `DeleteProcedureReferen
 - `procedureReferenceId`: ID referensi tindakan yang akan diubah atau dihapus.
 
 --- 
+
+## Episode Of Care Reference (Halaman)
+
+Halaman `index.php?Page=EpisodeOfCare` mengelola referensi episode perawatan (`episode_of_care_reference`).
+
+### Ekspor Data (di halaman Episode Perawatan)
+
+```http
+GET    _Page/EpisodeOfCare/ProsesExport.php
+```
+Dari halaman UI: klik dropdown **Export/Import** → **Export**. Semua baris data diekspor ke file Excel `.xlsx` tanpa limit dengan kolom No, Nama Episode Perawatan, Display Episode Perawatan, Kode Episode Perawatan, dan Sistem Referensi.
+
+### Import Data (di halaman Episode Perawatan)
+
+```http
+POST   _Page/EpisodeOfCare/ProsesImport.php
+```
+Dari halaman UI: klik dropdown **Export/Import** → **Import**.
+- Template file Excel: `_Page/EpisodeOfCare/TemplateEpisodeOfCare.xlsx`.
+- Format file: `.xlsx` atau `.xls`, maksimal 10 MB, dikirim lewat field `file_episode`.
+- Header kolom: No, Kategori Episode Perawatan, Nama Episode Perawatan, Display Episode Perawatan, Kode Episode Perawatan, Sistem Referensi.
+- Validasi: mandatory setiap kolom, duplikat `EpisodeOfCareReferenceCode` antar baris maupun terhadap database, panjang kolom maksimal 255 karakter, dan `EpisodeOfCareReferenceSystem` harus URL valid.
+- Hasil proses ditampilkan per baris (Berhasil/Gagal) beserta keterangan di area scroll.
+
+---
 
 ## BodySite
 

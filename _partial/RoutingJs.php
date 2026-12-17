@@ -17,8 +17,8 @@
         echo $scriptTag('_Page/Dashboard/Dashboard.js');
     }
 
-    // Select2 (diperlukan oleh halaman Procedure).
-    if ($activePage === 'Procedure') {
+    // Select2 (diperlukan oleh halaman Procedure dan EpisodeOfCare).
+    if ($activePage === 'Procedure' || $activePage === 'EpisodeOfCare') {
         echo $scriptTag('node_modules/select2/dist/js/select2.min.js');
     }
 
@@ -29,6 +29,7 @@
         'Allergen' => '_Page/Allergen/Allergen.js',
         'BodySite' => '_Page/BodySite/BodySite.js',
         'Procedure' => '_Page/Procedure/Procedure.js',
+        'EpisodeOfCare' => '_Page/EpisodeOfCare/EpisodeOfCare.js',
         'icd'      => '_Page/Icd/Icd.js',
         'Supplier' => '_Page/Supplier/Supplier.js',
 
