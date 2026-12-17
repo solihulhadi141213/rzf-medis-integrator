@@ -17,7 +17,9 @@
         'Setting'        => '_Page/Setting/ModalSetting.php',
 
         // Referensi
-        'Allergen'  => '_Page/Allergen/ModalAllergen.php',
+        'Allergen'       => '_Page/Allergen/ModalAllergen.php',
+        'MedicationForm' => '_Page/MedicationForm/ModalMedicationForm.php',
+        'Denominator'    => '_Page/Denominator/ModalDenominator.php',
         'BodySite'  => '_Page/BodySite/ModalBodySite.php',
         'icd'       => '_Page/Icd/ModalIcd.php',
         'Procedure' => '_Page/Procedure/ModalProcedure.php',

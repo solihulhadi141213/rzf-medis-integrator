@@ -76,10 +76,10 @@ try {
             <td class="text-center"><div class="dropdown">
                 <button type="button" class="btn btn-sm btn-light" data-bs-toggle="dropdown" aria-label="Opsi"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
                 <ul class="dropdown-menu dropdown-menu-end">
-                    <li><button type="button" class="dropdown-item satu-sehat-detail" data-id="' . $id . '">Detail</button></li>
-                    <li><button type="button" class="dropdown-item satu-sehat-edit" data-id="' . $id . '">Edit</button></li>
+                    <li><button type="button" class="dropdown-item satu-sehat-detail" data-id="' . $id . '"><i class="bi bi-eye me-1" aria-hidden="true"></i>Detail</button></li>
+                    <li><button type="button" class="dropdown-item satu-sehat-edit" data-id="' . $id . '"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit</button></li>
                     <li><button type="button" class="dropdown-item satu-sehat-test" data-id="' . $id . '"><i class="bi bi-plug me-2" aria-hidden="true"></i>Uji Koneksi</button></li>
-                    <li><button type="button" class="dropdown-item text-danger satu-sehat-delete" data-id="' . $id . '">Hapus</button></li>
+                    <li><button type="button" class="dropdown-item text-danger satu-sehat-delete" data-id="' . $id . '"><i class="bi bi-trash me-1" aria-hidden="true"></i>Hapus</button></li>
                 </ul>
             </div></td>
         </tr>';

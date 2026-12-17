@@ -102,9 +102,9 @@ foreach ($rows as $index => $row) {
         <td class="text-center"><div class="dropdown">
             <button type="button" class="btn btn-sm btn-light" data-bs-toggle="dropdown" aria-label="Opsi"><i class="bi bi-three-dots-vertical"></i></button>
             <ul class="dropdown-menu dropdown-menu-end">
-                <li><a href="#" class="dropdown-item modal_detail" data-id="' . $id . '">Detail</a></li>' .
-                ($canUpdate ? '<li><a href="#" class="dropdown-item modal_edit" data-id="' . $id . '">Edit</a></li>' : '') .
-                ($canDelete ? '<li><a href="#" class="dropdown-item modal_hapus" data-id="' . $id . '">Hapus</a></li>' : '') .
+                <li><a href="#" class="dropdown-item modal_detail" data-id="' . $id . '"><i class="bi bi-eye me-1" aria-hidden="true"></i>Detail</a></li>' .
+                ($canUpdate ? '<li><a href="#" class="dropdown-item modal_edit" data-id="' . $id . '"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit</a></li>' : '') .
+                ($canDelete ? '<li><a href="#" class="dropdown-item text-danger modal_hapus" data-id="' . $id . '"><i class="bi bi-trash me-1" aria-hidden="true"></i>Hapus</a></li>' : '') .
             '</ul>
         </div></td>
     </tr>';

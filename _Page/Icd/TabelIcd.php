@@ -86,12 +86,12 @@ try {
         echo '<td><i>' . icdEscape($row['icd']) . '</i></td>';
         echo '<td class="text-center"><div class="dropdown">';
         echo '<button type="button" class="btn btn-sm btn-light" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Opsi ' . icdEscape($row['kode']) . '"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>';
-        echo '<ul class="dropdown-menu dropdown-menu-end"><li><button type="button" class="dropdown-item icd-detail" data-id="' . $id . '">Detail</button></li>';
+        echo '<ul class="dropdown-menu dropdown-menu-end"><li><button type="button" class="dropdown-item icd-detail" data-id="' . $id . '"><i class="bi bi-eye me-1" aria-hidden="true"></i>Detail</button></li>';
         if ($canUpdate) {
-            echo '<li><button type="button" class="dropdown-item icd-edit" data-id="' . $id . '">Edit</button></li>';
+            echo '<li><button type="button" class="dropdown-item icd-edit" data-id="' . $id . '"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit</button></li>';
         }
         if ($canDelete) {
-            echo '<li><button type="button" class="dropdown-item icd-delete" data-id="' . $id . '">Hapus</button></li>';
+            echo '<li><button type="button" class="dropdown-item icd-delete" data-id="' . $id . '"><i class="bi bi-trash me-1" aria-hidden="true"></i>Hapus</button></li>';
         }
         echo '</ul></div></td></tr>';
     }

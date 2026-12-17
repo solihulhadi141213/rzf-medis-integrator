@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 16, 2026 at 07:16 PM
+-- Generation Time: Dec 17, 2026 at 09:58 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -676,6 +676,10 @@ CREATE TABLE IF NOT EXISTS `medication_denominator` (
   `medicationDenominatorCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT 'Kode satuan denominator',
   `medicationDenominatorDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama satuan denominator',
   `medicationDenominatorSystem` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'System referensi yang digunakan',
+  `CreateAt` datetime NOT NULL COMMENT 'Tanggal dan waktu pembuatan',
+  `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account yang membuat',
+  `UpdateAt` datetime DEFAULT NULL COMMENT 'Tanggal dan waktu terakhir diperbaharui',
+  `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account yang melakukan update',
   PRIMARY KEY (`medicationDenominatorId`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='satuan atau jumlah yang menjadi dasar pembanding dari jumlah bahan obat pada numerator';
 
@@ -688,13 +692,20 @@ CREATE TABLE IF NOT EXISTS `medication_denominator` (
 DROP TABLE IF EXISTS `medication_form_reference`;
 CREATE TABLE IF NOT EXISTS `medication_form_reference` (
   `medicationFormId` int UNSIGNED NOT NULL AUTO_INCREMENT,
-  `medicationFormCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
-  `medicationFormDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `medicationFormSystem` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `medicationFormCategory` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `medicationFormName` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama Medication Form Lokal',
+  `medicationFormCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT 'Kode Satuan Sediaan',
+  `medicationFormDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Tampilan Satuan Sediaan',
+  `medicationFormSystem` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Sistem Referensi Satuan Sediaan',
+  `medicationFormCategory` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Kategori satuan sediaan obat/alkes',
   `medicationFormGroup` enum('Alkes','Obat') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Alkes, Obat',
-  PRIMARY KEY (`medicationFormId`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `CreateAt` datetime NOT NULL COMMENT 'Tanggal dan Jam Dibuat',
+  `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account yang membuat data',
+  `UpdateAt` datetime DEFAULT NULL COMMENT 'Tanggal dan jam terakhir diupdate',
+  `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account yang melakukan update',
+  PRIMARY KEY (`medicationFormId`),
+  KEY `medication_form_reference_creator_to_account` (`CreateBy`),
+  KEY `medication_form_reference_updater_to_account` (`UpdateBy`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Referensi satuan obat dan alkes';
 
 -- --------------------------------------------------------
 
@@ -727,7 +738,13 @@ CREATE TABLE IF NOT EXISTS `medication_numerator` (
   `medicationNumeratorUnit` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Unit numerator',
   `medicationNumeratorCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT 'Kode numerator',
   `medicationNumeratorSystem` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'System numerator',
-  PRIMARY KEY (`medicationNumeratorId`)
+  `CreateAt` datetime NOT NULL COMMENT 'Tanggal dan waktu dibuat',
+  `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account Pembuat',
+  `UpdateAt` datetime DEFAULT NULL COMMENT 'Tanggal dan waktu terakhir diperbaharui',
+  `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account yang ',
+  PRIMARY KEY (`medicationNumeratorId`),
+  KEY `numerator_creator_to_account` (`CreateBy`),
+  KEY `numerator_updater_to_account` (`UpdateBy`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='jumlah atau kekuatan bahan obat yang sedang dijelaskan';
 
 -- --------------------------------------------------------
@@ -1457,6 +1474,20 @@ ALTER TABLE `medical_personel`
   ADD CONSTRAINT `personel_to_province` FOREIGN KEY (`provinceId`) REFERENCES `region_province` (`provinceId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `personel_to_updateBy` FOREIGN KEY (`updatedBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `personel_to_village` FOREIGN KEY (`villageId`) REFERENCES `region_village` (`villageId`) ON DELETE SET NULL ON UPDATE RESTRICT;
+
+--
+-- Constraints for table `medication_form_reference`
+--
+ALTER TABLE `medication_form_reference`
+  ADD CONSTRAINT `medication_form_reference_creator_to_account` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `medication_form_reference_updater_to_account` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
+
+--
+-- Constraints for table `medication_numerator`
+--
+ALTER TABLE `medication_numerator`
+  ADD CONSTRAINT `numerator_creator_to_account` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `numerator_updater_to_account` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
 
 --
 -- Constraints for table `medication_selling_price`

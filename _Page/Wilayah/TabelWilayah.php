@@ -63,9 +63,9 @@ foreach ($rows as $index => $row) {
     echo '</td><td>' . wilayahEscape($row['bps']) . '</td><td class="text-center">';
     if (array_filter($permissions)) {
         echo '<div class="dropdown"><button type="button" class="btn btn-sm btn-light" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Opsi ' . wilayahEscape($row['name']) . '"><i class="bi bi-three-dots-vertical"></i></button><ul class="dropdown-menu dropdown-menu-end">';
-        if ($permissions['detail']) echo '<li><button type="button" class="dropdown-item wilayah-detail" data-level="' . wilayahEscape($level) . '" data-id="' . $id . '">Detail</button></li>';
-        if ($permissions['edit']) echo '<li><button type="button" class="dropdown-item wilayah-edit" data-level="' . wilayahEscape($level) . '" data-id="' . $id . '">Edit</button></li>';
-        if ($permissions['delete']) echo '<li><button type="button" class="dropdown-item wilayah-delete" data-level="' . wilayahEscape($level) . '" data-id="' . $id . '">Hapus</button></li>';
+        if ($permissions['detail']) echo '<li><button type="button" class="dropdown-item wilayah-detail" data-level="' . wilayahEscape($level) . '" data-id="' . $id . '"><i class="bi bi-eye me-1" aria-hidden="true"></i>Detail</button></li>';
+        if ($permissions['edit']) echo '<li><button type="button" class="dropdown-item wilayah-edit" data-level="' . wilayahEscape($level) . '" data-id="' . $id . '"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit</button></li>';
+        if ($permissions['delete']) echo '<li><button type="button" class="dropdown-item wilayah-delete" data-level="' . wilayahEscape($level) . '" data-id="' . $id . '"><i class="bi bi-trash me-1" aria-hidden="true"></i>Hapus</button></li>';
         echo '</ul></div>';
     }
     echo '</td></tr>';

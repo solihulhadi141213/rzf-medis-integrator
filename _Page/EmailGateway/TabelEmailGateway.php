@@ -91,10 +91,10 @@ try {
                         <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">
-                        <li><button type="button" class="dropdown-item email-detail" data-id="' . $id . '">Detail</button></li>
-                        <li><button type="button" class="dropdown-item email-edit" data-id="' . $id . '">Edit</button></li>
-                        <li><button type="button" class="dropdown-item email-send" data-id="' . $id . '">Kirim Email</button></li>
-                        <li><button type="button" class="dropdown-item text-danger email-delete" data-id="' . $id . '">Hapus</button></li>
+                        <li><button type="button" class="dropdown-item email-detail" data-id="' . $id . '"><i class="bi bi-eye me-1" aria-hidden="true"></i>Detail</button></li>
+                        <li><button type="button" class="dropdown-item email-edit" data-id="' . $id . '"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit</button></li>
+                        <li><button type="button" class="dropdown-item email-send" data-id="' . $id . '"><i class="bi bi-send me-1" aria-hidden="true"></i>Kirim Email</button></li>
+                        <li><button type="button" class="dropdown-item text-danger email-delete" data-id="' . $id . '"><i class="bi bi-trash me-1" aria-hidden="true"></i>Hapus</button></li>
                     </ul>
                 </div>
             </td>
