@@ -9,6 +9,7 @@
         'Allergen'       => '_Page/Allergen/Allergen.php',
         'MedicationForm' => '_Page/MedicationForm/MedicationForm.php',
         'Denominator'    => '_Page/Denominator/Denominator.php',
+        'Numerator'      => '_Page/Numerator/Numerator.php',
         'BodySite'  => '_Page/BodySite/BodySite.php',
         'Procedure' => '_Page/Procedure/Procedure.php',
         'EpisodeOfCare' => '_Page/EpisodeOfCare/EpisodeOfCare.php',

@@ -359,6 +359,29 @@ $(document).ready(function () {
     });
 
     // ==============================
+    // EXPORT REFERENSI DENOMINATOR
+    // ==============================
+    $('#ModalDownload').on('show.bs.modal', function () {
+        const totalTarget = $('#total_data_export');
+        totalTarget.text('...');
+
+        $.ajax({
+            url: '_Page/Denominator/CountExport.php',
+            type: 'GET',
+            dataType: 'json',
+            cache: false,
+            success: function (response) {
+                if (response && response.status === 'success') {
+                    totalTarget.text(response.formatted || response.total || '0');
+                }
+            },
+            error: function () {
+                totalTarget.text('-');
+            }
+        });
+    });
+
+    // ==============================
     // IMPORT REFERENSI DENOMINATOR
     // ==============================
     $('#ModalUpload').on('hidden.bs.modal', function () {

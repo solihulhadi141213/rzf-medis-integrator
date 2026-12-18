@@ -398,6 +398,29 @@ $(document).ready(function () {
     });
 
     // ==============================
+    // EXPORT REFERENSI MEDICATION FORM
+    // ==============================
+    $('#ModalDownload').on('show.bs.modal', function () {
+        const totalTarget = $('#total_data_export');
+        totalTarget.text('...');
+
+        $.ajax({
+            url: '_Page/MedicationForm/CountExport.php',
+            type: 'GET',
+            dataType: 'json',
+            cache: false,
+            success: function (response) {
+                if (response && response.status === 'success') {
+                    totalTarget.text((response.formatted || response.total || '0') + ' baris');
+                }
+            },
+            error: function () {
+                totalTarget.text('-');
+            }
+        });
+    });
+
+    // ==============================
     // IMPORT REFERENSI MEDICATION FORM
     // ==============================
     $('#ModalUpload').on('hidden.bs.modal', function () {

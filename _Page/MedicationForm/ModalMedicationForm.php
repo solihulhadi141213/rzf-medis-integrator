@@ -264,7 +264,7 @@ if (isset($Conn) && $Conn instanceof PDO) {
                 </div>
                 <div class="modal-body">
                     <p class="mb-2">
-                        Total data yang akan diekspor: <b><?= number_format($totalMedicationFormRows, 0, ',', '.') ?> baris</b>
+                        Total data yang akan diekspor: <b id="total_data_export"><?= number_format($totalMedicationFormRows, 0, ',', '.') ?> baris</b>
                     </p>
                     <div class="alert alert-warning text-center mb-0">
                         <small>

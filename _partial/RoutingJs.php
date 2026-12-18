@@ -29,6 +29,7 @@
         'Allergen'       => '_Page/Allergen/Allergen.js',
         'MedicationForm' => '_Page/MedicationForm/MedicationForm.js',
         'Denominator'    => '_Page/Denominator/Denominator.js',
+        'Numerator'      => '_Page/Numerator/Numerator.js',
         'BodySite' => '_Page/BodySite/BodySite.js',
         'Procedure' => '_Page/Procedure/Procedure.js',
         'EpisodeOfCare' => '_Page/EpisodeOfCare/EpisodeOfCare.js',

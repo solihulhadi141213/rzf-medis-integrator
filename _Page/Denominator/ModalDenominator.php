@@ -244,7 +244,7 @@ if (isset($Conn) && $Conn instanceof PDO) {
                 <div class="modal-body">
                     <div class="text-center mb-3">
                         <b>Jumlah Data</b><br>
-                        <h3 class="fw-bold mb-0"><?= number_format($totalDenominatorRows, 0, ',', '.') ?></h3>
+                        <h3 class="fw-bold mb-0" id="total_data_export"><?= number_format($totalDenominatorRows, 0, ',', '.') ?></h3>
                     </div>
                     <div class="alert alert-warning text-center mb-0">
                         <small>

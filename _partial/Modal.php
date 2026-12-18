@@ -20,6 +20,7 @@
         'Allergen'       => '_Page/Allergen/ModalAllergen.php',
         'MedicationForm' => '_Page/MedicationForm/ModalMedicationForm.php',
         'Denominator'    => '_Page/Denominator/ModalDenominator.php',
+        'Numerator'      => '_Page/Numerator/ModalNumerator.php',
         'BodySite'  => '_Page/BodySite/ModalBodySite.php',
         'icd'       => '_Page/Icd/ModalIcd.php',
         'Procedure' => '_Page/Procedure/ModalProcedure.php',
