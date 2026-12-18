@@ -35,6 +35,7 @@
         'EpisodeOfCare' => '_Page/EpisodeOfCare/EpisodeOfCare.js',
         'icd'      => '_Page/Icd/Icd.js',
         'Supplier' => '_Page/Supplier/Supplier.js',
+        'MedicalPersonel' => '_Page/MedicalPersonel/MedicalPersonel.js',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.js',

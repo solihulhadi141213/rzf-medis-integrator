@@ -28,6 +28,7 @@ Options -MultiViews
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule ^(vendor|quality|tests|Logs?)/ - [F,L,NC]
+    RewriteRule ^Storage/Img/MedicalPersonel/ - [F,L,NC]
 </IfModule>
 
 # Blok file hidden

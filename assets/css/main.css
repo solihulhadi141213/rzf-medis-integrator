@@ -760,17 +760,21 @@ textarea:focus-visible {
   border: 0 !important;
 }
 
-/* Card Supplier memakai satu bidang tanpa garis pemisah antarbagiannya. */
+/* Kartu Supplier dan Tenaga Medis tanpa garis pemisah antarbagiannya. */
 .supplier-card .app-card-header,
-.supplier-card .app-card-footer {
+.supplier-card .app-card-footer,
+.medical-personel-card .app-card-header,
+.medical-personel-card .app-card-footer {
   border: 0 !important;
 }
 
-#tabel_supplier {
+#tabel_supplier,
+#tabel_medical_personel {
   transition: filter 200ms ease, opacity 150ms ease;
 }
 
-.dropzone-supplier {
+.dropzone-supplier,
+.dropzone-medical-personel {
   min-height: 132px;
   padding: 1.5rem 1rem;
   display: flex;
@@ -789,21 +793,27 @@ textarea:focus-visible {
 
 .dropzone-supplier:hover,
 .dropzone-supplier.drag-over,
-.dropzone-supplier:focus-visible {
+.dropzone-supplier:focus-visible,
+.dropzone-medical-personel:hover,
+.dropzone-medical-personel.drag-over,
+.dropzone-medical-personel:focus-visible {
   background: #edf5fb;
   border-color: var(--brand-blue);
 }
 
-.dropzone-supplier:focus-visible {
+.dropzone-supplier:focus-visible,
+.dropzone-medical-personel:focus-visible {
   outline: 0;
   box-shadow: 0 0 0 0.25rem rgba(26, 114, 176, 0.25);
 }
 
-.dropzone-supplier i {
+.dropzone-supplier i,
+.dropzone-medical-personel i {
   font-size: 2rem;
 }
 
-.dropzone-supplier .dropzone-text {
+.dropzone-supplier .dropzone-text,
+.dropzone-medical-personel .dropzone-text {
   font-weight: 500;
 }
 
@@ -829,6 +839,18 @@ textarea:focus-visible {
 }
 
 .google-api-scroll-form .modal-body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.medical-personel-scroll-form .modal-content > form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.medical-personel-scroll-form .modal-body {
   min-height: 0;
   overflow-y: auto;
 }

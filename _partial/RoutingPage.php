@@ -15,6 +15,7 @@
         'EpisodeOfCare' => '_Page/EpisodeOfCare/EpisodeOfCare.php',
         'icd'       => '_Page/Icd/Icd.php',
         'Supplier'  => '_Page/Supplier/Supplier.php',
+        'MedicalPersonel' => '_Page/MedicalPersonel/MedicalPersonel.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.php',

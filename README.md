@@ -86,6 +86,10 @@ Menangani data master referensi yang sering digunakan dalam sistem kesehatan, se
 - Wilayah dapat diekspor dari data desa/kelurahan ke Excel dan diimpor melalui template Excel berkolom No, Provinsi, BPS Provinsi, Kabupaten, BPS Kabupaten, Kecamatan, BPS Kecamatan, Desa, dan BPS Desa. Import memproses setiap baris, menampilkan status berhasil/gagal beserta penyebab kegagalan, dan aman diulang untuk data yang sudah sama.
 - Referensi ini mendukung pencarian, penyaringan, paging, dan pengurutan.
 
+## Master Data
+
+- Medical Personel: halaman `index.php?Page=MedicalPersonel` mengelola data tenaga medis pada tabel `medical_personel`, termasuk filter, paging, detail, tambah, edit, penonaktifan, dan ekspor seluruh data ke Excel. Form mencakup validasi kategori/jenis kelamin/status warga negara, batas kolom dan duplikat kode, ID Practitioner, NIK, email, serta nomor kontak. Alamat memilih provinsi, kabupaten/kota, kecamatan, dan desa secara bertingkat. ID Practitioner dapat dicari ke SATUSEHAT berdasarkan NIK; foto menerima JPG, PNG, GIF, SVG, atau WEBP hingga 5 MB dan disimpan dengan nama acak di `Storage/Img/MedicalPersonel`. Penghapusan menonaktifkan data agar relasi riwayat tetap terjaga. Setiap endpoint memeriksa izin yang sesuai dan form tulis memakai token CSRF.
+
 ## General Settings
 
 - Pengaturan umum menyediakan filter, paging, detail, tambah, edit, dan hapus data pada tabel `setting`.
@@ -357,7 +361,7 @@ Dependensi aplikasi yang dikelola Composer:
 
 - `vlucas/phpdotenv`: membaca konfigurasi dari `.env`.
 - `erusev/parsedown`: merender dokumentasi Markdown pada halaman utama.
-- `phpoffice/phpspreadsheet`: generate dan export file Excel (`.xlsx`) untuk data region.
+- `phpoffice/phpspreadsheet`: generate dan export file Excel (`.xlsx`) untuk data region dan master tenaga medis.
 - SweetAlert2 11.26.26: menampilkan konfirmasi setelah pengaturan database berhasil, dimuat dari CDN jsDelivr.
 
 Dependensi pengembangan dan pemeriksaan kualitas tersedia pada `require-dev` di `composer.json`.
