@@ -36,7 +36,8 @@
         // Sistem
         'Features'     => '_Page/Features/ModalFeatures.php',
         'AccountLevel' => '_Page/AccountLevel/ModalAccountLevel.php',
-        'Account'      => '_Page/Account/ModalAccount.php',
+        'Account'        => '_Page/Account/ModalAccount.php',
+        'AccountRequest' => '_Page/AccountRequest/ModalAccountRequest.php',
         'Wilayah'      => '_Page/Wilayah/ModalWilayah.php',
     ];
 

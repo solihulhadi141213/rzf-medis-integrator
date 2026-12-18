@@ -691,7 +691,7 @@
                 ]
             },
             {
-                "feature_category": "Episode Of Care",
+                "feature_category": "Episode Of Care Reference",
                 "service_feature" : [
                     {
                         "feature_name"       : "List Episode Of Care Reference",

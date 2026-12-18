@@ -26,7 +26,8 @@
         // Sistem
         'Features'     => '_Page/Features/Features.php',
         'AccountLevel' => '_Page/AccountLevel/AccountLevel.php',
-        'Account'      => '_Page/Account/Account.php',
+        'Account'        => '_Page/Account/Account.php',
+        'AccountRequest' => '_Page/AccountRequest/AccountRequest.php',
         'Wilayah'      => '_Page/Wilayah/Wilayah.php',
     ];
 

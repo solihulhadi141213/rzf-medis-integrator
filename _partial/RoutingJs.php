@@ -46,7 +46,8 @@
         // Sistem
         'Features'     => '_Page/Features/Features.js',
         'AccountLevel' => '_Page/AccountLevel/AccountLevel.js',
-        'Account'      => '_Page/Account/Account.js',
+        'Account'        => '_Page/Account/Account.js',
+        'AccountRequest' => '_Page/AccountRequest/AccountRequest.js',
         'Wilayah'      => '_Page/Wilayah/Wilayah.js',
     ];
 
