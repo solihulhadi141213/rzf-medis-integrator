@@ -216,7 +216,35 @@
         exit;
     }
 
-    // --- 9. Jika satuSehatCode terisi, update status menjadi inactive di SATUSEHAT ---
+    // --- 9. Cegah hapus jika masih memiliki ruangan ---
+    try {
+        $stmt = $Conn->prepare("SELECT inpatientRoomId FROM inpatient_room WHERE inpatientClassId = :id LIMIT 1");
+        $stmt->execute([':id' => $inpatientClassId]);
+        if ($stmt->fetch()) {
+            http_response_code(409);
+            echo json_encode([
+                "response" => [
+                    "message" => "Kelas rawat inap tidak dapat dihapus karena masih memiliki ruangan",
+                    "code" => 409
+                ],
+                "metadata" => []
+            ]);
+            exit;
+        }
+    } catch (PDOException $e) {
+        error_log('[DeleteInpatientClass] Related room check error: ' . $e->getMessage());
+        http_response_code(500);
+        echo json_encode([
+            "response" => [
+                "message" => "Internal Server Error",
+                "code" => 500
+            ],
+            "metadata" => []
+        ]);
+        exit;
+    }
+
+    // --- 10. Jika satuSehatCode terisi, update status menjadi inactive di SATUSEHAT ---
     if (!empty($satuSehatCode)) {
         try {
             // Ambil credential SATUSEHAT yang aktif

@@ -205,6 +205,7 @@ foreach ($requiredFields as $field) {
 // --- 9. Ambil dan Trim Nilai ---
 $inpatientClassCode = trim($input['inpatientClassCode']);
 $inpatientClassName = trim($input['inpatientClassName']);
+$providedSatuSehatCode = isset($input['satuSehatCode']) ? trim((string) $input['satuSehatCode']) : '';
 $status = isset($input['status']) ? (int) $input['status'] : 1;
 
 // --- 10. Validasi inpatientClassCode (unik, max 20) ---
@@ -246,6 +247,51 @@ try {
     exit;
 }
 
+// --- 10B. Validasi duplikat nama dan ID Location ---
+try {
+    $stmt = $Conn->prepare("SELECT inpatientClassId FROM inpatient_class WHERE inpatientClassName = :name LIMIT 1");
+    $stmt->execute([':name' => $inpatientClassName]);
+    if ($stmt->fetch()) {
+        http_response_code(409);
+        echo json_encode([
+            "response" => [
+                "message" => "inpatientClassName sudah digunakan",
+                "code" => 409
+            ],
+            "metadata" => []
+        ]);
+        exit;
+    }
+    if ($providedSatuSehatCode !== '') {
+        if (strlen($providedSatuSehatCode) > 50) {
+            http_response_code(422);
+            echo json_encode([
+                "response" => ["message" => "satuSehatCode maksimal 50 karakter", "code" => 422],
+                "metadata" => []
+            ]);
+            exit;
+        }
+        $stmt = $Conn->prepare("SELECT inpatientClassId FROM inpatient_class WHERE satuSehatCode = :location LIMIT 1");
+        $stmt->execute([':location' => $providedSatuSehatCode]);
+        if ($stmt->fetch()) {
+            http_response_code(409);
+            echo json_encode([
+                "response" => ["message" => "satuSehatCode sudah digunakan", "code" => 409],
+                "metadata" => []
+            ]);
+            exit;
+        }
+    }
+} catch (PDOException $e) {
+    error_log('[CreateInpatientClass] Duplicate check error: ' . $e->getMessage());
+    http_response_code(500);
+    echo json_encode([
+        "response" => ["message" => "Internal Server Error", "code" => 500],
+        "metadata" => []
+    ]);
+    exit;
+}
+
 // --- 11. Validasi status ---
 if (!in_array($status, [0, 1], true)) {
     http_response_code(422);
@@ -260,6 +306,9 @@ if (!in_array($status, [0, 1], true)) {
 }
 
 // --- 12. Kirim ke SATUSEHAT untuk membuat Location ---
+if ($providedSatuSehatCode !== '') {
+    $satuSehatCode = $providedSatuSehatCode;
+} else {
 try {
     // Ambil credential SATUSEHAT yang aktif
     $credStmt = $Conn->prepare("SELECT * FROM satusehat WHERE status = 1 LIMIT 1");
@@ -391,6 +440,7 @@ try {
         "metadata" => []
     ]);
     exit;
+}
 }
 
 // --- 13. Insert Data ke Database ---

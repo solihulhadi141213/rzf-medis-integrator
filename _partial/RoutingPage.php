@@ -16,6 +16,7 @@
         'icd'       => '_Page/Icd/Icd.php',
         'Supplier'  => '_Page/Supplier/Supplier.php',
         'MedicalPersonel' => '_Page/MedicalPersonel/MedicalPersonel.php',
+        'Inpatient'      => '_Page/Inpatient/Inpatient.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.php',

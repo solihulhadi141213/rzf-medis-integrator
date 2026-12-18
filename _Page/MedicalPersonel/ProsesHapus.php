@@ -1,7 +1,7 @@
 <?php
 /**
  * ProsesHapus.php
- * Menonaktifkan data tenaga medis tanpa menghapus riwayat terkait.
+ * Menghapus secara permanen data tenaga medis dan riwayat terkait.
  */
 
 require_once __DIR__ . '/Common.php';
@@ -17,21 +17,24 @@ if (!$id || $id < 1) {
 }
 
 try {
+    $Conn->beginTransaction();
+
     $stmt = $Conn->prepare(
-        'UPDATE medical_personel
-         SET status = 0, updatedBy = :updatedBy, updatedDate = :updatedDate
-         WHERE medicalPersonelId = :id AND status = 1'
+        'DELETE FROM medical_personel
+         WHERE medicalPersonelId = :id'
     );
     $stmt->execute([
-        ':updatedBy' => (int)$SessionIdAkses,
-        ':updatedDate' => gmdate('Y-m-d H:i:s'),
         ':id' => (int)$id,
     ]);
     if ($stmt->rowCount() < 1) {
+        $Conn->rollBack();
         medicalPersonelJson(['status' => 'error', 'message' => 'Medical personel was not found.'], 404);
     }
-    medicalPersonelJson(['status' => 'success', 'message' => 'Medical personel was deactivated successfully.']);
+
+    $Conn->commit();
+    medicalPersonelJson(['status' => 'success', 'message' => 'Medical personel was deleted successfully.']);
 } catch (Throwable $exception) {
+    $Conn->rollBack();
     error_log('[MedicalPersonel delete] ' . $exception->getMessage());
-    medicalPersonelJson(['status' => 'error', 'message' => 'Unable to deactivate the medical personel record.'], 500);
+    medicalPersonelJson(['status' => 'error', 'message' => 'Unable to delete the medical personel record.'], 500);
 }

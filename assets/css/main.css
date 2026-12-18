@@ -768,6 +768,12 @@ textarea:focus-visible {
   border: 0 !important;
 }
 
+/* Kartu Inpatient tanpa garis pemisah antarbagiannya. */
+.inpatient-card .app-card-header,
+.inpatient-card .app-card-footer {
+  border: 0 !important;
+}
+
 #tabel_supplier,
 #tabel_medical_personel {
   transition: filter 200ms ease, opacity 150ms ease;

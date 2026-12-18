@@ -36,6 +36,7 @@
         'icd'      => '_Page/Icd/Icd.js',
         'Supplier' => '_Page/Supplier/Supplier.js',
         'MedicalPersonel' => '_Page/MedicalPersonel/MedicalPersonel.js',
+        'Inpatient'      => '_Page/Inpatient/Inpatient.js',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.js',

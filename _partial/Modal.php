@@ -25,6 +25,7 @@
         'icd'       => '_Page/Icd/ModalIcd.php',
         'Procedure' => '_Page/Procedure/ModalProcedure.php',
         'Supplier'  => '_Page/Supplier/ModalSupplier.php',
+        'Inpatient' => '_Page/Inpatient/ModalInpatient.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/ModalSettingGeneral.php',

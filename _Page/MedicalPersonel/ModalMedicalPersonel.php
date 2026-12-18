@@ -278,6 +278,7 @@ $csrfToken = medicalPersonelCsrfToken();
                     <strong>Jumlah Data</strong><br>
                     <h3 id="medicalPersonelExportCount"><?= (int)$totalMedicalPersonel ?></h3>
                     <div id="medicalPersonelExportNotice"></div>
+                    <div class="alert alert-warning mt-3 mb-0">Semakin besar jumlah data, maka sistem akan membutuhkan waktu lebih lama.</div>
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-simpan btn-rounded"><i class="bi bi-download"></i> Unduh Excel</button>

@@ -232,6 +232,7 @@
     // --- 10. Ambil nilai dari body, gunakan nilai lama jika tidak ada ---
     $inpatientClassCode = isset($input['inpatientClassCode']) ? trim($input['inpatientClassCode']) : $existingData['inpatientClassCode'];
     $inpatientClassName = isset($input['inpatientClassName']) ? trim($input['inpatientClassName']) : $existingData['inpatientClassName'];
+    $providedSatuSehatCode = isset($input['satuSehatCode']) ? trim((string) $input['satuSehatCode']) : null;
     $status = isset($input['status']) ? (int) $input['status'] : (int) $existingData['status'];
 
     // --- 11. Validasi inpatientClassCode (jika berubah) ---
@@ -288,6 +289,35 @@
         exit;
     }
 
+    try {
+        $stmt = $Conn->prepare("SELECT inpatientClassId FROM inpatient_class WHERE inpatientClassName = :name AND inpatientClassId != :id LIMIT 1");
+        $stmt->execute([':name' => $inpatientClassName, ':id' => $inpatientClassId]);
+        if ($stmt->fetch()) {
+            http_response_code(409);
+            echo json_encode(["response" => ["message" => "inpatientClassName sudah digunakan oleh kelas lain", "code" => 409], "metadata" => []]);
+            exit;
+        }
+        if ($providedSatuSehatCode !== null && $providedSatuSehatCode !== '') {
+            if (strlen($providedSatuSehatCode) > 50) {
+                http_response_code(422);
+                echo json_encode(["response" => ["message" => "satuSehatCode maksimal 50 karakter", "code" => 422], "metadata" => []]);
+                exit;
+            }
+            $stmt = $Conn->prepare("SELECT inpatientClassId FROM inpatient_class WHERE satuSehatCode = :location AND inpatientClassId != :id LIMIT 1");
+            $stmt->execute([':location' => $providedSatuSehatCode, ':id' => $inpatientClassId]);
+            if ($stmt->fetch()) {
+                http_response_code(409);
+                echo json_encode(["response" => ["message" => "satuSehatCode sudah digunakan oleh kelas lain", "code" => 409], "metadata" => []]);
+                exit;
+            }
+        }
+    } catch (PDOException $e) {
+        error_log('[UpdateInpatientClass] Duplicate check error: ' . $e->getMessage());
+        http_response_code(500);
+        echo json_encode(["response" => ["message" => "Internal Server Error", "code" => 500], "metadata" => []]);
+        exit;
+    }
+
     // --- 13. Validasi status ---
     if (!in_array($status, [0, 1], true)) {
         http_response_code(422);
@@ -302,7 +332,7 @@
     }
 
     // --- 14. Jika satuSehatCode terisi, update ke SATUSEHAT ---
-    $satuSehatCode = $existingData['satuSehatCode'];
+    $satuSehatCode = $providedSatuSehatCode !== null ? $providedSatuSehatCode : $existingData['satuSehatCode'];
     if (!empty($satuSehatCode)) {
         try {
             // Ambil credential SATUSEHAT yang aktif

@@ -205,6 +205,7 @@
     // --- 9. Ambil dan Trim Nilai ---
     $inpatientRoomId = (int) $input['inpatientRoomId'];
     $inpatientBedCode = trim($input['inpatientBedCode']);
+    $providedSatuSehatCode = isset($input['satuSehatCode']) ? trim((string) $input['satuSehatCode']) : '';
     $genderPolicy = isset($input['genderPolicy']) ? trim($input['genderPolicy']) : 'Unisex';
     $status = isset($input['status']) ? (int) $input['status'] : 1;
 
@@ -312,7 +313,33 @@
         exit;
     }
 
+    // --- 13B. Validasi duplikat ID Location ---
+    if ($providedSatuSehatCode !== '') {
+        if (strlen($providedSatuSehatCode) > 50) {
+            http_response_code(422);
+            echo json_encode(["response" => ["message" => "satuSehatCode maksimal 50 karakter", "code" => 422], "metadata" => []]);
+            exit;
+        }
+        try {
+            $stmt = $Conn->prepare("SELECT inpatientBedId FROM inpatient_bed WHERE satuSehatCode = :location LIMIT 1");
+            $stmt->execute([':location' => $providedSatuSehatCode]);
+            if ($stmt->fetch()) {
+                http_response_code(409);
+                echo json_encode(["response" => ["message" => "satuSehatCode sudah digunakan", "code" => 409], "metadata" => []]);
+                exit;
+            }
+        } catch (PDOException $e) {
+            error_log('[CreateInpatientBed] Duplicate check error: ' . $e->getMessage());
+            http_response_code(500);
+            echo json_encode(["response" => ["message" => "Internal Server Error", "code" => 500], "metadata" => []]);
+            exit;
+        }
+    }
+
     // --- 14. Kirim ke SATUSEHAT untuk membuat Location ---
+    if ($providedSatuSehatCode !== '') {
+        $satuSehatCode = $providedSatuSehatCode;
+    } else {
     try {
         // Ambil credential SATUSEHAT yang aktif
         $credStmt = $Conn->prepare("SELECT * FROM satusehat WHERE status = 1 LIMIT 1");
@@ -447,6 +474,7 @@
             "metadata" => []
         ]);
         exit;
+    }
     }
 
     // --- 15. Insert Data ke Database ---
