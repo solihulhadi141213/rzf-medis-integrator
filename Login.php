@@ -110,8 +110,100 @@
       </div>
     </div>
 
+    <!-- Modal Pengajuan Akses -->
+    <div class="modal fade" id="ModalPengajuanAkses" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form action="javascript:void(0);" method="POST" id="FormPengajuanAkses" autocomplete="off">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-dark"><i class="bi bi-person-plus"></i> Ajukan Akses</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="pengajuan_nama" class="form-label">Nama Lengkap <span class="text-required">*</span></label>
+                                <input type="text" class="form-control" id="pengajuan_nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+                                <div class="invalid-feedback" id="feedbackPengajuanNama">Nama lengkap wajib diisi.</div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="pengajuan_nik" class="form-label">NIK (Nomor KTP) <span class="text-required">*</span></label>
+                                <input type="text" class="form-control" id="pengajuan_nik" name="nik" placeholder="Masukkan NIK 16 digit" required maxlength="16">
+                                <div class="invalid-feedback" id="feedbackPengajuanNik">NIK wajib diisi dengan 16 digit angka.</div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="pengajuan_kontak" class="form-label">Nomor Kontak <span class="text-required">*</span></label>
+                                <input type="text" class="form-control" id="pengajuan_kontak" name="kontak" placeholder="Ex: 6289601154726" required>
+                                <div class="invalid-feedback" id="feedbackPengajuanKontak">Nomor kontak wajib diisi.</div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="pengajuan_email" class="form-label">Alamat Email <span class="text-required">*</span></label>
+                                <input type="email" class="form-control" id="pengajuan_email" name="email" placeholder="Masukkan alamat email Anda" required>
+                                <div class="invalid-feedback" id="feedbackPengajuanEmail">Format email tidak valid atau email sudah terdaftar.</div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="pengajuan_tujuan" class="form-label">Tujuan Akses <span class="text-required">*</span></label>
+                                <textarea class="form-control" id="pengajuan_tujuan" name="tujuan" rows="3" placeholder="Jelaskan alasan Anda mengajukan akses ke sistem ini" required></textarea>
+                                <div class="invalid-feedback" id="feedbackPengajuanTujuan">Tujuan akses wajib diisi.</div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="pengajuan_captcha" class="form-label">Captcha <span class="text-required">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light" id="captchaSoal"></span>
+                                    <input type="text" class="form-control" id="pengajuan_captcha" name="captcha" placeholder="Masukkan jawaban" required maxlength="2">
+                                    <input type="hidden" name="captcha_token" id="captcha_token">
+                                </div>
+                                <div class="invalid-feedback" id="feedbackPengajuanCaptcha">Jawaban captcha tidak sesuai.</div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <div class="alert alert-info text-small">
+                                    <i class="bi bi-info-circle me-1"></i> Informasi akun akses akan dikirim melalui email Anda setelah pengajuan disetujui oleh administrator.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12" id="NotifikasiPengajuanAkses">
+                                <!-- Notifikasi Pengajuan Akses Akan Muncul Disini -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-simpan btn-rounded" id="ButtonPengajuanAkses">
+                            <i class="bi bi-send"></i> Ajukan
+                        </button>
+                        <button type="button" class="btn btn-batal btn-rounded" data-bs-dismiss="modal">
+                            <i class="bi bi-x-circle"></i> Tutup
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script src="node_modules/jquery/dist/jquery.min.js"></script>
     <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="_Page/Login/Login.js?v=3"></script>
+
+    <!-- Toast sukses (pola sama dengan index.php) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+        <div id="toastSuccess" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">Berhasil disimpan.</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+            </div>
+        </div>
+    </div>
   </body>
 </html>

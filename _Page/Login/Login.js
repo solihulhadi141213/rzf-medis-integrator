@@ -78,4 +78,101 @@ $(function () {
       text: message
     }).appendTo($notification);
   }
+
+  // ==================== PENGAJUAN AKSES ====================
+  const $modalPengajuan = $('#ModalPengajuanAkses');
+  const $formPengajuan = $('#FormPengajuanAkses');
+  const $btnPengajuan = $('#ButtonPengajuanAkses');
+  const $notifPengajuan = $('#NotifikasiPengajuanAkses');
+  const $captchaSoal = $('#captchaSoal');
+  const $captchaInput = $('#pengajuan_captcha');
+  const originalBtnHtmlPengajuan = $btnPengajuan.html();
+
+  $('#linkPengajuanAkses').on('click', function () {
+    $notifPengajuan.empty();
+    $formPengajuan[0].reset();
+    $formPengajuan.find('.is-invalid').removeClass('is-invalid');
+    generateCaptcha();
+    new bootstrap.Modal($modalPengajuan[0]).show();
+  });
+
+  function generateCaptcha() {
+    const a = Math.floor(Math.random() * 9) + 1;
+    const b = Math.floor(Math.random() * 9) + 1;
+    $captchaSoal.text('Berapa ' + a + ' + ' + b + ' = ?');
+    $captchaInput.val('');
+    $.post('_Page/Login/GenerateCaptcha.php', { a: a, b: b }, function (response) {
+      if (response && response.token) {
+        $('#captcha_token').val(response.token);
+      }
+    }, 'json');
+  }
+
+  $modalPengajuan.on('shown.bs.modal', function () {
+    generateCaptcha();
+  });
+
+  $formPengajuan.on('submit', function (event) {
+    event.preventDefault();
+
+    if ($btnPengajuan.prop('disabled')) return;
+
+    $notifPengajuan.empty();
+    $formPengajuan.find('.is-invalid').removeClass('is-invalid');
+
+    $btnPengajuan.prop('disabled', true).html('<i class="bi bi-hourglass-split"></i> Proses...');
+
+    $.ajax({
+      url: '_Page/Login/ProsesPengajuanAkses.php',
+      method: 'POST',
+      dataType: 'json',
+      data: {
+        nama: $('#pengajuan_nama').val(),
+        nik: $('#pengajuan_nik').val(),
+        kontak: $('#pengajuan_kontak').val(),
+        email: $('#pengajuan_email').val(),
+        tujuan: $('#pengajuan_tujuan').val(),
+        captcha: $('#pengajuan_captcha').val(),
+        captcha_token: $('#captcha_token').val()
+      }
+    })
+      .done(function (response) {
+        if (response && response.status === 'success') {
+          $notifPengajuan.empty();
+          $formPengajuan[0].reset();
+          $formPengajuan.find('.is-invalid').removeClass('is-invalid');
+          generateCaptcha();
+
+          var modalInstance = bootstrap.Modal.getInstance($modalPengajuan[0]);
+          if (modalInstance) modalInstance.hide();
+
+          showToast('Pengajuan Akses Berhasil Dikirim. Silahkan Menunggu Konfirmasi dari Admin Kami. Akun Akses Akan Dikirim Melalui Email');
+        } else {
+          showPengajuanError(response && response.message ? response.message : 'Pengajuan akses gagal. Silakan coba kembali.');
+        }
+      })
+      .fail(function (xhr) {
+        var response = xhr.responseJSON;
+        showPengajuanError(response && response.message ? response.message : 'Terjadi kesalahan saat memproses pengajuan akses.');
+      })
+      .always(function () {
+        $btnPengajuan.prop('disabled', false).html(originalBtnHtmlPengajuan);
+      });
+  });
+
+  function showPengajuanError(message) {
+    $('<div>', {
+      class: 'alert alert-danger',
+      role: 'alert',
+      text: message
+    }).appendTo($notifPengajuan);
+  }
+
+  function showToast(message) {
+    $('#toastMessage').text(message || 'Pengajuan akses berhasil dikirim.');
+    const toastElement = document.getElementById('toastSuccess');
+    if (toastElement && window.bootstrap && window.bootstrap.Toast) {
+      window.bootstrap.Toast.getOrCreateInstance(toastElement, { delay: 5000 }).show();
+    }
+  }
 });

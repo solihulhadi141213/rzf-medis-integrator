@@ -237,7 +237,68 @@ body {
   color: #202936;
 }
 
-/* ---------- 6. Responsif ---------- */
+/* ---------- 6. Tombol modal & notifikasi (dari main.css) ---------- */
+:root {
+  --brand-blue: #1a72ad;
+  --brand-blue-dark: #155e8e;
+  --brand-green: #76c010;
+  --brand-green-dark: #69ab0d;
+  --brand-green-soft: #eaf5da;
+  --brand-red: #d64545;
+  --text-dark: #1a1a1a;
+  --text-muted: #5b6477;
+  --border-color: #e6e9ee;
+}
+
+.modal-footer {
+  border-top: 0;
+  padding: 0 24px 24px;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.btn-simpan {
+  min-height: 48px;
+  padding: 0 28px;
+  background: var(--brand-blue);
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-simpan:hover {
+  background: var(--brand-blue-dark);
+  color: #fff;
+}
+
+.btn-simpan.btn-danger {
+  background: var(--brand-red);
+}
+
+.btn-batal {
+  min-height: 48px;
+  padding: 0 22px;
+  background: #fff;
+  color: var(--brand-red);
+  border: 1px solid #f0b4b4;
+  border-radius: 10px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-batal:hover {
+  background: #fff5f5;
+  color: var(--brand-red);
+}
+
+/* ---------- 7. Responsif ---------- */
 @media (max-width: 575.98px) {
   .login-panel {
     padding: 1rem;
