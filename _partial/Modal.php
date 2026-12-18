@@ -24,7 +24,7 @@
         'BodySite'  => '_Page/BodySite/ModalBodySite.php',
         'icd'       => '_Page/Icd/ModalIcd.php',
         'Procedure' => '_Page/Procedure/ModalProcedure.php',
-        'Supplier'  => '_Page/AllerSuppliergen/ModalSupplier.php',
+        'Supplier'  => '_Page/Supplier/ModalSupplier.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/ModalSettingGeneral.php',

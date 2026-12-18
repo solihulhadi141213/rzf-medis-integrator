@@ -760,6 +760,66 @@ textarea:focus-visible {
   border: 0 !important;
 }
 
+/* Card Supplier memakai satu bidang tanpa garis pemisah antarbagiannya. */
+.supplier-card .app-card-header,
+.supplier-card .app-card-footer {
+  border: 0 !important;
+}
+
+#tabel_supplier {
+  transition: filter 200ms ease, opacity 150ms ease;
+}
+
+.dropzone-supplier {
+  min-height: 132px;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px dashed #b8c6d8;
+  border-radius: 10px;
+  background: #f8fbfe;
+  color: var(--brand-blue);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dropzone-supplier:hover,
+.dropzone-supplier.drag-over,
+.dropzone-supplier:focus-visible {
+  background: #edf5fb;
+  border-color: var(--brand-blue);
+}
+
+.dropzone-supplier:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(26, 114, 176, 0.25);
+}
+
+.dropzone-supplier i {
+  font-size: 2rem;
+}
+
+.dropzone-supplier .dropzone-text {
+  font-weight: 500;
+}
+
+.supplier-import-results {
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  padding: 0.75rem;
+  background: #f8f9fa;
+}
+
+.supplier-import-results:empty {
+  display: none;
+}
+
 /* Modal pengaturan Google API menggunakan body scrollable dan footer tombol tetap terlihat. */
 .google-api-scroll-form .modal-content > form {
   display: flex;

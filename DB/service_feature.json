@@ -1330,5 +1330,46 @@
                 "permission_access"  : true
             }
         ]
+    },
+    {
+        "feature_category": "Master Supplier",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Supplier",
+                "feature_description": "Menampilkan Daftar Master Supplier",
+                "endpoint"           : "_Page/Supplier/TabelSupplier.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Supplier",
+                "feature_description": "Menambah Data Master Supplier Baru",
+                "endpoint"           : "_Page/Supplier/ProsesTambah.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Supplier",
+                "feature_description": "Mengupdate Data Master Supplier",
+                "endpoint"           : "_Page/Supplier/ProsesEdit.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Supplier",
+                "feature_description": "Menghapus Data Master Supplier",
+                "endpoint"           : "_Page/Supplier/ProsesHapus.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Supplier",
+                "feature_description": "Export Data Master Supplier ke Excel",
+                "endpoint"           : "_Page/Supplier/ProsesExport.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Import Supplier",
+                "feature_description": "Import Data Master Supplier dari Excel",
+                "endpoint"           : "_Page/Supplier/ProsesUpload.php",
+                "permission_access"  : true
+            }
+        ]
     }
 ]

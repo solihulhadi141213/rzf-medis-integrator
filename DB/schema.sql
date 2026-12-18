@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 17, 2026 at 09:58 PM
+-- Generation Time: Dec 18, 2026 at 05:46 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -1280,15 +1280,15 @@ CREATE TABLE IF NOT EXISTS `supplier` (
   `id_supplier` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Supplier',
   `company_name` varchar(255) NOT NULL COMMENT 'Nama Perusahaan',
   `company_contact` varchar(20) NOT NULL COMMENT 'Nomor Kontak Perusahaan',
-  `company_email` varchar(255) NOT NULL COMMENT 'Email perusahaan',
-  `company_address` varchar(255) NOT NULL COMMENT 'Alamat perusahaan',
+  `company_email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Email perusahaan',
+  `company_address` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Alamat perusahaan',
   `pic_name` varchar(255) NOT NULL COMMENT 'Nama Person in Charge',
   `pic_contact` varchar(20) NOT NULL COMMENT 'Contact Person in Charge',
-  `bank_name` varchar(255) NOT NULL COMMENT 'Nama Bank Rekening',
-  `account_number` varchar(34) NOT NULL COMMENT 'Nomor Rekening',
+  `bank_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Nama Bank Rekening',
+  `account_number` varchar(34) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Nomor Rekening',
   `create_at` datetime NOT NULL COMMENT 'Tanggal, waktu dibuat',
   `create_by` int UNSIGNED DEFAULT NULL COMMENT 'user yang membuat',
-  `update_at` datetime NOT NULL COMMENT 'Tanggal Waktu diubah',
+  `update_at` datetime DEFAULT NULL COMMENT 'Tanggal Waktu diubah',
   `update_by` int UNSIGNED DEFAULT NULL COMMENT 'User yang mengubah',
   PRIMARY KEY (`id_supplier`),
   KEY `create_to_account` (`create_by`),

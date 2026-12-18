@@ -17,8 +17,8 @@
         echo $scriptTag('_Page/Dashboard/Dashboard.js');
     }
 
-    // Select2 (diperlukan oleh halaman Procedure, EpisodeOfCare, dan MedicationForm).
-    if ($activePage === 'Procedure' || $activePage === 'EpisodeOfCare' || $activePage === 'MedicationForm') {
+    // Select2 (diperlukan oleh halaman Procedure, EpisodeOfCare, MedicationForm, dan Supplier).
+    if (in_array($activePage, ['Procedure', 'EpisodeOfCare', 'MedicationForm', 'Supplier'], true)) {
         echo $scriptTag('node_modules/select2/dist/js/select2.min.js');
     }
 
