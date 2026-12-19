@@ -23,6 +23,7 @@
         'Numerator'      => '_Page/Numerator/ModalNumerator.php',
         'BodySite'  => '_Page/BodySite/ModalBodySite.php',
         'Unit'      => '_Page/Unit/ModalUnit.php',
+        'Polyclinic' => '_Page/Polyclinic/ModalPolyclinic.php',
         'icd'       => '_Page/Icd/ModalIcd.php',
         'Procedure' => '_Page/Procedure/ModalProcedure.php',
         'Supplier'  => '_Page/Supplier/ModalSupplier.php',

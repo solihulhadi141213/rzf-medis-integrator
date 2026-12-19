@@ -1,4 +1,4 @@
-# Unit/Satuan
+# Poliklinik
 Merupakan fitur untuk mengelola data master poliklinik pada tabel `polyclinic`.
 
 ## Instruksi Penting
@@ -13,28 +13,25 @@ Jika menemukan perubahan pada beberap file ini maka baca ulang dan pelajari.
 - `DB/schema.sql`                 : Untuk memahami struktur tabel pada database.
 
 ## Persiapan
-- Pastikan fitur ditulis di `_Page/Unit`
-- Membuat halaman utama di `_Page/Unit/Unit.php` yang berisikan :
+- Pastikan fitur ditulis di `_Page/Polyclinic`
+- Membuat halaman utama di `_Page/Polyclinic/Polyclinic.php` yang berisikan :
   - Tombol Export/Import
   - Tombol Filter
   - Tombol Tambah
-  - Card Tabel Data `Referensi Unit/Satuan`
+  - Card Tabel Data `Referensi Poliklinik`
   - Pagging
 
-- Membuat tampilan modal `_Page/Unit/ModalUnit.php` yang berisikan :
+- Membuat tampilan modal `_Page/Polyclinic/ModalPolyclinic.php` yang berisikan :
   - Form Export
-  - Form Import
   - Form Filter
-  - Tambah `Referensi Unit/Satuan`
-  - Detail `Referensi Unit/Satuan`
-  - Edit/Ubah `Referensi Unit/Satuan`
-  - Hapus `Referensi Unit/Satuan`
+  - Tambah `Referensi Poliklinik`
+  - Detail `Referensi Poliklinik`
+  - Edit/Ubah `Referensi Poliklinik`
+  - Hapus `Referensi Poliklinik`
 
-- Membuat script Jquery/Javascript `_Page\Unit\Unit.js` yang berfungsi :
+- Membuat script Jquery/Javascript `_Page\Polyclinic\Polyclinic.js` yang berfungsi :
   - Handle menampilkan modal export.
-  - Handle menampilkan modal import.
   - Handle proses export.
-  - Handle proses import.
   - Handle tampilan tabel, filter dan pagging.
   - Handle menampilkan modal form tambah data 
   - Handle proses submit tambah data.
@@ -64,32 +61,55 @@ Secara default, urutkan data berdasarkan ID primary key secara descanding.
 Sehingga data yang ditampilkan secara default dari data terbaru ke data yang paling lama.
 
 **Validasi**
-- Validasi `unitDisplay` tidak boleh duplikat.
-- Validasi `unitSystem` merupakan url yang valid
+- Validasi tidak boleh duplikat :
+  - `satuSehatCode`
+  - `polyclinicCode`
+  - `polyclinicName`
 
 ## Tabel Data 
-- Tabel Data menampilkan kolom `No, Unit/Satuan, Display, Kode, Opsi`
+- Tabel Data menampilkan kolom `No, Kode, Nama Poli, ID Location, Status, Opsi`
 - Filter data secara dinamis berdasarkan form filter.
+- Kode dapat di click untuk menampilkan detail poliklinik.
 
-## Export/Import
-- Tambahkan tombol Export/Import di sebelah kiri tombol Filter.
-- Buat modal export dan import.
+## Form Tambah
+Form tambah data terdiri dari :
+- Kode Poliklinik : `polyclinicCode` (input type text) Tersedia tombol untuk generate otomatis randome text.
+- Nama Poliklinik : `polyclinicName` (input type text)
+- ID Location : `satuSehatCode` (input type text) tersedia checkbox untuk generate id location dari SATUSEHAT. Jika diclick maka form ID Location akan menjadi kosong dan readonly.
+- Status : `polyclinicStatus` (Radio Button : Active (Default) | Inactive)
 
-**Import :**
-- Pada modal export akan menampilkan jumlah total baris data. 
+## Form Edit
+- Tidak jauh berbeda dari form tambah
+- Kode Poliklinik : `polyclinicCode` (input type text) dapat diubah manual oleh user
+- ID Location : `satuSehatCode` (input type text) :
+  - Apabila sebelumnya terisi terdapat checkbox apakah user ingin update ke resource SATUSEHAT atau tidak.
+  - Apabila sebelumnya kosong, terdapat checkbox apakah user akan melakukan generate ke satusehat atau tidak.
+
+## Modal Detail
+- Menampilkan Kode Poliklinik
+- Menampilkan Nama Poliklinik
+- Menampilkan ID Location
+- Menampilkan Status Poliklinik
+- Menampilkan Metadata :
+  - Dibuat Pada : dd/mm/YYYY H:i T
+  - Dibuat Oleh : [Nama User]
+  - Update Pada : dd/mm/YYYY H:i T
+  - Update Oleh : [Nama User]
+
+## Modal Delete
+- Ukuran Modal : modal-md
+- Menampilkan Detail Poliklinik
+  - Kode Poliklinik: `polyclinicCode`
+  - Nama Poliklinik: `polyclinicName`
+  - ID Location    : `satuSehatCode`
+  - Status         : `polyclinicStatus`
+- Alert Warning : Data yang sudah dihapus tidak dapat dikembalikan lagi. Apakah anda yakin akan menghapus data ini?
+
+## Export
+- Pada saat modal export tampil, akan menampilkan jumlah total baris data. 
 - Tampilkan redaksi setelah informasi jumlah baris data.
 - keterangan Redaksi berisi "Semakin Banyak Data Yang Di Eksport Maka Sistem Membutuhkan Waktu Lebih Lama".
 - Buat hanndle proses export dari database ke file excel menggunakan pustaka PHPoffice.
-
-**Export :**
-- Pada modal import, tampilkan redaksi tata cara melakukan import.
-- Sarankan pengguna untuk menggunakan file excel template `_Page\Unit\UnitSatuan.xlsx`
-- Form input file dibuat dalam bentuk DROPZONE.
-- Setelah submit import dijalankan, sistem menampilkan notifikasi dalam bentuk baris data berikut keterangannya.
-- Sistem akan menyimpan data baris per baris.
-- Notifikasi proses submit import dibuat scroll.
-- Batasi Filesize maksimal 2 Mb.
-- Beri saran kepada pengguna dalam bentuk keterangan tertulis, jika data terlalu besar lakukan split.
 
 **Keterangan :**
 Jika ada yang tidak jelas, atau ada yang perlu dikonfirmasi silahkan ajukan pertanyaan!

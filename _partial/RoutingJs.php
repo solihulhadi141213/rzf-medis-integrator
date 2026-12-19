@@ -32,6 +32,7 @@
         'Numerator'      => '_Page/Numerator/Numerator.js',
         'BodySite' => '_Page/BodySite/BodySite.js',
         'Unit'     => '_Page/Unit/Unit.js',
+        'Polyclinic' => '_Page/Polyclinic/Polyclinic.js',
         'Procedure' => '_Page/Procedure/Procedure.js',
         'EpisodeOfCare' => '_Page/EpisodeOfCare/EpisodeOfCare.js',
         'icd'      => '_Page/Icd/Icd.js',
