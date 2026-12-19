@@ -13,6 +13,7 @@
         'BodySite'  => '_Page/BodySite/BodySite.php',
         'Unit'      => '_Page/Unit/Unit.php',
         'Polyclinic' => '_Page/Polyclinic/Polyclinic.php',
+        'Schedule'   => '_Page/Schedule/Schedule.php',
         'Procedure' => '_Page/Procedure/Procedure.php',
         'EpisodeOfCare' => '_Page/EpisodeOfCare/EpisodeOfCare.php',
         'icd'       => '_Page/Icd/Icd.php',

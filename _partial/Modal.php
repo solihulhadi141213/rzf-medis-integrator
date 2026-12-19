@@ -24,6 +24,7 @@
         'BodySite'  => '_Page/BodySite/ModalBodySite.php',
         'Unit'      => '_Page/Unit/ModalUnit.php',
         'Polyclinic' => '_Page/Polyclinic/ModalPolyclinic.php',
+        'Schedule'   => '_Page/Schedule/ModalSchedule.php',
         'icd'       => '_Page/Icd/ModalIcd.php',
         'Procedure' => '_Page/Procedure/ModalProcedure.php',
         'Supplier'  => '_Page/Supplier/ModalSupplier.php',
