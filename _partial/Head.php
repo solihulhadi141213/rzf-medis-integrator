@@ -75,5 +75,5 @@
     <link rel="stylesheet" href="node_modules/select2-bootstrap-5-theme/dist/select2-bootstrap-5-theme.min.css" />
 
     <!-- Style aplikasi -->
-    <link rel="stylesheet" href="assets/css/main.css?v=21" />
+    <link rel="stylesheet" href="assets/css/main.css?v=22" />
 </head>

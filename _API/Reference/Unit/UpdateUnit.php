@@ -184,7 +184,9 @@
                     unitName = :unitName,
                     unitDisplay = :unitDisplay,
                     unitCode = :unitCode,
-                    unitSystem = :unitSystem
+                    unitSystem = :unitSystem,
+                    UpdateAt = :updateAt,
+                    UpdateBy = :updateBy
                 WHERE unitReferenceId = :id";
 
         $stmt = $Conn->prepare($sql);
@@ -193,6 +195,8 @@
             ':unitDisplay' => $unitDisplay,
             ':unitCode' => $unitCode,
             ':unitSystem' => $unitSystem,
+            ':updateAt' => gmdate('Y-m-d H:i:s'),
+            ':updateBy' => $loggedInAccountId,
             ':id' => $unitReferenceId
         ]);
 

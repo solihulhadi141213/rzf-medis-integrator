@@ -91,7 +91,7 @@ try {
     // Ambil lima kunjungan terbaru beserta pasien, poliklinik, dan dokter penanggung jawab.
     $recentStmt = $Conn->prepare(
         "SELECT e.encounterId, e.EncounterCode, e.registrationDatetime, e.status,
-                p.name AS patientName, pc.name AS polyclinicName, doctor.doctorName
+                p.name AS patientName, pc.polyclinicName AS polyclinicName, doctor.doctorName
          FROM encounter AS e
          INNER JOIN patient AS p ON p.patientId = e.patientId
          LEFT JOIN polyclinic AS pc ON pc.polyclinicId = e.polyclinicId
@@ -122,14 +122,14 @@ try {
 
     // Pilih lima poliklinik dengan kunjungan terbanyak pada tahun berjalan.
     $clinicStmt = $Conn->prepare(
-        "SELECT pc.polyclinicId, pc.name, COUNT(*) AS total
+        "SELECT pc.polyclinicId, pc.polyclinicName AS name, COUNT(*) AS total
          FROM encounter AS e
          INNER JOIN polyclinic AS pc ON pc.polyclinicId = e.polyclinicId
          WHERE e.registrationDatetime >= :yearStart
            AND e.registrationDatetime < :nextYearStart
            AND e.status NOT IN ('cancelled', 'entered-in-error')
-         GROUP BY pc.polyclinicId, pc.name
-         ORDER BY total DESC, pc.name ASC
+         GROUP BY pc.polyclinicId, pc.polyclinicName
+         ORDER BY total DESC, pc.polyclinicName ASC
          LIMIT 5"
     );
     $clinicStmt->execute([':yearStart' => $yearStart, ':nextYearStart' => $nextYearStart]);

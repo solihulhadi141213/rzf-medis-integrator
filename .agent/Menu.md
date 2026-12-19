@@ -23,12 +23,12 @@ Pada saat fitur mengarah pada Page=Fitur maka menu aktif
 - Sediaan Obat (index.php?Page=MedicationForm)
 - Denominator (index.php?Page=Denominator)
 - Numerator (index.php?Page=Numerator)
+- Unit/Satuan (index.php?Page=Unit)
 
 ### Master 
 - Supplier (index.php?Page=Supplier)
 - Tenaga Kesehatan (index.php?Page=MedicalPersonel)
 - Ruang Inap (index.php?Page=Inpatient)
-- Unit/Instalasi (index.php?Page=Unit)
 - Poliklinik (index.php?Page=Polyclinic)
 - Jadwal Praktek (index.php?Page=Schedule)
 - Pasien (index.php?Page=Pasien)

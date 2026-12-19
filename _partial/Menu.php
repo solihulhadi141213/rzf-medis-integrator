@@ -31,6 +31,7 @@
                 ['title' => 'Sediaan Obat', 'page' => 'MedicationForm'],
                 ['title' => 'Denominator', 'page' => 'Denominator'],
                 ['title' => 'Numerator', 'page' => 'Numerator'],
+                ['title' => 'Unit/Satuan', 'page' => 'Unit'],
             ],
         ],
         [
@@ -41,7 +42,6 @@
                 ['title' => 'Supplier', 'page' => 'Supplier'],
                 ['title' => 'Tenaga Kesehatan', 'page' => 'MedicalPersonel'],
                 ['title' => 'Ruang Inap', 'page' => 'Inpatient'],
-                ['title' => 'Unit/Instalasi', 'page' => 'Unit'],
                 ['title' => 'Poliklinik', 'page' => 'Polyclinic'],
                 ['title' => 'Jadwal Praktek', 'page' => 'Schedule'],
                 ['title' => 'Pasien', 'page' => 'Pasien'],

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 18, 2026 at 05:46 PM
+-- Generation Time: Dec 19, 2026 at 06:39 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -966,10 +966,10 @@ CREATE TABLE IF NOT EXISTS `patient` (
 DROP TABLE IF EXISTS `polyclinic`;
 CREATE TABLE IF NOT EXISTS `polyclinic` (
   `polyclinicId` int UNSIGNED NOT NULL AUTO_INCREMENT,
-  `satuSehatCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'OrgID from satusehat',
-  `polyclinicCode` varchar(20) NOT NULL COMMENT 'Kode poliklinik (lokal)',
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama poliklinik',
-  `status` tinyint(1) DEFAULT NULL COMMENT '0: Inactive | 1: Active',
+  `satuSehatCode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'ID location from satusehat',
+  `polyclinicCode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Kode poliklinik (lokal)',
+  `polyclinicName` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama poliklinik',
+  `polyclinicStatus` tinyint(1) DEFAULT NULL COMMENT '0: Inactive | 1: Active',
   `createdBy` int UNSIGNED DEFAULT NULL COMMENT 'Account ID From Account table',
   `createdDate` datetime DEFAULT CURRENT_TIMESTAMP COMMENT 'Timezone UTC',
   `updatedBy` int UNSIGNED DEFAULT NULL COMMENT 'Account ID From Account table',
@@ -1308,7 +1308,13 @@ CREATE TABLE IF NOT EXISTS `unit_reference` (
   `unitDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Penulisan Unit dalam matematis',
   `unitCode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'kode unit FHIR',
   `unitSystem` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Sistem referensi yang digunakan',
-  PRIMARY KEY (`unitReferenceId`)
+  `CreateAt` datetime NOT NULL COMMENT 'Tanggal dan Jam Dibuat',
+  `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Accountyang membuat ',
+  `UpdateAt` datetime DEFAULT NULL COMMENT 'Tanggal dan Jam Diperbaharui',
+  `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account yang memperbaharui',
+  PRIMARY KEY (`unitReferenceId`),
+  KEY `unit_create_to_account` (`CreateBy`),
+  KEY `unit_update_to_account` (`UpdateBy`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Referensi Satuan';
 
 --
@@ -1608,6 +1614,13 @@ ALTER TABLE `schedule`
 ALTER TABLE `supplier`
   ADD CONSTRAINT `create_to_account` FOREIGN KEY (`create_by`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `update_to_account` FOREIGN KEY (`update_by`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
+
+--
+-- Constraints for table `unit_reference`
+--
+ALTER TABLE `unit_reference`
+  ADD CONSTRAINT `unit_create_to_account` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `unit_update_to_account` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

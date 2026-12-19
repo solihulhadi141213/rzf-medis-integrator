@@ -22,6 +22,7 @@
         'Denominator'    => '_Page/Denominator/ModalDenominator.php',
         'Numerator'      => '_Page/Numerator/ModalNumerator.php',
         'BodySite'  => '_Page/BodySite/ModalBodySite.php',
+        'Unit'      => '_Page/Unit/ModalUnit.php',
         'icd'       => '_Page/Icd/ModalIcd.php',
         'Procedure' => '_Page/Procedure/ModalProcedure.php',
         'Supplier'  => '_Page/Supplier/ModalSupplier.php',

@@ -154,12 +154,16 @@
                     unitName,
                     unitDisplay,
                     unitCode,
-                    unitSystem
+                    unitSystem,
+                    CreateAt,
+                    CreateBy
                 ) VALUES (
                     :unitName,
                     :unitDisplay,
                     :unitCode,
-                    :unitSystem
+                    :unitSystem,
+                    :createAt,
+                    :createBy
                 )";
 
         $stmt = $Conn->prepare($sql);
@@ -167,7 +171,9 @@
             ':unitName' => $unitName,
             ':unitDisplay' => $unitDisplay,
             ':unitCode' => $unitCode,
-            ':unitSystem' => $unitSystem
+            ':unitSystem' => $unitSystem,
+            ':createAt' => gmdate('Y-m-d H:i:s'),
+            ':createBy' => $loggedInAccountId
         ]);
 
         $newId = (int) $Conn->lastInsertId();
