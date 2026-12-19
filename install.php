@@ -160,7 +160,7 @@
     <link rel="manifest" href="assets/favicon/site.webmanifest">
     <link rel="stylesheet" href="assets/fonts/fonts.css">
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="node_modules/sweetalert2/dist/sweetalert2.min.css">
 </head>
 <body>
 <header class="site-header">
@@ -319,7 +319,7 @@
 <?php endif; ?>
 
 <script src="assets/js/install.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26/dist/sweetalert2.all.min.js"></script>
+<script src="node_modules/sweetalert2/dist/sweetalert2.min.js"></script>
 <?php if ($databaseSetupSuccess): ?>
 <script>
 if (window.Swal) {

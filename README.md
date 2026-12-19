@@ -58,6 +58,7 @@ Saat ini aplikasi telah memiliki fitur berikut.
 - Permission Management: pengaturan hak akses fitur berdasarkan akun.
 - Account Level: pengelolaan level akses melalui filter, paging, detail, tambah, edit, dan hapus; setiap aksi memeriksa permission terkait. Hak fitur dipilih berdasarkan kategori dan disimpan pada `account_level_reference`; pengeditan menyelaraskan referensi yang ditambah atau dihapus. Pengurutan awal menggunakan ID terbaru, dan penghapusan level sendiri dilarang. Dialog konfirmasi hapus menggunakan ukuran ringkas, tombol aksi seragam, dan peringatan `alert-warning`.
 - Account Request: pengelolaan permintaan akses pengguna (`account_request`) melalui halaman `index.php?Page=AccountRequest` dengan filter, paging, detail (termasuk metadata `create_at` dan `update_at` sesuai zona waktu pengguna), penerimaan/penolakan permintaan akses, edit, hapus, dan export Excel (`.xlsx`). Data yang sudah berstatus `Diterima` tidak dapat diubah atau dihapus. Saat diterima, sistem membuat password acak alfanumerik (12 karakter), menyimpannya dalam bentuk hash ke tabel `account`, memperbarui `account_request`, dan mengirimkan rincian akses melalui Email Gateway aktif; saat ditolak, alasan penolakan wajib diisi dan dikirimkan melalui Email Gateway aktif. Validasi edit memastikan format email & kontak valid serta tidak duplikat. Modal export menampilkan jumlah baris data terbaru secara dinamis saat dibuka.
+- Lupa / Reset Password: tautan "Lupa password?" di halaman login membuka modal email dan captcha. Sistem memvalidasi captcha, memastikan email terdaftar di `account`, dan menolak permintaan baru selama masih ada token yang belum kedaluwarsa dan belum digunakan di `account_reset_password`. Token acak 16 karakter berlaku 24 jam dan dikirim lewat Email Gateway aktif sebagai tautan `base_url/ResetPassword.php?token=...` (`base_url` dari tabel `setting`). Jika email gagal terkirim, token dihapus agar pengguna dapat mencoba lagi. Halaman `ResetPassword.php` memvalidasi token (ada, masih berlaku, belum digunakan) sebelum menampilkan form password baru (6–20 karakter, disimpan sebagai hash). Token ditandai `usedAt` dalam transaksi yang sama, lalu pengguna diarahkan kembali ke halaman login.
 - Logout: mengakhiri sesi dan menonaktifkan token jika diperlukan.
 ![Authentication & Credential Lifecycle Workflow](Storage\Documentation\workflow-credential.svg)
 
@@ -365,7 +366,11 @@ Dependensi aplikasi yang dikelola Composer:
 - `vlucas/phpdotenv`: membaca konfigurasi dari `.env`.
 - `erusev/parsedown`: merender dokumentasi Markdown pada halaman utama.
 - `phpoffice/phpspreadsheet`: generate dan export file Excel (`.xlsx`) untuk data region dan master tenaga medis.
-- SweetAlert2 11.26.26: menampilkan konfirmasi setelah pengaturan database berhasil, dimuat dari CDN jsDelivr.
+
+Dependensi aplikasi yang dikelola NPM (folder `node_modules`):
+
+- `bootstrap`, `bootstrap-icons`, `jquery`, `select2`, `select2-bootstrap-5-theme`, `apexcharts`: tampilan dan interaksi halaman.
+- `sweetalert2`: menampilkan notifikasi tautan reset password pada halaman login dan konfirmasi setelah pengaturan database berhasil pada `install.php`.
 
 Dependensi pengembangan dan pemeriksaan kualitas tersedia pada `require-dev` di `composer.json`.
 
@@ -408,6 +413,12 @@ composer install
 ```
 
 Perintah ini memasang Dotenv untuk membaca konfigurasi lokal dan Parsedown untuk menampilkan README pada halaman utama.
+
+Pasang juga dependensi NPM (folder `node_modules` tidak disimpan di repository):
+
+```bash
+npm install
+```
 
 ---
 

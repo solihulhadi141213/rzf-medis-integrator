@@ -15,6 +15,9 @@
     <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css" />
 
+    <!-- SweetAlert2 (dari node_modules) untuk notifikasi tautan reset password -->
+    <link rel="stylesheet" href="node_modules/sweetalert2/dist/sweetalert2.min.css" />
+
     <!-- Font (Poppins) & CSS halaman login -->
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
     <link rel="stylesheet" href="assets/css/login.css?v=2" />
@@ -81,7 +84,7 @@
             </div>
 
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
-              <a href="lupa_password.html" id="linkLupaPassword" class="small fw-medium text-decoration-none">
+              <a href="javascript:void(0);" id="linkLupaPassword" class="small fw-medium text-decoration-none">
                 Lupa password?
               </a>
             </div>
@@ -192,9 +195,57 @@
         </div>
     </div>
 
+    <!-- Modal Lupa Password -->
+    <div class="modal fade" id="ModalLupaPassword" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <form action="javascript:void(0);" method="POST" id="FormLupaPassword" autocomplete="off">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-dark"><i class="bi bi-key"></i> Lupa Password</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="lupa_email" class="form-label">Email <span class="text-required">*</span></label>
+                                <input type="email" class="form-control" id="lupa_email" name="email" placeholder="Masukkan email akun Anda" required maxlength="255">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="lupa_captcha" class="form-label">Captcha <span class="text-required">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light" id="captchaSoalLupa"></span>
+                                    <input type="text" class="form-control" id="lupa_captcha" name="captcha" placeholder="Masukkan jawaban" required maxlength="2" inputmode="numeric">
+                                    <button type="button" class="btn btn-outline-secondary" id="ReloadCaptchaLupa" title="Muat ulang captcha" aria-label="Muat ulang captcha"><i class="bi bi-arrow-clockwise"></i></button>
+                                    <input type="hidden" name="captcha_token" id="lupa_captcha_token">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12" id="NotifikasiLupaPassword">
+                                <!-- Notifikasi Lupa Password Akan Muncul Disini -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-simpan btn-rounded" id="ButtonLupaPassword">
+                            <i class="bi bi-send"></i> Reset Password
+                        </button>
+                        <button type="button" class="btn btn-batal btn-rounded" data-bs-dismiss="modal">
+                            <i class="bi bi-x-circle"></i> Tutup
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script src="node_modules/jquery/dist/jquery.min.js"></script>
     <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="_Page/Login/Login.js?v=3"></script>
+    <script src="node_modules/sweetalert2/dist/sweetalert2.min.js"></script>
+    <script src="assets/js/reset-password.js?v=1"></script>
 
     <!-- Toast sukses (pola sama dengan index.php) -->
     <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">

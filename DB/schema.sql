@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 19, 2026 at 06:39 PM
+-- Generation Time: Dec 19, 2026 at 07:26 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -113,6 +113,23 @@ CREATE TABLE IF NOT EXISTS `account_request` (
   `update_at` datetime DEFAULT NULL COMMENT 'Tanggal, Jam Terakhir Diperbaharui',
   PRIMARY KEY (`id_account_request`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Permintaan akses pengguna';
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `account_reset_password`
+--
+
+DROP TABLE IF EXISTS `account_reset_password`;
+CREATE TABLE IF NOT EXISTS `account_reset_password` (
+  `resetId` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `accountId` int UNSIGNED NOT NULL,
+  `resetToken` varchar(255) NOT NULL,
+  `expiredAt` datetime NOT NULL COMMENT 'Tanggal & Waktu expired',
+  `usedAt` datetime DEFAULT NULL COMMENT 'Tanggal & waktu Digunakan',
+  PRIMARY KEY (`resetId`),
+  KEY `reset_to_account` (`accountId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Reset atau lupa password';
 
 -- --------------------------------------------------------
 
@@ -1341,6 +1358,12 @@ ALTER TABLE `account_level_reference`
 ALTER TABLE `account_permission`
   ADD CONSTRAINT `permission_to_account` FOREIGN KEY (`accountId`) REFERENCES `account` (`accountId`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `permission_to_features` FOREIGN KEY (`id_service_feature`) REFERENCES `service_feature` (`id_service_feature`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `account_reset_password`
+--
+ALTER TABLE `account_reset_password`
+  ADD CONSTRAINT `reset_to_account` FOREIGN KEY (`accountId`) REFERENCES `account` (`accountId`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `account_token`
