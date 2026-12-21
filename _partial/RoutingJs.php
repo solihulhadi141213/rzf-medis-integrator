@@ -17,8 +17,8 @@
         echo $scriptTag('_Page/Dashboard/Dashboard.js');
     }
 
-    // Select2 (diperlukan oleh halaman Procedure, EpisodeOfCare, MedicationForm, Supplier, dan Schedule).
-    if (in_array($activePage, ['Procedure', 'EpisodeOfCare', 'MedicationForm', 'Supplier', 'Schedule'], true)) {
+    // Select2 (diperlukan oleh halaman Procedure, EpisodeOfCare, MedicationForm, Supplier, Schedule, dan Pasien).
+    if (in_array($activePage, ['Procedure', 'EpisodeOfCare', 'MedicationForm', 'Supplier', 'Schedule', 'Pasien'], true)) {
         echo $scriptTag('node_modules/select2/dist/js/select2.min.js');
     }
 
@@ -39,6 +39,7 @@
         'icd'      => '_Page/Icd/Icd.js',
         'Supplier' => '_Page/Supplier/Supplier.js',
         'MedicalPersonel' => '_Page/MedicalPersonel/MedicalPersonel.js',
+        'Pasien'          => '_Page/Pasien/Pasien.js',
         'Inpatient'      => '_Page/Inpatient/Inpatient.js',
 
         // Setting

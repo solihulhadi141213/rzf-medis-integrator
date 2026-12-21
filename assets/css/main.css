@@ -764,7 +764,9 @@ textarea:focus-visible {
 .supplier-card .app-card-header,
 .supplier-card .app-card-footer,
 .medical-personel-card .app-card-header,
-.medical-personel-card .app-card-footer {
+.medical-personel-card .app-card-footer,
+.patient-card .app-card-header,
+.patient-card .app-card-footer {
   border: 0 !important;
 }
 
@@ -775,12 +777,14 @@ textarea:focus-visible {
 }
 
 #tabel_supplier,
-#tabel_medical_personel {
+#tabel_medical_personel,
+#tabel_pasien {
   transition: filter 200ms ease, opacity 150ms ease;
 }
 
 .dropzone-supplier,
-.dropzone-medical-personel {
+.dropzone-medical-personel,
+.dropzone-patient {
   min-height: 132px;
   padding: 1.5rem 1rem;
   display: flex;
@@ -802,19 +806,24 @@ textarea:focus-visible {
 .dropzone-supplier:focus-visible,
 .dropzone-medical-personel:hover,
 .dropzone-medical-personel.drag-over,
-.dropzone-medical-personel:focus-visible {
+.dropzone-medical-personel:focus-visible,
+.dropzone-patient:hover,
+.dropzone-patient.drag-over,
+.dropzone-patient:focus-visible {
   background: #edf5fb;
   border-color: var(--brand-blue);
 }
 
 .dropzone-supplier:focus-visible,
-.dropzone-medical-personel:focus-visible {
+.dropzone-medical-personel:focus-visible,
+.dropzone-patient:focus-visible {
   outline: 0;
   box-shadow: 0 0 0 0.25rem rgba(26, 114, 176, 0.25);
 }
 
 .dropzone-supplier i,
-.dropzone-medical-personel i {
+.dropzone-medical-personel i,
+.dropzone-patient i {
   font-size: 2rem;
 }
 
@@ -823,7 +832,8 @@ textarea:focus-visible {
   font-weight: 500;
 }
 
-.supplier-import-results {
+.supplier-import-results,
+.patient-import-results {
   max-height: 300px;
   overflow-y: auto;
   border: 1px solid #dee2e6;
@@ -832,7 +842,8 @@ textarea:focus-visible {
   background: #f8f9fa;
 }
 
-.supplier-import-results:empty {
+.supplier-import-results:empty,
+.patient-import-results:empty {
   display: none;
 }
 
@@ -849,14 +860,16 @@ textarea:focus-visible {
   overflow-y: auto;
 }
 
-.medical-personel-scroll-form .modal-content > form {
+.medical-personel-scroll-form .modal-content > form,
+.patient-scroll-form .modal-content > form {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
   min-height: 0;
 }
 
-.medical-personel-scroll-form .modal-body {
+.medical-personel-scroll-form .modal-body,
+.patient-scroll-form .modal-body {
   min-height: 0;
   overflow-y: auto;
 }

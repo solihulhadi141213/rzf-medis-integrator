@@ -73,6 +73,7 @@ Pada saat fitur mengarah pada Page=Fitur maka menu aktif
 - Akses Pengguna (index.php?Page=Account)
 - Pengajuan Akses (index.php?Page=AccountRequest)
 - Log Aktivitas (index.php?Page=Logging)
+- Log API (index.php?Page=ApiLog)
 - Pencadangan (index.php?Page=Backup)
 - Muat Ulang (index.php?Page=Reset)
 

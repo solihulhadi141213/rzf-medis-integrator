@@ -116,6 +116,7 @@
                 ['title' => 'Akses Pengguna', 'page' => 'Account'],
                 ['title' => 'Pengajuan Akses', 'page' => 'AccountRequest'],
                 ['title' => 'Log Aktivitas', 'page' => 'Logging'],
+                ['title' => 'Log API', 'page' => 'ApiLog'],
                 ['title' => 'Pencadangan', 'page' => 'Backup'],
                 ['title' => 'Muat Ulang', 'page' => 'Reset'],
             ],

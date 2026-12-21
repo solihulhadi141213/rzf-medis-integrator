@@ -1037,6 +1037,24 @@
                 "feature_description": "Menghapus data pasien",
                 "endpoint"           : "_API/Patient/DeletePatient.php",
                 "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Patient",
+                "feature_description": "Export data pasien ke format excel",
+                "endpoint"           : "_API/Patient/ExportPatient.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Import Patient",
+                "feature_description": "Export data pasien dari excel ke database",
+                "endpoint"           : "_API/Patient/ImportPatient.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Riwayat Kunjungan",
+                "feature_description": "Menampilkan riwayat kunjungan pasien",
+                "endpoint"           : "_API/Patient/RiwayatKunjungan.php",
+                "permission_access"  : true
             }
         ]
     },
