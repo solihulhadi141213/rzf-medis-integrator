@@ -20,6 +20,7 @@
         'Supplier'  => '_Page/Supplier/Supplier.php',
         'MedicalPersonel' => '_Page/MedicalPersonel/MedicalPersonel.php',
         'Pasien'          => '_Page/Pasien/Pasien.php',
+        'Kunjungan'       => '_Page/Kunjungan/Kunjungan.php',
         'Inpatient'      => '_Page/Inpatient/Inpatient.php',
 
         // Setting

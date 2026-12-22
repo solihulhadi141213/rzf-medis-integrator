@@ -766,7 +766,9 @@ textarea:focus-visible {
 .medical-personel-card .app-card-header,
 .medical-personel-card .app-card-footer,
 .patient-card .app-card-header,
-.patient-card .app-card-footer {
+.patient-card .app-card-footer,
+.encounter-card .app-card-header,
+.encounter-card .app-card-footer {
   border: 0 !important;
 }
 
@@ -778,7 +780,8 @@ textarea:focus-visible {
 
 #tabel_supplier,
 #tabel_medical_personel,
-#tabel_pasien {
+#tabel_pasien,
+#tabel_kunjungan {
   transition: filter 200ms ease, opacity 150ms ease;
 }
 
@@ -2266,4 +2269,19 @@ body.sidebar-collapsed .main-wrapper {
     min-width: 640px;
     font-size: 14px;
   }
+}
+
+/* Select2 pasien pada form kunjungan berdampingan dengan tombol tambah pasien. */
+.encounter-select2-wrap {
+  min-width: 0;
+}
+
+.encounter-select2-wrap:not(:last-child) .select2-container--bootstrap-5 .select2-selection {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Section Detail Kunjungan: isi card diberi jarak dari tepi, sejajar dengan judul card. */
+#ViewDetailKunjungan .app-card-body {
+  padding: 4px 20px 20px;
 }

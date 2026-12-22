@@ -49,10 +49,11 @@ try {
     }
 
     $photoName = patientStorePhoto($upload);
-    patientInsert($data, $photoName, (int)$SessionIdAkses);
+    $patientId = patientInsert($data, $photoName, (int)$SessionIdAkses);
     $Conn->commit();
 
-    patientJson(['status' => 'success', 'message' => 'Patient was added successfully.']);
+    // patientId dipakai modal tambah kunjungan untuk langsung memilih pasien baru
+    patientJson(['status' => 'success', 'message' => 'Patient was added successfully.', 'patientId' => $patientId]);
 } catch (InvalidArgumentException $exception) {
     if ($Conn->inTransaction()) {
         $Conn->rollBack();
