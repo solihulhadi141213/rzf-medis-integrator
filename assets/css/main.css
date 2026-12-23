@@ -2300,3 +2300,527 @@ body.sidebar-collapsed .main-wrapper {
   border-color: var(--brand-green);
   box-shadow: none;
 }
+
+/* ====================================================================
+   9. TEMA UI MODERN (gaya material, ditulis manual tanpa pustaka tambahan)
+   Hanya mengatur warna, bayangan, radius, tipografi, dan jarak.
+   Tidak mengubah display, position, z-index, overflow, atau transisi
+   komponen interaktif (modal, dropdown, Select2), sehingga perilaku
+   JavaScript tetap sama.
+   ==================================================================== */
+
+/* ---------- 9.1 Palet warna global Bootstrap ---------- */
+:root {
+  --app-primary: var(--brand-blue);
+  --app-success: var(--brand-green);
+  --app-danger: var(--brand-red);
+  --app-warning: #e4a11b;
+  --app-info: #3a9fc8;
+  --app-secondary: #6b7a90;
+  --app-dark: #2b2f36;
+
+  --bs-primary: #1a72ad;
+  --bs-primary-rgb: 26, 114, 173;
+  --bs-primary-text-emphasis: #0e4469;
+  --bs-primary-bg-subtle: #e3eef6;
+  --bs-primary-border-subtle: #a9cbe2;
+
+  --bs-secondary: #6b7a90;
+  --bs-secondary-rgb: 107, 122, 144;
+  --bs-secondary-text-emphasis: #3c4553;
+  --bs-secondary-bg-subtle: #eef1f5;
+  --bs-secondary-border-subtle: #c7cfda;
+
+  --bs-success: #76c010;
+  --bs-success-rgb: 118, 192, 16;
+  --bs-success-text-emphasis: #3d6408;
+  --bs-success-bg-subtle: #eef7e1;
+  --bs-success-border-subtle: #c3e39a;
+
+  --bs-danger: #d64545;
+  --bs-danger-rgb: 214, 69, 69;
+  --bs-danger-text-emphasis: #8a2323;
+  --bs-danger-bg-subtle: #fbe9e9;
+  --bs-danger-border-subtle: #efb3b3;
+
+  --bs-warning: #e4a11b;
+  --bs-warning-rgb: 228, 161, 27;
+  --bs-warning-text-emphasis: #7a5308;
+  --bs-warning-bg-subtle: #fdf3df;
+  --bs-warning-border-subtle: #f3d391;
+
+  --bs-info: #3a9fc8;
+  --bs-info-rgb: 58, 159, 200;
+  --bs-info-text-emphasis: #1c5a73;
+  --bs-info-bg-subtle: #e4f3f9;
+  --bs-info-border-subtle: #a6d6ea;
+
+  --bs-dark: #2b2f36;
+  --bs-dark-rgb: 43, 47, 54;
+
+  --bs-link-color: #1a72ad;
+  --bs-link-color-rgb: 26, 114, 173;
+  --bs-link-hover-color: #155e8e;
+  --bs-link-hover-color-rgb: 21, 94, 142;
+
+  /* Tipografi */
+  --bs-font-sans-serif: 'Roboto', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
+  --bs-heading-color: var(--text-dark);
+
+  /* Bayangan bertingkat ala material */
+  --app-shadow-1: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04);
+  --app-shadow-2: 0 4px 18px -2px rgba(0, 0, 0, 0.1), 0 14px 26px -4px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- 9.2 Tipografi ---------- */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: 0.005em;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+}
+
+.page-title {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.app-card-title,
+.dash-card-title {
+  font-weight: 500;
+}
+
+.modal-title {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+small,
+.small,
+.form-text {
+  letter-spacing: 0.01em;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* ---------- 9.3 Label form ---------- */
+.form-label,
+.modal-body .form-label {
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #3b4250;
+  letter-spacing: 0.01em;
+}
+
+.form-check-label {
+  font-size: 0.9375rem;
+}
+
+/* ---------- 9.4 Card ---------- */
+.card {
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: 12px;
+  --bs-card-inner-border-radius: 12px;
+  box-shadow: var(--app-shadow-1);
+}
+
+.app-card,
+.card-data,
+.dash-card {
+  border-color: transparent;
+  box-shadow: var(--app-shadow-1);
+}
+
+.card .card-header,
+.app-card-header {
+  border-bottom-color: #eef0f3;
+}
+
+.card .card-footer,
+.app-card-footer {
+  border-top-color: #eef0f3;
+}
+
+/* ---------- 9.5 Tombol ---------- */
+/* Varian warna Bootstrap: tanpa border, huruf kapital, dan bayangan berwarna. */
+.btn-primary {
+  --bs-btn-bg: #1a72ad;
+  --bs-btn-border-color: #1a72ad;
+  --bs-btn-hover-bg: #155e8e;
+  --bs-btn-hover-border-color: #155e8e;
+  --bs-btn-active-bg: #124f78;
+  --bs-btn-active-border-color: #124f78;
+  --bs-btn-disabled-bg: #1a72ad;
+  --bs-btn-disabled-border-color: #1a72ad;
+  --app-btn-shadow-rgb: 26, 114, 173;
+}
+
+.btn-secondary {
+  --bs-btn-bg: #6b7a90;
+  --bs-btn-border-color: #6b7a90;
+  --bs-btn-hover-bg: #5a687c;
+  --bs-btn-hover-border-color: #5a687c;
+  --bs-btn-active-bg: #4d596b;
+  --bs-btn-active-border-color: #4d596b;
+  --bs-btn-disabled-bg: #6b7a90;
+  --bs-btn-disabled-border-color: #6b7a90;
+  --app-btn-shadow-rgb: 107, 122, 144;
+}
+
+.btn-success {
+  --bs-btn-bg: #76c010;
+  --bs-btn-border-color: #76c010;
+  --bs-btn-hover-bg: #69ab0d;
+  --bs-btn-hover-border-color: #69ab0d;
+  --bs-btn-active-bg: #5c960b;
+  --bs-btn-active-border-color: #5c960b;
+  --bs-btn-disabled-bg: #76c010;
+  --bs-btn-disabled-border-color: #76c010;
+  --app-btn-shadow-rgb: 118, 192, 16;
+}
+
+.btn-danger {
+  --bs-btn-bg: #d64545;
+  --bs-btn-border-color: #d64545;
+  --bs-btn-hover-bg: #c03636;
+  --bs-btn-hover-border-color: #c03636;
+  --bs-btn-active-bg: #a92e2e;
+  --bs-btn-active-border-color: #a92e2e;
+  --bs-btn-disabled-bg: #d64545;
+  --bs-btn-disabled-border-color: #d64545;
+  --app-btn-shadow-rgb: 214, 69, 69;
+}
+
+.btn-warning {
+  --bs-btn-color: #1a1a1a;
+  --bs-btn-bg: #e4a11b;
+  --bs-btn-border-color: #e4a11b;
+  --bs-btn-hover-color: #1a1a1a;
+  --bs-btn-hover-bg: #d39314;
+  --bs-btn-hover-border-color: #d39314;
+  --bs-btn-active-color: #1a1a1a;
+  --bs-btn-active-bg: #bd8311;
+  --bs-btn-active-border-color: #bd8311;
+  --bs-btn-disabled-color: #1a1a1a;
+  --bs-btn-disabled-bg: #e4a11b;
+  --bs-btn-disabled-border-color: #e4a11b;
+  --app-btn-shadow-rgb: 228, 161, 27;
+}
+
+.btn-info {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #3a9fc8;
+  --bs-btn-border-color: #3a9fc8;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #2f8bb0;
+  --bs-btn-hover-border-color: #2f8bb0;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #287898;
+  --bs-btn-active-border-color: #287898;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #3a9fc8;
+  --bs-btn-disabled-border-color: #3a9fc8;
+  --app-btn-shadow-rgb: 58, 159, 200;
+}
+
+.btn-dark {
+  --bs-btn-bg: #2b2f36;
+  --bs-btn-border-color: #2b2f36;
+  --bs-btn-hover-bg: #1f2227;
+  --bs-btn-hover-border-color: #1f2227;
+  --bs-btn-active-bg: #16181c;
+  --bs-btn-active-border-color: #16181c;
+  --app-btn-shadow-rgb: 43, 47, 54;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-success,
+.btn-danger,
+.btn-warning,
+.btn-info,
+.btn-dark {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  box-shadow: 0 4px 9px -4px rgba(var(--app-btn-shadow-rgb), 0.55);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-success:hover,
+.btn-danger:hover,
+.btn-warning:hover,
+.btn-info:hover,
+.btn-dark:hover,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-success:focus-visible,
+.btn-danger:focus-visible,
+.btn-warning:focus-visible,
+.btn-info:focus-visible,
+.btn-dark:focus-visible {
+  box-shadow:
+    0 8px 9px -4px rgba(var(--app-btn-shadow-rgb), 0.3),
+    0 4px 18px 0 rgba(var(--app-btn-shadow-rgb), 0.2);
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-success:active,
+.btn-danger:active,
+.btn-warning:active,
+.btn-info:active,
+.btn-dark:active {
+  box-shadow: 0 2px 6px -2px rgba(var(--app-btn-shadow-rgb), 0.5);
+}
+
+/* Outline: garis lebih tegas dan latar transparan lembut saat hover */
+.btn-outline-primary {
+  --bs-btn-color: #1a72ad;
+  --bs-btn-border-color: #1a72ad;
+  --bs-btn-hover-color: #1a72ad;
+  --bs-btn-hover-bg: rgba(26, 114, 173, 0.08);
+  --bs-btn-hover-border-color: #155e8e;
+  --bs-btn-active-color: #155e8e;
+  --bs-btn-active-bg: rgba(26, 114, 173, 0.16);
+  --bs-btn-active-border-color: #155e8e;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #5a687c;
+  --bs-btn-border-color: #b9c2cf;
+  --bs-btn-hover-color: #3c4553;
+  --bs-btn-hover-bg: rgba(107, 122, 144, 0.08);
+  --bs-btn-hover-border-color: #6b7a90;
+  --bs-btn-active-color: #3c4553;
+  --bs-btn-active-bg: rgba(107, 122, 144, 0.16);
+  --bs-btn-active-border-color: #6b7a90;
+}
+
+.btn-outline-success {
+  --bs-btn-color: #5c960b;
+  --bs-btn-border-color: #76c010;
+  --bs-btn-hover-color: #4d7d09;
+  --bs-btn-hover-bg: rgba(118, 192, 16, 0.1);
+  --bs-btn-hover-border-color: #69ab0d;
+  --bs-btn-active-color: #4d7d09;
+  --bs-btn-active-bg: rgba(118, 192, 16, 0.18);
+  --bs-btn-active-border-color: #69ab0d;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: #d64545;
+  --bs-btn-border-color: #d64545;
+  --bs-btn-hover-color: #c03636;
+  --bs-btn-hover-bg: rgba(214, 69, 69, 0.08);
+  --bs-btn-hover-border-color: #c03636;
+  --bs-btn-active-color: #a92e2e;
+  --bs-btn-active-bg: rgba(214, 69, 69, 0.16);
+  --bs-btn-active-border-color: #c03636;
+}
+
+.btn-outline-warning {
+  --bs-btn-color: #b17a0c;
+  --bs-btn-border-color: #e4a11b;
+  --bs-btn-hover-color: #8f6209;
+  --bs-btn-hover-bg: rgba(228, 161, 27, 0.1);
+  --bs-btn-hover-border-color: #d39314;
+  --bs-btn-active-color: #8f6209;
+  --bs-btn-active-bg: rgba(228, 161, 27, 0.18);
+  --bs-btn-active-border-color: #d39314;
+}
+
+.btn-outline-info {
+  --bs-btn-color: #2f8bb0;
+  --bs-btn-border-color: #3a9fc8;
+  --bs-btn-hover-color: #287898;
+  --bs-btn-hover-bg: rgba(58, 159, 200, 0.1);
+  --bs-btn-hover-border-color: #2f8bb0;
+  --bs-btn-active-color: #287898;
+  --bs-btn-active-bg: rgba(58, 159, 200, 0.18);
+  --bs-btn-active-border-color: #2f8bb0;
+}
+
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-success,
+.btn-outline-danger,
+.btn-outline-warning,
+.btn-outline-info {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+/* Ukuran huruf tombol kapital sedikit diperkecil agar proporsional */
+.btn-primary:not(.btn-sm),
+.btn-secondary:not(.btn-sm),
+.btn-success:not(.btn-sm),
+.btn-danger:not(.btn-sm),
+.btn-warning:not(.btn-sm),
+.btn-info:not(.btn-sm),
+.btn-dark:not(.btn-sm),
+.btn-outline-primary:not(.btn-sm),
+.btn-outline-secondary:not(.btn-sm),
+.btn-outline-success:not(.btn-sm),
+.btn-outline-danger:not(.btn-sm),
+.btn-outline-warning:not(.btn-sm),
+.btn-outline-info:not(.btn-sm) {
+  font-size: 0.8125rem;
+}
+
+.btn-sm.btn-primary,
+.btn-sm.btn-secondary,
+.btn-sm.btn-success,
+.btn-sm.btn-danger,
+.btn-sm.btn-warning,
+.btn-sm.btn-info,
+.btn-sm.btn-dark,
+.btn-sm.btn-outline-primary,
+.btn-sm.btn-outline-secondary,
+.btn-sm.btn-outline-success,
+.btn-sm.btn-outline-danger,
+.btn-sm.btn-outline-warning,
+.btn-sm.btn-outline-info {
+  font-size: 0.75rem;
+}
+
+/* Tombol aplikasi (modal & toolbar) mengikuti gaya yang sama */
+.btn-simpan,
+.btn-batal,
+.toolbar-btn-primary,
+.toolbar-btn-muted {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.8125rem;
+}
+
+.btn-simpan {
+  box-shadow: 0 4px 9px -4px rgba(26, 114, 173, 0.55);
+}
+
+.btn-simpan:hover,
+.btn-simpan:focus-visible {
+  box-shadow:
+    0 8px 9px -4px rgba(26, 114, 173, 0.3),
+    0 4px 18px 0 rgba(26, 114, 173, 0.2);
+}
+
+.btn-simpan.btn-danger {
+  box-shadow: 0 4px 9px -4px rgba(214, 69, 69, 0.55);
+}
+
+.btn-simpan.btn-danger:hover,
+.btn-simpan.btn-danger:focus-visible {
+  background: #c03636;
+  box-shadow:
+    0 8px 9px -4px rgba(214, 69, 69, 0.3),
+    0 4px 18px 0 rgba(214, 69, 69, 0.2);
+}
+
+.btn-batal:hover,
+.btn-batal:focus-visible {
+  border-color: var(--brand-red);
+}
+
+.toolbar-btn-primary {
+  box-shadow: 0 4px 9px -4px rgba(118, 192, 16, 0.6);
+}
+
+.toolbar-btn-primary:hover,
+.toolbar-btn-primary:focus-visible {
+  box-shadow:
+    0 8px 9px -4px rgba(118, 192, 16, 0.35),
+    0 4px 18px 0 rgba(118, 192, 16, 0.22);
+}
+
+/* ---------- 9.6 Badge & label ---------- */
+.badge {
+  --bs-badge-padding-x: 0.6em;
+  --bs-badge-padding-y: 0.4em;
+  --bs-badge-font-size: 0.75em;
+  --bs-badge-font-weight: 600;
+  --bs-badge-border-radius: 6px;
+  letter-spacing: 0.02em;
+}
+
+/* Badge berwarna memakai gaya "soft": latar pucat dan teks berwarna tegas.
+   Hanya untuk .badge, sehingga utilitas text-bg-* pada komponen lain (mis. toast) tidak berubah. */
+.badge.text-bg-primary {
+  color: var(--bs-primary-text-emphasis) !important;
+  background-color: var(--bs-primary-bg-subtle) !important;
+}
+
+.badge.text-bg-secondary {
+  color: var(--bs-secondary-text-emphasis) !important;
+  background-color: var(--bs-secondary-bg-subtle) !important;
+}
+
+.badge.text-bg-success {
+  color: var(--bs-success-text-emphasis) !important;
+  background-color: var(--bs-success-bg-subtle) !important;
+}
+
+.badge.text-bg-danger {
+  color: var(--bs-danger-text-emphasis) !important;
+  background-color: var(--bs-danger-bg-subtle) !important;
+}
+
+.badge.text-bg-warning {
+  color: var(--bs-warning-text-emphasis) !important;
+  background-color: var(--bs-warning-bg-subtle) !important;
+}
+
+.badge.text-bg-info {
+  color: var(--bs-info-text-emphasis) !important;
+  background-color: var(--bs-info-bg-subtle) !important;
+}
+
+.badge.text-bg-light {
+  color: #3c4553 !important;
+  background-color: #f1f3f6 !important;
+}
+
+/* Badge outline (mis. label "+ Tambah"): latar transparan, garis tegas */
+.badge.border {
+  border-width: 1px !important;
+}
+
+/* Tombol light (sudah berwarna khusus di bagian 7) mengikuti tipografi tombol lain */
+.btn-light {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.btn-light:not(.btn-sm) {
+  font-size: 0.8125rem;
+}
+
+/* ---------- 9.7 Checkbox, radio, dan switch ---------- */
+.form-check-input:checked {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.form-check-input:focus {
+  border-color: #a9cbe2;
+  box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.18);
+}
+
+.form-check-input[type="checkbox"]:indeterminate {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}

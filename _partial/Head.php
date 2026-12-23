@@ -74,6 +74,9 @@
     <link rel="stylesheet" href="node_modules/select2/dist/css/select2.min.css" />
     <link rel="stylesheet" href="node_modules/select2-bootstrap-5-theme/dist/select2-bootstrap-5-theme.min.css" />
 
+    <!-- Font lokal (Roboto, dll) -->
+    <link rel="stylesheet" href="assets/fonts/fonts.css?v=2" />
+
     <!-- Style aplikasi -->
-    <link rel="stylesheet" href="assets/css/main.css?v=25" />
+    <link rel="stylesheet" href="assets/css/main.css?v=26" />
 </head>

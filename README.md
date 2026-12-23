@@ -403,6 +403,11 @@ Dependensi aplikasi yang dikelola NPM (folder `node_modules`):
 
 Dependensi pengembangan dan pemeriksaan kualitas tersedia pada `require-dev` di `composer.json`.
 
+Font dan tema tampilan (tanpa pustaka tambahan):
+
+- Font lokal disimpan di `assets/fonts` dan didaftarkan pada `assets/fonts/fonts.css`, yang dimuat oleh `_partial/Head.php`. Roboto (Google Fonts, lisensi SIL OFL 1.1) disertakan sebagai variable font subset latin dan latin-ext (normal 300–700, italic 400) dan menjadi font utama aplikasi.
+- Bagian "9. Tema UI modern" pada `assets/css/main.css` mengatur palet warna global Bootstrap (`--bs-primary` = biru brand, `--bs-success` = hijau brand, `--bs-danger` = merah brand, serta secondary, warning, info, dan dark), tipografi, label form, bayangan card, tombol bergaya material (huruf kapital dan bayangan berwarna; efek tekan tanpa ripple JavaScript), badge "soft" untuk `.badge.text-bg-*`, dan warna checkbox/radio. Tema hanya mengubah warna, bayangan, radius, tipografi, dan jarak, tidak mengubah display, position, z-index, overflow, atau transisi komponen interaktif, sehingga perilaku JavaScript tetap sama.
+
 ---
 
 # Instalasi
