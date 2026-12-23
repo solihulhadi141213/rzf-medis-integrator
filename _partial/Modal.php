@@ -32,6 +32,7 @@
         'Pasien'    => '_Page/Pasien/ModalPasien.php',
         'Kunjungan' => '_Page/Kunjungan/ModalKunjungan.php',
         'Medication' => '_Page/Medication/ModalMedication.php',
+        'Observation' => '_Page/Observation/ModalObservation.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/ModalSettingGeneral.php',

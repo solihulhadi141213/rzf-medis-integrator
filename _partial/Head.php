@@ -78,5 +78,5 @@
     <link rel="stylesheet" href="assets/fonts/fonts.css?v=2" />
 
     <!-- Style aplikasi -->
-    <link rel="stylesheet" href="assets/css/main.css?v=26" />
+    <link rel="stylesheet" href="assets/css/main.css?v=27" />
 </head>

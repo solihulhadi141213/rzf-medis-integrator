@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 23, 2026 at 05:05 PM
+-- Generation Time: Dec 23, 2026 at 09:07 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -826,7 +826,8 @@ CREATE TABLE IF NOT EXISTS `observation_reference` (
   `unitCode` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Kode Unit Berdasarkan FHIR',
   `unitDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Nama unit berdasarkan FHIR',
   `unitSystem` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'System referensi yang digunakan',
-  `resultType` enum('Numeric','Decimal','Coded','Text') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Tipe hasil',
+  `resultType` enum('Numeric','Decimal','Coded','Boolean','Text') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Tipe hasil',
+  `InterpretationType` enum('Range','Coded','None') NOT NULL COMMENT 'Metode/Cara interpertasi hasil pemeriksaan',
   `allowSex` tinyint(1) NOT NULL COMMENT 'Jika hasil berkaitan dengan jenis kelamin',
   `allowAge` tinyint(1) NOT NULL COMMENT 'Jika hasil berkaitan dengan kelas usia',
   `status` tinyint(1) NOT NULL COMMENT '0: Deleted | 1 : Active',

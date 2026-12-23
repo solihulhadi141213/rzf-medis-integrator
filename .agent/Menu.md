@@ -46,9 +46,10 @@ Pada saat fitur mengarah pada Page=Fitur maka menu aktif
 - Service Request (index.php?Page=ServiceRequestResume)
 - Specimen (index.php?Page=SpecimenResume)
 - Imaging Study (index.php?Page=ImagingStudyResume)
+- Medication Statement (index.php?Page=MedicationStatementResume)
 - Medication Request (index.php?Page=MedicationRequestResume)
 - Medication Dispense (index.php?Page=MedicationDispenseResume)
-- CaComposition (index.php?Page=Composition)
+- Composition (index.php?Page=CompositionResume)
 - Care Plan (index.php?Page=CarePlanResume)
 
 ### Apotek
@@ -79,7 +80,7 @@ Pada saat fitur mengarah pada Page=Fitur maka menu aktif
 
 ### Setting
 - Pengaturan Umum (index.php?Page=SettingGeneral)
-- Satusehat (index.php?Page=Satusehat)
+- Satusehat (index.php?Page=SatuSehat)
 - Api Key (index.php?Page=ApiKey)
 - Email Gateway (index.php?Page=EmailGateway)
 - Google API (index.php?Page=GoogleApi)

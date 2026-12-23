@@ -37,7 +37,7 @@
         [
             'id' => 'menuMaster',
             'title' => 'Master',
-            'icon' => 'bi-pencil-square',
+            'icon' => 'bi-database-fill',
             'items' => [
                 ['title' => 'Supplier', 'page' => 'Supplier'],
                 ['title' => 'Tenaga Kesehatan', 'page' => 'MedicalPersonel'],
@@ -49,14 +49,37 @@
             ],
         ],
         [
+            'id' => 'menuRekamMedis',
+            'title' => 'Rekam Medis',
+            'icon' => 'bi-file-earmark-medical-fill',
+            'items' => [
+                ['title' => 'Encounter', 'page' => 'EncounterResume'],
+                ['title' => 'General Consent', 'page' => 'GeneralConsentResume'],
+                ['title' => 'Observation', 'page' => 'ObservationResume'],
+                ['title' => 'Condition', 'page' => 'ConditionResume'],
+                ['title' => 'Procedure', 'page' => 'ProcedureResume'],
+                ['title' => 'Allergy Intolerance', 'page' => 'AllergyIntoleranceResume'],
+                ['title' => 'Immunization', 'page' => 'ImmunizationResume'],
+                ['title' => 'Episode Of Care', 'page' => 'EpisodeOfCareResume'],
+                ['title' => 'Service Request', 'page' => 'ServiceRequestResume'],
+                ['title' => 'Specimen', 'page' => 'SpecimenResume'],
+                ['title' => 'Imaging Study', 'page' => 'ImagingStudyResume'],
+                ['title' => 'Medication Statement', 'page' => 'MedicationStatementResume'],
+                ['title' => 'Medication Request', 'page' => 'MedicationRequestResume'],
+                ['title' => 'Medication Dispense', 'page' => 'MedicationDispenseResume'],
+                ['title' => 'Composition', 'page' => 'CompositionResume'],
+                ['title' => 'Care Plan', 'page' => 'CarePlanResume'],
+            ],
+        ],
+        [
             'id' => 'menuApotek',
             'title' => 'Apotek',
             'icon' => 'bi-capsule',
             'items' => [
                 ['title' => 'Obat & Alkes', 'page' => 'Medication'],
                 ['title' => 'Stok Opname', 'page' => 'StokOpname'],
-                ['title' => 'Mutasi', 'page' => 'Mutasi'],
                 ['title' => 'Kadaluarsa', 'page' => 'Kadalruarsa'],
+                ['title' => 'Mutasi', 'page' => 'Mutasi'],
                 ['title' => 'Resep', 'page' => 'MedicationRequest'],
                 ['title' => 'Penyerahan Obat', 'page' => 'MedicationDispense'],
             ],
@@ -87,7 +110,7 @@
         [
             'id' => 'menuLaporan',
             'title' => 'Laporan',
-            'icon' => 'bi-graph-up',
+            'icon' => 'bi-bar-chart-line-fill',
             'items' => [
                 ['title' => 'Demografi', 'page' => 'Demografi'],
                 ['title' => 'Indikator Pelayanan', 'page' => 'Pelayanan'],
@@ -109,7 +132,7 @@
         [
             'id' => 'menuSistem',
             'title' => 'Sistem',
-            'icon' => 'bi-sliders',
+            'icon' => 'bi-hdd-stack-fill',
             'items' => [
                 ['title' => 'Kode Fitur', 'page' => 'Features'],
                 ['title' => 'Level Akses', 'page' => 'AccountLevel'],

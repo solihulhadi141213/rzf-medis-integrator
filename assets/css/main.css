@@ -2286,8 +2286,9 @@ body.sidebar-collapsed .main-wrapper {
   padding: 4px 20px 20px;
 }
 
-/* Select2 pada fitur Obat & Alkes: tinggi, border, dan radius disamakan dengan .form-select di dalam modal. */
-.medication-select2 .select2-container--bootstrap-5 .select2-selection--single {
+/* Select2 pada fitur Obat & Alkes dan Referensi Pemeriksaan: tinggi, border, dan radius disamakan dengan .form-select di dalam modal. */
+.medication-select2 .select2-container--bootstrap-5 .select2-selection--single,
+.observation-select2 .select2-container--bootstrap-5 .select2-selection--single {
   display: flex;
   align-items: center;
   min-height: 52px;
@@ -2296,7 +2297,9 @@ body.sidebar-collapsed .main-wrapper {
 }
 
 .medication-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
-.medication-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection {
+.medication-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
+.observation-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.observation-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection {
   border-color: var(--brand-green);
   box-shadow: none;
 }
