@@ -22,6 +22,7 @@
         'Pasien'          => '_Page/Pasien/Pasien.php',
         'Kunjungan'       => '_Page/Kunjungan/Kunjungan.php',
         'Inpatient'      => '_Page/Inpatient/Inpatient.php',
+        'Medication'     => '_Page/Medication/Medication.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.php',

@@ -31,6 +31,7 @@
         'Inpatient' => '_Page/Inpatient/ModalInpatient.php',
         'Pasien'    => '_Page/Pasien/ModalPasien.php',
         'Kunjungan' => '_Page/Kunjungan/ModalKunjungan.php',
+        'Medication' => '_Page/Medication/ModalMedication.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/ModalSettingGeneral.php',

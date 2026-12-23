@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 19, 2026 at 07:26 PM
+-- Generation Time: Dec 23, 2026 at 05:05 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -605,6 +605,23 @@ CREATE TABLE IF NOT EXISTS `inpatient_room` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `log`
+--
+
+DROP TABLE IF EXISTS `log`;
+CREATE TABLE IF NOT EXISTS `log` (
+  `id_log` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Log',
+  `accountId` int UNSIGNED NOT NULL COMMENT 'ID Account dari tabel account',
+  `logCategory` varchar(255) NOT NULL COMMENT 'Kategori aktivitas',
+  `logDescription` text NOT NULL COMMENT 'Gambaran aktivitas',
+  `logDatetime` datetime NOT NULL COMMENT 'Tanggal & waktu aktivitas',
+  PRIMARY KEY (`id_log`),
+  KEY `log_to_account` (`accountId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Berfungsi menyimpan log aktivitas pengguna';
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `medical_personel`
 --
 
@@ -665,9 +682,9 @@ CREATE TABLE IF NOT EXISTS `medication` (
   `medicationFormCode` varchar(50) DEFAULT NULL COMMENT 'Kode Sediaan',
   `medicationFormDisplay` varchar(255) DEFAULT NULL COMMENT 'Nama Sediaan',
   `medicationFormSystem` varchar(255) DEFAULT NULL COMMENT 'Sistem Sediaan (http://terminology.kemkes.go.id/CodeSystem/medication-form)',
-  `medicationTypeCode` varchar(50) DEFAULT NULL COMMENT 'Kode tipe Obat/Alkes',
-  `medicationTypeDisplay` varchar(255) DEFAULT NULL COMMENT 'Nama tipe Obat/Alkes',
-  `medicationTypeSystem` varchar(255) DEFAULT NULL COMMENT 'Sistem tipe Obat/Alkes',
+  `medicationTypeCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Kode tipe Racikan/Bukan (NC, SD, EP)',
+  `medicationTypeDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Display tipe Racikan/Bukan ',
+  `medicationTypeSystem` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Sistem tipe Racikan/Bukan https://terminology.kemkes.go.id/CodeSystem/medication-type',
   `manufacturerId` varchar(50) DEFAULT NULL COMMENT 'ID manufactur',
   `manufacturerName` varchar(255) DEFAULT NULL COMMENT 'Nama manufactur',
   `medicationIngredient` json DEFAULT NULL COMMENT 'Kandungan zat aktif',
@@ -675,9 +692,15 @@ CREATE TABLE IF NOT EXISTS `medication` (
   `ActualStock` decimal(15,2) UNSIGNED DEFAULT NULL COMMENT 'Stok Aktual',
   `MinimumStock` decimal(15,2) UNSIGNED DEFAULT NULL COMMENT 'Stok Minimum',
   `medicationStatus` enum('Available','Registered','Deleted') NOT NULL DEFAULT 'Available' COMMENT 'Status ketersediaan',
+  `createAt` datetime NOT NULL COMMENT 'Tanggal dan waktu dibuat',
+  `updateAt` datetime DEFAULT NULL COMMENT 'Tanggal dan waktu diupdate',
+  `createBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account pembuat',
+  `updateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account yang mengupdate',
   PRIMARY KEY (`medicationId`),
   UNIQUE KEY `medicationLocalCode` (`medicationLocalCode`),
-  UNIQUE KEY `medicationLocalUid` (`satuSehatCode`)
+  UNIQUE KEY `medicationLocalUid` (`satuSehatCode`),
+  KEY `medication_to_creator` (`createBy`),
+  KEY `medication_to_updater` (`updateBy`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Master Obat';
 
 -- --------------------------------------------------------
@@ -739,7 +762,8 @@ CREATE TABLE IF NOT EXISTS `medication_multi_form` (
   `medicationFormDisplay` varchar(255) DEFAULT NULL COMMENT 'Nama satuan/unit Satusehat',
   `medicationFormSystem` varchar(255) DEFAULT NULL COMMENT 'System satuan/unit Satusehat',
   `conversionFactor` decimal(15,2) NOT NULL DEFAULT '1.00' COMMENT 'Faktor Konversi',
-  PRIMARY KEY (`medicationMultiFormId`)
+  PRIMARY KEY (`medicationMultiFormId`),
+  KEY `multi_form_to_medication` (`medicationId`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Satuan multi obat';
 
 -- --------------------------------------------------------
@@ -1494,6 +1518,12 @@ ALTER TABLE `inpatient_room`
   ADD CONSTRAINT `room_to_class` FOREIGN KEY (`inpatientClassId`) REFERENCES `inpatient_class` (`inpatientClassId`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
+-- Constraints for table `log`
+--
+ALTER TABLE `log`
+  ADD CONSTRAINT `log_to_account` FOREIGN KEY (`accountId`) REFERENCES `account` (`accountId`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
 -- Constraints for table `medical_personel`
 --
 ALTER TABLE `medical_personel`
@@ -1505,11 +1535,24 @@ ALTER TABLE `medical_personel`
   ADD CONSTRAINT `personel_to_village` FOREIGN KEY (`villageId`) REFERENCES `region_village` (`villageId`) ON DELETE SET NULL ON UPDATE RESTRICT;
 
 --
+-- Constraints for table `medication`
+--
+ALTER TABLE `medication`
+  ADD CONSTRAINT `medication_to_creator` FOREIGN KEY (`createBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `medication_to_updater` FOREIGN KEY (`updateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
+
+--
 -- Constraints for table `medication_form_reference`
 --
 ALTER TABLE `medication_form_reference`
   ADD CONSTRAINT `medication_form_reference_creator_to_account` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `medication_form_reference_updater_to_account` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
+
+--
+-- Constraints for table `medication_multi_form`
+--
+ALTER TABLE `medication_multi_form`
+  ADD CONSTRAINT `multi_form_to_medication` FOREIGN KEY (`medicationId`) REFERENCES `medication` (`medicationId`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `medication_numerator`
