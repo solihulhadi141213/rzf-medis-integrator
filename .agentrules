@@ -51,12 +51,13 @@ Patuhi aturan cara penulisan script untuk semua bahasa pemrograman.
 
 ## Penjelasan Fungsional
 ### Script dan Dokumen Umum
-- `.agentrules`      : Menulis Aturan dasar untuk AI agent.
-- ` README.md`       : Dokumentasi Aplikasi.
-- `.gitignore`       : Kendali Version Control.
-- `package-lock.json`: Menjaga Konsistensi Lingkungan Dependensi dan Pustaka Javascript.
-- `package.json`     : Daftar Dependensi dan Pustaka Javascript.
-- `package-lock.json`: Memastikan konsistensi versi, mempercepat proses instalasi dan Keamanan & Integritas
+- `.agentrules`               : Menulis Aturan dasar untuk AI agent.
+- ` README.md`                : Dokumentasi Aplikasi.
+- `.gitignore`                : Kendali Version Control.
+- `package-lock.json`         : Menjaga Konsistensi Lingkungan Dependensi dan Pustaka Javascript.
+- `package.json`              : Daftar Dependensi dan Pustaka Javascript.
+- `package-lock.json`         : Memastikan konsistensi versi, mempercepat proses instalasi dan Keamanan & Integritas
+- `.agent\SubFeaturesIndex.md`: Mapping Sub Features
 
 ### Database
 - `DB\schema.sql` : Struktur database standar.

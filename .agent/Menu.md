@@ -34,11 +34,28 @@ Pada saat fitur mengarah pada Page=Fitur maka menu aktif
 - Pasien (index.php?Page=Pasien)
 - Kunjungan (index.php?Page=Kunjungan)
 
+### Rekam Medis 
+- Encounter (index.php?Page=EncounterResume)
+- General Consent (index.php?Page=GeneralConsentResume)
+- Observation (index.php?Page=ObservationResume)
+- Condition (index.php?Page=ConditionResume)
+- Procedure (index.php?Page=ProcedureResume)
+- Allergy Intolerance (index.php?Page=AllergyIntoleranceResume)
+- Immunization (index.php?Page=ImmunizationResume)
+- Episode Of Care (index.php?Page=EpisodeOfCareResume)
+- Service Request (index.php?Page=ServiceRequestResume)
+- Specimen (index.php?Page=SpecimenResume)
+- Imaging Study (index.php?Page=ImagingStudyResume)
+- Medication Request (index.php?Page=MedicationRequestResume)
+- Medication Dispense (index.php?Page=MedicationDispenseResume)
+- CaComposition (index.php?Page=Composition)
+- Care Plan (index.php?Page=CarePlanResume)
+
 ### Apotek
 - Obat & Alkes (index.php?Page=Medication)
 - Stok Opname (index.php?Page=StokOpname)
-- Mutasi (index.php?Page=Mutasi)
 - Kadalruarsa (index.php?Page=Kadalruarsa)
+- Mutasi (index.php?Page=Mutasi)
 - Resep (index.php?Page=MedicationRequest)
 - Penyerahan Obat (index.php?Page=MedicationDispense)
 
