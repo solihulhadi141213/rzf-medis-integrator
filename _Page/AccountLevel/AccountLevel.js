@@ -91,10 +91,18 @@
             $('<td class="text-center">')
                 .text(((Number(data.page) - 1) * Number(data.limit)) + index + 1)
                 .appendTo(baris);
-            $('<td>')
+            const namaLevel = $('<td>')
                 .attr('title', String(item.level_name || ''))
-                .text(potongTeks(item.level_name, 80))
                 .appendTo(baris);
+            // Nama level dapat diklik untuk membuka detail bila pengguna memiliki izin.
+            if (izin.detail) {
+                $('<button type="button" class="btn btn-link p-0 text-start text-decoration-none account-level-detail">')
+                    .attr('data-id', id)
+                    .text(potongTeks(item.level_name, 80))
+                    .appendTo(namaLevel);
+            } else {
+                namaLevel.text(potongTeks(item.level_name, 80));
+            }
             $('<td>')
                 .attr('title', String(item.level_description || ''))
                 .text(potongTeks(item.level_description, 120) || '-')

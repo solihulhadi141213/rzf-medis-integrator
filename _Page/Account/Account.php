@@ -43,9 +43,10 @@ $csrf = accountEscape(accountCsrfToken());
         <div class="card-body app-card-body">
             <div class="table-responsive app-table-wrap account-table-wrap">
                 <table class="table table-hover table-sm align-middle mb-0 app-table">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th scope="col" class="text-center">No</th>
+                            <th scope="col" class="text-center">Image</th>
                             <th scope="col">Nama</th>
                             <th scope="col">Email</th>
                             <th scope="col">Nomor Kontak</th>
@@ -55,7 +56,7 @@ $csrf = accountEscape(accountCsrfToken());
                         </tr>
                     </thead>
                     <tbody id="tabel_account">
-                        <tr><td colspan="7" class="text-center text-muted py-4">Memuat data akun...</td></tr>
+                        <tr><td colspan="8" class="text-center text-muted py-4">Memuat data akun...</td></tr>
                     </tbody>
                 </table>
             </div>

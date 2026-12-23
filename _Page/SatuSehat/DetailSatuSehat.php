@@ -14,7 +14,7 @@ try {
         satuSehatJson(['status' => 'error', 'message' => 'The credential was not found.']);
     }
 
-    // Jangan pernah mengirim client secret atau token ke browser.
+    // Client ID dan Client Secret dikirim untuk modal detail dan edit; token tetap tidak dikirim.
     satuSehatJson([
         'status' => 'success',
         'data' => [
@@ -22,8 +22,8 @@ try {
             'credentialName' => (string) $row['credentialName'],
             'baseUrl' => (string) $row['baseUrl'],
             'organizationId' => (string) $row['organizationId'],
-            'clientKeySet' => (string) $row['clientKey'] !== '',
-            'secretKeySet' => (string) $row['secretKey'] !== '',
+            'clientKey' => (string) $row['clientKey'],
+            'secretKey' => (string) $row['secretKey'],
             'status' => (int) $row['status'],
             'tokenExpired' => satuSehatFormatDate($row['tokenExpired'] ?? null),
             'createdDate' => satuSehatFormatDate($row['createdDate'] ?? null),

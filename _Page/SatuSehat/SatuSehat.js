@@ -38,19 +38,64 @@ $(document).ready(function () {
     function detailRows(data, includeMeta) {
         var entries = [
             ['Nama Kredensial', data.credentialName], ['Base URL', data.baseUrl],
-            ['Organization ID', data.organizationId], ['Client ID', data.clientKeySet ? 'Tersimpan' : 'Belum diatur'],
-            ['Client Secret', data.secretKeySet ? 'Tersimpan' : 'Belum diatur'],
-            ['Status', Number(data.status) === 1 ? 'Aktif' : 'Tidak aktif']
+            ['Organization ID', data.organizationId]
         ];
+        // Client ID dan Client Secret hanya ditampilkan pada modal detail, tidak pada konfirmasi hapus.
+        if (includeMeta) entries.push(['Client ID', data.clientKey, true], ['Client Secret', data.secretKey, true]);
+        entries.push(['Status', Number(data.status) === 1 ? 'Aktif' : 'Tidak aktif']);
         if (includeMeta) entries.push(['Token berlaku sampai', data.tokenExpired], ['Dibuat', data.createdDate], ['Diperbarui', data.updatedDate]);
         var table = $('<table class="table table-sm table-borderless mb-0"><tbody></tbody></table>');
         entries.forEach(function (entry) {
             var row = $('<tr>');
             $('<th scope="row" class="text-nowrap pe-3">').text(entry[0]).appendTo(row);
-            $('<td class="text-break">').text(entry[1] || '-').appendTo(row);
+            var cell = $('<td class="text-break">').appendTo(row);
+            if (entry[2] && entry[1]) cell.append(secretValue(entry[0], entry[1]));
+            else cell.text(entry[1] || '-');
             table.find('tbody').append(row);
         });
         return table;
+    }
+
+    // ---------- Tampilkan / sembunyikan nilai rahasia ----------
+    var MASK = '••••••••••••';
+
+    function setToggleState(button, label, visible) {
+        button.attr({ 'aria-label': (visible ? 'Sembunyikan ' : 'Tampilkan ') + label, title: visible ? 'Sembunyikan' : 'Tampilkan', 'aria-pressed': visible ? 'true' : 'false' })
+            .find('i').toggleClass('bi-eye', !visible).toggleClass('bi-eye-slash', visible);
+    }
+
+    function secretValue(label, value) {
+        var wrap = $('<div class="d-flex align-items-start gap-2">');
+        var text = $('<span class="font-monospace flex-grow-1">').text(MASK).data('secret', value).appendTo(wrap);
+        var button = $('<button type="button" class="btn btn-sm btn-outline-secondary py-0 satusehat-toggle-value"><i class="bi bi-eye" aria-hidden="true"></i></button>')
+            .data('label', label).appendTo(wrap);
+        setToggleState(button, label, false);
+        text.attr('aria-label', label + ' disembunyikan');
+        return wrap;
+    }
+
+    $(document).on('click', '.satusehat-toggle-value', function () {
+        var button = $(this);
+        var text = button.siblings('span');
+        var visible = button.attr('aria-pressed') !== 'true';
+        text.text(visible ? text.data('secret') : MASK).attr('aria-label', visible ? null : button.data('label') + ' disembunyikan');
+        setToggleState(button, button.data('label'), visible);
+    });
+
+    $(document).on('click', '.satusehat-toggle-input', function () {
+        var button = $(this);
+        var input = $(button.data('target'));
+        var visible = input.attr('type') === 'password';
+        input.attr('type', visible ? 'text' : 'password');
+        setToggleState(button, $('label[for="' + input.attr('id') + '"]').text().replace('*', '').trim(), visible);
+    });
+
+    function hideFormSecrets() {
+        $('.satusehat-toggle-input').each(function () {
+            var button = $(this);
+            var input = $(button.data('target')).attr('type', 'password');
+            setToggleState(button, $('label[for="' + input.attr('id') + '"]').text().replace('*', '').trim(), false);
+        });
     }
 
     // ---------- Dropdown tabel dipindahkan ke body agar tidak terpotong ----------
@@ -85,6 +130,7 @@ $(document).ready(function () {
 
     // ---------- Tambah dan edit kredensial ----------
     $('#ModalFormSatuSehat').on('show.bs.modal', function (event) {
+        hideFormSecrets();
         if ($(event.relatedTarget).hasClass('satu-sehat-edit') || $(this).data('editing')) return;
         $('#FormSatuSehat')[0].reset();
         $('#satusehat_credential_id').val('');
@@ -102,8 +148,9 @@ $(document).ready(function () {
         $('#satusehat_save_button').prop('disabled', true);
         $('#satusehat_form_error').addClass('d-none').text('');
         $('#ModalFormSatuSehatLabel').html('<i class="bi bi-shield-lock" aria-hidden="true"></i> Edit Kredensial');
-        $('#clientKey, #secretKey').prop('required', false);
-        $('#client_key_help, #secret_key_help').text('Kosongkan jika tidak berubah.');
+        $('#clientKey, #secretKey').prop('required', true);
+        $('#client_key_help, #secret_key_help').text('Ubah jika kredensial berubah.');
+        hideFormSecrets();
         $('#ModalFormSatuSehat').data('editing', true);
         bootstrap.Modal.getOrCreateInstance(document.getElementById('ModalFormSatuSehat')).show();
         requestDetail(id).done(function (response) {
@@ -115,6 +162,8 @@ $(document).ready(function () {
             $('#credentialName').val(data.credentialName);
             $('#baseUrl').val(data.baseUrl);
             $('#organizationId').val(data.organizationId);
+            $('#clientKey').val(data.clientKey);
+            $('#secretKey').val(data.secretKey);
             $('#satusehat_status').val(String(data.status));
             $('#satusehat_save_button').prop('disabled', false);
         }).fail(function (xhr) {

@@ -101,10 +101,18 @@ $(document).ready(function () {
             $('<td class="text-center">')
                 .text(((Number(data.page) - 1) * Number(data.limit)) + index + 1)
                 .appendTo(baris);
-            $('<td class="font-monospace">')
+            const kodeFitur = $('<td class="font-monospace">')
                 .attr('title', String(item.feature_name || ''))
-                .text(potongTeks(item.feature_name, 80))
                 .appendTo(baris);
+            // Kode fitur dapat diklik untuk membuka detail bila pengguna memiliki izin.
+            if (izin.detail) {
+                $('<button type="button" class="btn btn-link p-0 text-start text-decoration-none font-monospace feature-detail">')
+                    .attr('data-id', id)
+                    .text(potongTeks(item.feature_name, 80))
+                    .appendTo(kodeFitur);
+            } else {
+                kodeFitur.text(potongTeks(item.feature_name, 80));
+            }
             $('<td>')
                 .attr('title', String(item.feature_category || ''))
                 .text(potongTeks(item.feature_category, 50))

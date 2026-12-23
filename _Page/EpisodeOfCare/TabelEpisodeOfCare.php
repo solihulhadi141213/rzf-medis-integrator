@@ -96,7 +96,7 @@ foreach ($rows as $index => $row) {
     echo '<tr' . $attr . '>
         <td class="text-center">' . ($offset + $index + 1) . '</td>
         <td>' . episodeEscape($row['EpisodeOfCareReferenceCategory']) . '</td>
-        <td>' . episodeEscape($row['EpisodeOfCareReferenceName']) . '</td>
+        <td><button type="button" class="btn btn-link p-0 text-start text-decoration-none modal_detail" data-id="' . $id . '" title="Lihat detail">' . episodeEscape($row['EpisodeOfCareReferenceName']) . '</button></td>
         <td>' . episodeEscape($row['EpisodeOfCareReferenceDisplay']) . '</td>
         <td>' . episodeEscape($row['EpisodeOfCareReferenceCode']) . '</td>
         <td class="text-center"><div class="dropdown">

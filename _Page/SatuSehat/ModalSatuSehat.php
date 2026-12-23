@@ -72,12 +72,18 @@
                         </div>
                         <div class="col-12">
                             <label class="form-label" for="clientKey"><i>Client ID</i> <span class="text-danger">*</span></label>
-                            <input type="password" class="form-control" id="clientKey" name="clientKey" maxlength="255" autocomplete="new-password" required>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="clientKey" name="clientKey" maxlength="255" autocomplete="new-password" spellcheck="false" required>
+                                <button type="button" class="btn btn-outline-secondary satusehat-toggle-input" data-target="#clientKey" aria-label="Tampilkan Client ID" title="Tampilkan"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                            </div>
                             <small class="form-text text-muted" id="client_key_help">Diisi saat menambahkan kredensial baru.</small>
                         </div>
                         <div class="col-12">
                             <label class="form-label" for="secretKey"><i>Client Secret</i> <span class="text-danger">*</span></label>
-                            <input type="password" class="form-control" id="secretKey" name="secretKey" maxlength="255" autocomplete="new-password" required>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="secretKey" name="secretKey" maxlength="255" autocomplete="new-password" spellcheck="false" required>
+                                <button type="button" class="btn btn-outline-secondary satusehat-toggle-input" data-target="#secretKey" aria-label="Tampilkan Client Secret" title="Tampilkan"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                            </div>
                             <small class="form-text text-muted" id="secret_key_help">Diisi saat menambahkan kredensial baru.</small>
                         </div>
                         <div class="col-12">

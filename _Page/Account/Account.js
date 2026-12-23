@@ -83,7 +83,7 @@ $(document).ready(function () {
         const permissions = data.permissions || {};
         if (rows.length === 0) {
             body.append($('<tr>').attr({ 'data-page': data.page, 'data-page-count': data.page_count })
-                .append($('<td colspan="7" class="text-center text-muted py-4">').text('Akun tidak ditemukan.')));
+                .append($('<td colspan="8" class="text-center text-muted py-4">').text('Akun tidak ditemukan.')));
         }
 
         rows.forEach(function (account, index) {
@@ -92,12 +92,23 @@ $(document).ready(function () {
                 row.attr({ 'data-page': data.page, 'data-page-count': data.page_count });
             }
             $('<td class="text-center">').text(((Number(data.page) - 1) * Number(data.limit)) + index + 1).appendTo(row);
-            const nameCell = $('<td>').append(
-                $('<img class="account-table-photo rounded-circle object-fit-cover me-2" alt="">')
+            // Kolom foto profil akun.
+            $('<td class="text-center">').append(
+                $('<img class="account-table-photo rounded-circle object-fit-cover" alt="">')
+                    .attr('alt', 'Foto profil ' + (account.name || ''))
                     .attr('src', account.photo_url || 'Storage/Img/Account/No-Image.png')
-                    .on('error', function () { $(this).attr('src', 'Storage/Img/Account/No-Image.png'); })
-            ).append($('<span>').text(account.name || ''));
-            nameCell.appendTo(row);
+                    .on('error', function () { $(this).off('error').attr('src', 'Storage/Img/Account/No-Image.png'); })
+            ).appendTo(row);
+            // Nama akun dapat diklik untuk membuka detail bila pengguna memiliki izin.
+            const nameCell = $('<td>').appendTo(row);
+            if (permissions.detail) {
+                $('<button type="button" class="btn btn-link p-0 text-start text-decoration-none account-detail">')
+                    .attr('data-id', account.accountId)
+                    .text(account.name || '')
+                    .appendTo(nameCell);
+            } else {
+                nameCell.text(account.name || '');
+            }
             $('<td>').text(account.email || '').appendTo(row);
             $('<td>').text(account.phone || '-').appendTo(row);
             $('<td>').text(account.level_name || 'Tanpa level').appendTo(row);
@@ -127,7 +138,7 @@ $(document).ready(function () {
             data: $('#FormFilterAccount').serialize()
         }).done(function (response) {
             if (response.status !== 'success') {
-                target.html($('<tr>').append($('<td colspan="7" class="text-center text-danger py-4">').text(response.message || 'Data akun gagal dimuat.')));
+                target.html($('<tr>').append($('<td colspan="8" class="text-center text-danger py-4">').text(response.message || 'Data akun gagal dimuat.')));
                 return;
             }
             target.css('opacity', 0);
@@ -136,7 +147,7 @@ $(document).ready(function () {
                 target.css('opacity', 1);
             }, 100);
         }).fail(function () {
-            target.html('<tr><td colspan="7" class="text-center text-danger py-4">Data akun gagal dimuat.</td></tr>');
+            target.html('<tr><td colspan="8" class="text-center text-danger py-4">Data akun gagal dimuat.</td></tr>');
         }).always(function () {
             setTimeout(function () { target.removeClass('blur-loading'); }, 160);
         });

@@ -79,7 +79,7 @@ try {
             : '';
         echo '<tr' . $pageAttributes . '>
             <td class="text-center">' . ($offset + $index + 1) . '</td>
-            <td><i>' . settingGeneralEscape($row['setting_name']) . '</i></td>
+            <td><button type="button" class="btn btn-link p-0 text-start text-decoration-none setting-detail" data-id="' . $id . '" title="Lihat detail"><i>' . settingGeneralEscape($row['setting_name']) . '</i></button></td>
             <td>' . settingGeneralEscape($row['hospital_name']) . '</td>
             <td class="text-break">' . settingGeneralEscape($row['base_url']) . '</td>
             <td class="text-center">' . $statusBadge . '</td>

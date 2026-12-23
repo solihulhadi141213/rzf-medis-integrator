@@ -69,7 +69,7 @@ try {
 
         echo '<tr' . $pageAttributes . '>
             <td class="text-center">' . ($offset + $index + 1) . '</td>
-            <td>' . satuSehatEscape($row['credentialName']) . '</td>
+            <td><button type="button" class="btn btn-link p-0 text-start text-decoration-none satu-sehat-detail" data-id="' . $id . '" title="Lihat detail">' . satuSehatEscape($row['credentialName']) . '</button></td>
             <td class="text-break">' . satuSehatEscape($row['baseUrl']) . '</td>
             <td class="text-break">' . satuSehatEscape($row['organizationId']) . '</td>
             <td class="text-center">' . $statusBadge . '</td>
