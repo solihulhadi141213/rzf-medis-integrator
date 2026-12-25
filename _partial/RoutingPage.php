@@ -24,6 +24,8 @@
         'Inpatient'      => '_Page/Inpatient/Inpatient.php',
         'Medication'     => '_Page/Medication/Medication.php',
         'Observation'    => '_Page/Observation/Observation.php',
+        'AllergyIntoleranceResume' => '_Page/AllergyIntoleranceResume/AllergyIntoleranceResume.php',
+        'EncounterResume' => '_Page/EncounterResume/EncounterResume.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.php',

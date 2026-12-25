@@ -33,6 +33,8 @@
         'Kunjungan' => '_Page/Kunjungan/ModalKunjungan.php',
         'Medication' => '_Page/Medication/ModalMedication.php',
         'Observation' => '_Page/Observation/ModalObservation.php',
+        'AllergyIntoleranceResume' => '_Page/AllergyIntoleranceResume/ModalAllergyIntoleranceResume.php',
+        'EncounterResume' => '_Page/EncounterResume/ModalEncounterResume.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/ModalSettingGeneral.php',

@@ -15,6 +15,8 @@
         'icd'             => 'ICD',
         'Procedure'       => 'Tindakan',
         'Observation'     => 'Pemeriksaan',
+        'AllergyIntoleranceResume' => 'Allergy Intolerance',
+        'EncounterResume' => 'Encounter Resume',
         'EpisodeOfCare'   => 'Episode Perawatan',
         'MedicationForm'  => 'Sediaan Obat',
         'Denominator'     => 'Denominator',
@@ -78,5 +80,5 @@
     <link rel="stylesheet" href="assets/fonts/fonts.css?v=2" />
 
     <!-- Style aplikasi -->
-    <link rel="stylesheet" href="assets/css/main.css?v=27" />
+    <link rel="stylesheet" href="assets/css/main.css?v=29" />
 </head>

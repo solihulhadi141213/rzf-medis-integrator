@@ -1389,5 +1389,34 @@
                 "permission_access"  : true
             }
         ]
+    },
+    {
+        "feature_category": "Encounter Resume",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Encounter Resume",
+                "feature_description": "Menampilkan Daftar Encounter Resume Pada Halaman Utama",
+                "endpoint"           : "_Page/EncounterResume/TabelEncounterResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Send Encounter Resume",
+                "feature_description": "Mengirim data encounter ke resource satusehat",
+                "endpoint"           : "_Page/EncounterResume/ProsesSendEncounterResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Encounter Resume",
+                "feature_description": "Mengupdate Data Encounter Ke Resource SATUSEHAT",
+                "endpoint"           : "_Page/EncounterResume/ProsesEditEncounterResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Encounter Resume",
+                "feature_description": "Menampilkan Detail Encounter Dari Resource SATUSEHAT Berdasarkan satuSehatCode",
+                "endpoint"           : "_Page/EncounterResume/DetailEncounterResume.php",
+                "permission_access"  : true
+            }
+        ]
     }
 ]

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 23, 2026 at 09:07 PM
+-- Generation Time: Dec 25, 2026 at 08:49 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -160,7 +160,7 @@ CREATE TABLE IF NOT EXISTS `allergen` (
   `AllergenId` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `allergenCategory` enum('Food','Medication','Environment','Biologic') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Kategori Alergen',
   `allergenName` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama Alergen',
-  `allergenCode` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Kode Alergen Berdasarakn Sistem Referensi yang Digunakan',
+  `allergenCode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Kode Alergen Berdasarakn Sistem Referensi yang Digunakan',
   `allergenDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Text tampilan nama alergen berdasarkan sistem referensi',
   `allergenSystem` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'http://snomed.info/sct',
   `createAt` datetime NOT NULL COMMENT 'Timezone UTC',
@@ -182,14 +182,14 @@ DROP TABLE IF EXISTS `allergy`;
 CREATE TABLE IF NOT EXISTS `allergy` (
   `allergyId` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `patientId` int UNSIGNED NOT NULL COMMENT 'Dari tabel patient',
-  `encounterId` int UNSIGNED NOT NULL COMMENT 'Dari tabel encounter',
+  `encounterId` int UNSIGNED DEFAULT NULL COMMENT 'Dari tabel encounter',
   `medicalPersonelId` int UNSIGNED DEFAULT NULL COMMENT 'Tenaga medis yang menyatakan diagnosa ',
-  `satuSehatCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'ID Allergy Intolerance dari SATUSEHAT',
+  `satuSehatCode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'ID Allergy Intolerance dari SATUSEHAT',
   `allergenCategory` enum('Food','Medication','Environment','Biologic') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Kategori Alergen',
   `allergenName` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama zat penyebab alergi',
-  `allergenCode` varchar(50) NOT NULL COMMENT 'Kode Alergen dari SNOMED',
+  `allergenCode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Kode Alergen dari SNOMED',
   `allergenDisplay` varchar(255) NOT NULL COMMENT 'Nama alergen berdasarkan SNOMED',
-  `allergenSystem` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'System yang digunakan http://snomed.info/sct',
+  `allergenSystem` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'System yang digunakan http://snomed.info/sct',
   `clinicalStatus` enum('active','inactive','resolved') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Status Klinis',
   `verificationStatus` enum('unconfirmed','presumed','confirmed','refuted','entered-in-error') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Status proses verifikasi',
   `allergyDescription` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'Keterangan, reaksi yang dialamai pasien',
@@ -899,7 +899,7 @@ CREATE TABLE IF NOT EXISTS `observation_reference_range` (
   `InterpertationLabel` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Normal, Tinggi, Rendah, Sedang, Abnormal',
   `InterpertationDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Low, High, Normal, DLL',
   `InterpertationCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Kode FHIR',
-  `InterpertationSystem` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'http://snomed.info/sct ',
+  `InterpertationSystem` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
   `InterpertationConclusion` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Contoh : Normal, Abnormal',
   `normalResult` tinyint(1) NOT NULL COMMENT 'Jika Opsi ini adalah nilai normal',
   PRIMARY KEY (`observationResultRangeId`),
