@@ -107,11 +107,15 @@ try {
             continue;
         }
         [$low, $high] = observationRangeBounds($other['rangeOperator'], $other['minValue'], $other['maxValue']);
-        if ($newLow < $high && $low < $newHigh) {
+        // Between bersifat inklusif (min <= x <= maks), sehingga dua Between tidak boleh berbagi batas
+        $sharesBoundary = $operator === 'Between' && $other['rangeOperator'] === 'Between'
+            && ($newLow == $high || $low == $newHigh);
+        if (($newLow < $high && $low < $newHigh) || $sharesBoundary) {
             observationJson([
                 'status'  => 'error',
                 'message' => 'The range overlaps with "' . ($other['InterpertationLabel'] ?: $other['rangeOperator']) . '" ('
-                    . observationRangeText($other) . ') in the same age and gender group.',
+                    . observationRangeText($other) . ') in the same age and gender group.'
+                    . ($sharesBoundary ? ' Two Between ranges cannot share the same boundary value.' : ''),
             ], 422);
         }
     }

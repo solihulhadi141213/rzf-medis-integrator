@@ -3,8 +3,8 @@
  * ProsesHapus.php
  * Memproses penghapusan referensi pemeriksaan:
  * - status Active  : soft delete (status menjadi 0 / Deleted), data turunan tidak tersentuh.
- * - status Deleted : hapus permanen. Ditolak bila masih dipakai pada observation_result,
- *                    karena FK observation_result memakai ON DELETE CASCADE (hasil pasien ikut terhapus).
+ * - status Deleted : hapus permanen beserta kelompok usia, coded, range, dan hasil pemeriksaan pasien
+ *                    yang memakainya (FK observation_result memakai ON DELETE CASCADE).
  */
 
 require_once __DIR__ . '/Common.php';
@@ -49,19 +49,7 @@ try {
         observationJson(['status' => 'success', 'message' => 'Observation reference deleted (status changed to Deleted).']);
     }
 
-    // Hapus permanen hanya bila belum dipakai pada hasil pemeriksaan pasien
-    $used = $Conn->prepare('SELECT COUNT(*) FROM observation_result WHERE observationReferenceId = :id');
-    $used->execute([':id' => $id]);
-    $resultCount = (int) $used->fetchColumn();
-    if ($resultCount > 0) {
-        $Conn->rollBack();
-        observationJson([
-            'status'  => 'error',
-            'message' => 'This reference is used by ' . $resultCount . ' patient observation result(s) and cannot be deleted permanently.',
-        ], 409);
-    }
-
-    // Kelompok usia, coded, dan range ikut terhapus melalui FK ON DELETE CASCADE
+    // Kelompok usia, coded, range, dan hasil pemeriksaan pasien (observation_result) ikut terhapus melalui FK ON DELETE CASCADE
     $Conn->prepare('DELETE FROM observation_reference WHERE observationReferenceId = :id')->execute([':id' => $id]);
     $Conn->commit();
     observationJson(['status' => 'success', 'message' => 'Observation reference deleted permanently.']);

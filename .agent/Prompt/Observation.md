@@ -355,3 +355,7 @@ Form tambah data terdiri dari beberapa form diantaranya:
 - **K5 – Sistem interpretasi Range:** `http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation`.
 - **K6 – Validasi duplikat:** data berstatus Deleted ikut dicek, dan pesannya menyebutkan bahwa data tersebut pernah ada lalu dihapus.
 - **K7 – Boolean:** saat tipe hasil Boolean disimpan (tambah, atau edit menjadi Boolean) dan belum ada nilai coded, otomatis dibuat 2 record Coded: `true`/Ya/Yes dan `false`/Tidak/No (gender `All`, bukan nilai normal). Tidak dibuat bila kelas usia aktif, karena nilai coded wajib terikat ke kelompok usia.
+
+# Pebaikan pada fitur "Observation"
+- Pada Modal `Tambah Nilai Coded` pada Form `System` dapat di click 2x dan menampilkan listgroup URL snomed dan loinc
+- Pada Modal `Edit Nilai Coded` pada Form `System` dapat di click 2x dan menampilkan listgroup URL snomed dan loinc

@@ -17,6 +17,9 @@
         'Observation'     => 'Pemeriksaan',
         'AllergyIntoleranceResume' => 'Allergy Intolerance',
         'EncounterResume' => 'Encounter Resume',
+        'GeneralConsentResume' => 'General Consent',
+        'ObservationResume' => 'Observation Resume',
+        'ConditionResume' => 'Condition Resume',
         'EpisodeOfCare'   => 'Episode Perawatan',
         'MedicationForm'  => 'Sediaan Obat',
         'Denominator'     => 'Denominator',
@@ -80,5 +83,5 @@
     <link rel="stylesheet" href="assets/fonts/fonts.css?v=2" />
 
     <!-- Style aplikasi -->
-    <link rel="stylesheet" href="assets/css/main.css?v=29" />
+    <link rel="stylesheet" href="assets/css/main.css?v=37" />
 </head>

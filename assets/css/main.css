@@ -21,7 +21,7 @@
   --border-color: #e6e9ee;
   --bg-page: #f9fafb;
   --sidebar-width: 290px;
-  --topbar-height: 103px;
+  --topbar-height: 64px;
   --footer-height: 54px;
 }
 
@@ -32,9 +32,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* overflow-x: clip (bukan hidden) agar html/body tidak menjadi area gulir sendiri; topbar sticky tetap menempel di atas. */
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
   margin: 0;
   padding: 0;
@@ -81,7 +82,7 @@ textarea:focus-visible {
 }
 
 .sidebar-brand {
-  height: 94px;
+  height: var(--topbar-height); /* sejajar dengan topbar */
   display: flex;
   align-items: center;
   gap: 10px;
@@ -94,7 +95,7 @@ textarea:focus-visible {
 }
 
 .sidebar-brand img {
-  height: 48px;
+  height: 40px;
   width: auto;
   max-width: 200px;
   object-fit: contain;
@@ -207,7 +208,7 @@ textarea:focus-visible {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip tidak membuat area gulir baru sehingga .topbar sticky bekerja */
   transition: margin-left 0.25s ease;
 }
 
@@ -228,16 +229,16 @@ textarea:focus-visible {
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .topbar-user {
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .topbar-avatar {
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   object-fit: cover;
   display: block;
@@ -253,7 +254,7 @@ textarea:focus-visible {
   background: none;
   border: 0;
   color: #fff;
-  font-size: 30px;
+  font-size: 22px;
   line-height: 1;
   padding: 4px;
 }
@@ -263,8 +264,8 @@ textarea:focus-visible {
 }
 
 .btn-notif {
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 0;
   background: #fff;
@@ -272,15 +273,15 @@ textarea:focus-visible {
   display: grid;
   place-items: center;
   position: relative;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .notif-dot {
   position: absolute;
-  top: 8px;
-  right: 9px;
-  width: 10px;
-  height: 10px;
+  top: 6px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: #e53935;
   border: 2px solid #fff;
@@ -2180,7 +2181,7 @@ body.sidebar-collapsed .main-wrapper {
 
 @media (max-width: 991.98px) {
   :root {
-    --topbar-height: 72px;
+    --topbar-height: 56px;
   }
 
   .sidebar {
@@ -2210,7 +2211,7 @@ body.sidebar-collapsed .main-wrapper {
   }
 
   .sidebar-brand {
-    height: 72px;
+    height: var(--topbar-height);
   }
 
   .topbar {
@@ -2286,11 +2287,23 @@ body.sidebar-collapsed .main-wrapper {
   padding: 4px 20px 20px;
 }
 
-/* Select2 pada fitur Obat & Alkes, Referensi Pemeriksaan, Allergy Intolerance, dan Encounter Resume: tinggi, border, dan radius disamakan dengan .form-select di dalam modal. */
+/* Referensi Pemeriksaan: daftar pilihan cepat URL system nilai coded (tampil di bawah input saat diklik 2x). */
+.observation-system-suggest {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 1060;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Select2 pada fitur Obat & Alkes, Referensi Pemeriksaan, Allergy Intolerance, Encounter Resume, Observation Resume, dan Condition Resume: tinggi, border, dan radius disamakan dengan .form-select di dalam modal. */
 .medication-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .observation-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .allergy-select2 .select2-container--bootstrap-5 .select2-selection--single,
-.encounter-resume-select2 .select2-container--bootstrap-5 .select2-selection--single {
+.encounter-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
+.observation-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
+.condition-resume-select2 .select2-container--bootstrap-5 .select2-selection--single {
   display: flex;
   align-items: center;
   min-height: 52px;
@@ -2305,7 +2318,11 @@ body.sidebar-collapsed .main-wrapper {
 .allergy-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
 .allergy-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
 .encounter-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
-.encounter-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection {
+.encounter-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
+.observation-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.observation-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
+.condition-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.condition-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection {
   border-color: var(--brand-green);
   box-shadow: none;
 }
@@ -2832,4 +2849,163 @@ small,
 .form-check-input[type="checkbox"]:indeterminate {
   background-color: var(--bs-primary);
   border-color: var(--bs-primary);
+}
+
+/* ====================================================================
+   10. GENERAL CONSENT (kotak tanda tangan digital dan halaman cetak)
+   ==================================================================== */
+.gc-signature-wrap,
+.gc-signature-box {
+  border: 2px dashed var(--border-color);
+  border-radius: 10px;
+  padding: 8px;
+  background-color: #fff;
+}
+
+.gc-signature-pad {
+  display: block;
+  width: 100%;
+  height: 180px;
+  background-color: #fff;
+  border-radius: 6px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.gc-signature-box-filled {
+  display: inline-block;
+}
+
+.gc-signature-image {
+  display: block;
+  max-width: 100%;
+  max-height: 180px;
+}
+
+/* ---------- Dokumen cetak General Consent (format kertas A4) ---------- */
+.gc-print-page {
+  background-color: #fff;
+  color: #111;
+}
+
+.gc-doc {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  font-size: 0.875rem;
+}
+
+.gc-doc-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 96px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #9ca3af;
+}
+
+.gc-doc-logo {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+}
+
+.gc-doc-identity {
+  flex: 1;
+  text-align: center;
+  line-height: 1.35;
+  padding-right: 88px; /* menyeimbangkan lebar logo agar teks kop tepat di tengah */
+}
+
+.gc-doc-hospital {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.gc-doc-title {
+  margin: 20px 0 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.gc-doc-table td {
+  padding: 3px 0;
+  vertical-align: top;
+}
+
+.gc-doc-label {
+  width: 190px;
+}
+
+.gc-doc-colon {
+  width: 18px;
+}
+
+.gc-doc-section {
+  margin: 22px 0 10px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.gc-doc-statements {
+  margin: 0;
+  padding-left: 2.75rem;
+}
+
+.gc-doc-statements li {
+  margin-bottom: 4px;
+}
+
+.gc-doc-signatures {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+  margin-top: 28px;
+  break-inside: avoid;
+}
+
+.gc-doc-signature {
+  width: 240px;
+  text-align: center;
+}
+
+/* Area tanda tangan tanpa garis pinggir */
+.gc-doc-signature-space {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 90px;
+  margin: 4px 0;
+}
+
+.gc-doc-signature-space .gc-signature-image {
+  max-height: 90px;
+  max-width: 100%;
+}
+
+.gc-doc-footer {
+  margin-top: 28px;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  .gc-doc {
+    max-width: none;
+    padding: 0;
+  }
+}
+
+.gc-response-pre {
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
 }

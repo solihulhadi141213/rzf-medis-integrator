@@ -67,12 +67,28 @@ Berikut ini adalah catatan index sub fitur untuk memetakan lokasi penulisan kode
 
 ## Modal Export
 **Keterangan :** Berfungsi menampilkan informasi jumlah data yang akan di export dan tombol tautan export.
+| Features | Information | Directory | ID/CLASS |
+| ----------- | ----------- | --------- | --------- |
+| Allergen | Menampilkan jumlah data yang akan di export dari tabel `allergen` | `_Page\Allergen\ModalAllergen.php` | `ModalDownload` |
+| Allergy Intolerance Resume | Menampilkan jumlah data yang akan di export dari `allergy` | `_Page\AllergyIntoleranceResume\ModalAllergyIntoleranceResume.php` | `ModalDownload` |
 
 ## Modal Import
-**Keterangan :** Berfungsi menampilkan informasi jumlah data yang akan di export dan tombol tautan export.
+**Keterangan :** Berfungsi menampilkan form import.
+| Features | Information | Directory | ID/CLASS |
+| ----------- | ----------- | --------- | --------- |
+| Allergen | Menampilkan form import | `_Page\Allergen\ModalAllergen.php` | `ModalUpload` |
+| BodySite | Menampilkan form import | `_Page\BodySite\ModalBodySite.php` | `ModalUpload` |
 
 ## Modal Tambah
 **Keterangan :** Berfungsi menampilkan form tambah data untuk menambahkan record pada tabel yang digunakan pada features.
+| Features | Information | Directory | ID/CLASS |
+| ----------- | ----------- | --------- | --------- |
+| Account | Menampilkan form tambah account | `_Page\Account\ModalAccount.php` | `ModalTambahAccount` |
+| Account Level | Menampilkan form tambah account Level | `_Page\AccountLevel\ModalAccountLevel.php` | `ModalTambahAccountLevel` |
 
 ## Modal Detail
-**Keterangan :** Berfungsi menampilkan data pada features dari tabel yang digunakan.
+**Keterangan :** Berfungsi menampilkan detail data pada features dari tabel yang digunakan.
+| Features | Information | Directory | ID/CLASS |
+| ----------- | ----------- | --------- | --------- |
+| Account | Menampilkan Detail account | `_Page\Account\ModalAccount.php` | `ModalDetailAccount` |
+| Account Level | Menampilkan Detail account level | `_Page\AccountLevel\ModalAccountLevel.php` | `ModalDetailAccountLevel` |

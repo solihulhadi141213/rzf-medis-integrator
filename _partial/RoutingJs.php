@@ -17,8 +17,8 @@
         echo $scriptTag('_Page/Dashboard/Dashboard.js');
     }
 
-    // Select2 (diperlukan oleh halaman Procedure, EpisodeOfCare, MedicationForm, Supplier, Schedule, Pasien, Kunjungan, Medication, Observation, AllergyIntoleranceResume, dan EncounterResume).
-    if (in_array($activePage, ['Procedure', 'EpisodeOfCare', 'MedicationForm', 'Supplier', 'Schedule', 'Pasien', 'Kunjungan', 'Medication', 'Observation', 'AllergyIntoleranceResume', 'EncounterResume'], true)) {
+    // Select2 (diperlukan oleh halaman Procedure, EpisodeOfCare, MedicationForm, Supplier, Schedule, Pasien, Kunjungan, Medication, Observation, AllergyIntoleranceResume, EncounterResume, ObservationResume, dan ConditionResume).
+    if (in_array($activePage, ['Procedure', 'EpisodeOfCare', 'MedicationForm', 'Supplier', 'Schedule', 'Pasien', 'Kunjungan', 'Medication', 'Observation', 'AllergyIntoleranceResume', 'EncounterResume', 'ObservationResume', 'ConditionResume'], true)) {
         echo $scriptTag('node_modules/select2/dist/js/select2.min.js');
     }
 
@@ -46,6 +46,9 @@
         'Observation'    => '_Page/Observation/Observation.js',
         'AllergyIntoleranceResume' => '_Page/AllergyIntoleranceResume/AllergyIntoleranceResume.js',
         'EncounterResume' => '_Page/EncounterResume/EncounterResume.js',
+        'GeneralConsentResume' => '_Page/GeneralConsentResume/GeneralConsentResume.js',
+        'ObservationResume' => '_Page/ObservationResume/ObservationResume.js',
+        'ConditionResume' => '_Page/ConditionResume/ConditionResume.js',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.js',

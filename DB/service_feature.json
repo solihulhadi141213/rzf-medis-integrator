@@ -1173,6 +1173,12 @@
                 "permission_access"  : true
             },
             {
+                "feature_name"       : "Detail Condition",
+                "feature_description": "Menampilkan Detail Hasil Diagnosis",
+                "endpoint"           : "_API/Diagnosis/DetailDiagnosis.php",
+                "permission_access"  : true
+            },
+            {
                 "feature_name"       : "Create Condition",
                 "feature_description": "Membuat data Diagnosis baru",
                 "endpoint"           : "_API/Diagnosis/CreateDiagnosis.php",
@@ -1188,6 +1194,12 @@
                 "feature_name"       : "Delete Condition",
                 "feature_description": "Menghapus data Diagnosis",
                 "endpoint"           : "_API/Diagnosis/DeleteDiagnosis.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Condition",
+                "feature_description": "Export data Diagnosis",
+                "endpoint"           : "_API/Diagnosis/ExportCondition.php",
                 "permission_access"  : true
             }
         ]
@@ -1223,6 +1235,12 @@
                 "feature_name"       : "Delete Procedure",
                 "feature_description": "Menghapus data Procedure",
                 "endpoint"           : "_API/Procedure/DeleteProcedure.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Procedure",
+                "feature_description": "Export data Procedure Ke Excel",
+                "endpoint"           : "_API/Procedure/ExportProcedure.php",
                 "permission_access"  : true
             },
             {
@@ -1415,6 +1433,82 @@
                 "feature_name"       : "Detail Encounter Resume",
                 "feature_description": "Menampilkan Detail Encounter Dari Resource SATUSEHAT Berdasarkan satuSehatCode",
                 "endpoint"           : "_Page/EncounterResume/DetailEncounterResume.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "General Consent Resume",
+        "service_feature" : [
+            {
+                "feature_name"       : "List General Consent Resume",
+                "feature_description": "Menampilkan Daftar General Consent Resume Pada Halaman Utama",
+                "endpoint"           : "_Page/GeneralConsentResume/TabelGeneralConsentResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail General Consent Resume",
+                "feature_description": "Menampilkan Detail General Consent Resume",
+                "endpoint"           : "_Page/GeneralConsentResume/DetailGeneralConsentResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Creat General Consent Resume",
+                "feature_description": "Membuat Record Baru General Consent Resume",
+                "endpoint"           : "_Page/GeneralConsentResume/ProsesCreatGeneralConsentResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update General Consent Resume",
+                "feature_description": "Membuka Form Tanda Tangan Petugas dan Pasien",
+                "endpoint"           : "_Page/GeneralConsentResume/ProsesUpdateGeneralConsentResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete General Consent Resume",
+                "feature_description": "Menghapus Record General Consent Resume",
+                "endpoint"           : "_Page/GeneralConsentResume/ProsesDeleteGeneralConsentResume.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Observation Resume",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Observation Resume",
+                "feature_description": "Menampilkan Data Observation Resume Pada Halaman Utama",
+                "endpoint"           : "_Page/ObservationResume/TabelObservationResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Tambah Observation Resume",
+                "feature_description": "Menambah record hasil pemeriksaan pada Observation Resume",
+                "endpoint"           : "_Page/ObservationResume/ProsesTambahObservationResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Observation Resume",
+                "feature_description": "Menampilkan Detail Observation Resume",
+                "endpoint"           : "_Page/ObservationResume/DetailObservationResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Edit Observation Resume",
+                "feature_description": "Mengubah Data Observation Resume",
+                "endpoint"           : "_Page/ObservationResume/ProsesEditObservationResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Hapus Observation Resume",
+                "feature_description": "Menghapus Data Observation Resume",
+                "endpoint"           : "_Page/ObservationResume/ProsesHapusObservationResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Observation Resume",
+                "feature_description": "Export Data Observation Resume",
+                "endpoint"           : "_Page/ObservationResume/ProsesExportObservationResume.php",
                 "permission_access"  : true
             }
         ]

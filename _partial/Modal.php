@@ -35,6 +35,9 @@
         'Observation' => '_Page/Observation/ModalObservation.php',
         'AllergyIntoleranceResume' => '_Page/AllergyIntoleranceResume/ModalAllergyIntoleranceResume.php',
         'EncounterResume' => '_Page/EncounterResume/ModalEncounterResume.php',
+        'GeneralConsentResume' => '_Page/GeneralConsentResume/ModalGeneralConsentResume.php',
+        'ObservationResume' => '_Page/ObservationResume/ModalObservationResume.php',
+        'ConditionResume' => '_Page/ConditionResume/ModalConditionResume.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/ModalSettingGeneral.php',

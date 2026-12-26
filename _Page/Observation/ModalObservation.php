@@ -397,7 +397,19 @@ $observationCsrf = observationEscape(observationCsrfToken());
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="coded_system"><i>System</i></label>
-                        <input type="url" class="form-control" id="coded_system" name="systemResult" maxlength="1000" placeholder="Contoh: http://snomed.info/sct atau http://loinc.org">
+                        <div class="position-relative">
+                            <input type="url" class="form-control" id="coded_system" name="systemResult" maxlength="1000" placeholder="Contoh: http://snomed.info/sct atau http://loinc.org" aria-describedby="coded_system_help">
+                            <!-- Pilihan cepat URL system, tampil saat input diklik 2x -->
+                            <div class="list-group observation-system-suggest d-none" id="coded_system_suggest" role="listbox" aria-label="Pilihan system">
+                                <button type="button" class="list-group-item list-group-item-action" data-system="http://snomed.info/sct" role="option">
+                                    <span class="d-block fw-semibold">SNOMED CT</span><small class="text-muted">http://snomed.info/sct</small>
+                                </button>
+                                <button type="button" class="list-group-item list-group-item-action" data-system="<?= observationEscape(observationLoincSystem()) ?>" role="option">
+                                    <span class="d-block fw-semibold">LOINC</span><small class="text-muted"><?= observationEscape(observationLoincSystem()) ?></small>
+                                </button>
+                            </div>
+                        </div>
+                        <small class="form-text text-muted" id="coded_system_help">Klik 2x untuk memilih URL SNOMED CT atau LOINC, atau ketik manual.</small>
                     </div>
                     <div class="mb-3">
                         <div class="form-check">

@@ -668,7 +668,29 @@ $(document).ready(function () {
             $('#coded_system').val(button.attr('data-system') || '');
             $('#coded_normal').prop('checked', button.attr('data-normal') === '1');
         }
+        $('#coded_system_suggest').addClass('d-none');
         $('#ModalFormCoded').modal('show');
+    });
+
+    // ---------- Pilihan cepat System nilai coded (klik 2x pada input) ----------
+    $('#coded_system').on('dblclick', function () {
+        $('#coded_system_suggest').removeClass('d-none');
+    });
+    $('#coded_system_suggest').on('click', '[data-system]', function () {
+        $('#coded_system').val($(this).attr('data-system')).trigger('focus');
+        $('#coded_system_suggest').addClass('d-none');
+    });
+    $('#coded_system').on('keydown', function (event) {
+        if (event.key === 'Escape' && !$('#coded_system_suggest').hasClass('d-none')) {
+            event.stopPropagation(); // tutup daftar saja, bukan modal
+            $('#coded_system_suggest').addClass('d-none');
+        }
+    });
+    // Klik di luar input dan daftar menutup daftar pilihan
+    $(document).on('mousedown', function (event) {
+        if (!$(event.target).closest('#coded_system, #coded_system_suggest').length) {
+            $('#coded_system_suggest').addClass('d-none');
+        }
     });
 
     $('#ProsesReferensiCoded').on('submit', function (event) {

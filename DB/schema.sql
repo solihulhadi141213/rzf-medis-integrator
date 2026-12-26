@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 25, 2026 at 08:49 PM
+-- Generation Time: Dec 26, 2026 at 05:19 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -505,7 +505,6 @@ CREATE TABLE IF NOT EXISTS `general_consent` (
   `pernyataan_pasien` json NOT NULL COMMENT '[\r\n    "Saya menyetujui untuk mendapatkan pelayanan kesehatan di rumah sakit.",\r\n    "Saya bersedia memberikan informasi kesehatan yang benar dan lengkap.",\r\n    "Saya memahami hak dan kewajiban sebagai pasien selama mendapatkan pelayanan kesehatan.",\r\n    "Saya memberikan persetujuan penggunaan data medis untuk kepentingan pelayanan kesehatan sesuai ketentuan yang berlaku.",\r\n    "Saya memahami bahwa persetujuan tindakan medis tertentu akan dimintakan secara terpisah."\r\n]',
   `status` tinyint(1) NOT NULL COMMENT '1:Active|0:Inactive',
   `datetime_create` datetime NOT NULL COMMENT 'Tanggal dan waktu dibuat',
-  `datetime_update` datetime NOT NULL COMMENT 'Tanggal dan waktu diupdate',
   PRIMARY KEY (`id_general_consent`),
   KEY `id_kunjungan` (`encounterId`),
   KEY `id_pasien` (`patientId`),
@@ -920,7 +919,8 @@ CREATE TABLE IF NOT EXISTS `observation_result` (
   `satuSehatCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'ID Observation Dari SATUSEHAT',
   `patientId` int UNSIGNED NOT NULL COMMENT 'Dari tabel patient',
   `encounterId` int UNSIGNED NOT NULL COMMENT 'Dari tabel Encounter',
-  `medicalPersonelId` int UNSIGNED NOT NULL COMMENT 'Tenaga kesehatan yang mengisi observasi (Dari tabel medical_personel)',
+  `medicalPersonelId` int UNSIGNED DEFAULT NULL COMMENT 'Tenaga kesehatan yang mengisi observasi (Dari tabel medical_personel)',
+  `medicalPersonelName` varchar(255) NOT NULL COMMENT 'Nama Tenaga Medis Yang Memeriksa',
   `observationAt` datetime NOT NULL COMMENT 'Waktu Pelaksanaan observasi (UTC)',
   `resultNumeric` int DEFAULT NULL COMMENT 'Hasil dalam bentuk Numeric',
   `resultDecimal` decimal(15,2) DEFAULT NULL COMMENT 'Hasil dalam bentuk Desimal',
@@ -942,7 +942,8 @@ CREATE TABLE IF NOT EXISTS `observation_result` (
   KEY `observation_result_to_account_2` (`updateBy`),
   KEY `observation_result_to_age` (`InterpertationByAge`),
   KEY `observation_result_to_coded` (`InterpertationByCoded`),
-  KEY `observation_result_to_range` (`InterpertationByRange`)
+  KEY `observation_result_to_range` (`InterpertationByRange`),
+  KEY `observation_result_to_medical_personel` (`medicalPersonelId`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Hasil observasi';
 
 -- --------------------------------------------------------
@@ -1495,6 +1496,14 @@ ALTER TABLE `episode_of_care_reference`
   ADD CONSTRAINT `episode_to_updater` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
 
 --
+-- Constraints for table `general_consent`
+--
+ALTER TABLE `general_consent`
+  ADD CONSTRAINT `gc_to_access` FOREIGN KEY (`petugas_edukasi_id`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `gc_to_encounter` FOREIGN KEY (`encounterId`) REFERENCES `encounter` (`encounterId`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `gc_to_patient` FOREIGN KEY (`patientId`) REFERENCES `patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
 -- Constraints for table `inpatient_bed`
 --
 ALTER TABLE `inpatient_bed`
@@ -1604,6 +1613,7 @@ ALTER TABLE `observation_result`
   ADD CONSTRAINT `observation_result_to_age` FOREIGN KEY (`InterpertationByAge`) REFERENCES `observation_reference_age` (`observationReferenceAgeId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `observation_result_to_coded` FOREIGN KEY (`InterpertationByCoded`) REFERENCES `observation_reference_coded` (`observationReferenceCodedId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `observation_result_to_encounter` FOREIGN KEY (`encounterId`) REFERENCES `encounter` (`encounterId`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  ADD CONSTRAINT `observation_result_to_medical_personel` FOREIGN KEY (`medicalPersonelId`) REFERENCES `medical_personel` (`medicalPersonelId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `observation_result_to_observation_reference` FOREIGN KEY (`observationReferenceId`) REFERENCES `observation_reference` (`observationReferenceId`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `observation_result_to_patient` FOREIGN KEY (`patientId`) REFERENCES `patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `observation_result_to_range` FOREIGN KEY (`InterpertationByRange`) REFERENCES `observation_reference_range` (`observationResultRangeId`) ON DELETE SET NULL ON UPDATE RESTRICT;
