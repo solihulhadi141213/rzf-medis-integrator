@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 26, 2026 at 05:19 PM
+-- Generation Time: Dec 27, 2026 at 12:29 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -532,6 +532,74 @@ CREATE TABLE IF NOT EXISTS `icd` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `imunisasi`
+--
+
+DROP TABLE IF EXISTS `imunisasi`;
+CREATE TABLE IF NOT EXISTS `imunisasi` (
+  `id_imunisasi` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `id_immunization` varchar(255) DEFAULT NULL COMMENT 'ID Immunization dari SATUSEHAT',
+  `patientId` int UNSIGNED NOT NULL COMMENT 'Dari tabel patient',
+  `encounterId` int UNSIGNED NOT NULL COMMENT 'Dari tabel kunjungan (Encounter)',
+  `id_imunisasi_referensi` int UNSIGNED DEFAULT NULL COMMENT 'Dari tabel imunisasi_referensi',
+  `nama_vaksin` varchar(255) NOT NULL COMMENT 'Nama Vaksin sesuai referensi imunisasi',
+  `tanggal_pemberian` datetime NOT NULL COMMENT 'Waktu imunisasi diberikan',
+  `status_imunisasi` enum('completed','entered-in-error','not-done') NOT NULL DEFAULT 'completed',
+  `dosis_ke` int UNSIGNED DEFAULT NULL COMMENT 'Urutan dosis, misal: 1, 2, booster',
+  `nomor_batch` varchar(255) DEFAULT NULL COMMENT 'Nomor batch vaksin',
+  `tanggal_kedaluwarsa` date DEFAULT NULL,
+  `produsen_vaksin` varchar(255) DEFAULT NULL COMMENT 'Nama pabrik/produsen vaksin',
+  `body_site_nama` varchar(255) DEFAULT NULL COMMENT 'Nama lokal lokasi tubuh',
+  `body_site_display` varchar(255) DEFAULT NULL COMMENT 'Nama lokasi tubuh berdasarkan referensi',
+  `body_site_code` varchar(255) DEFAULT NULL COMMENT 'Kode lokasi tubuh sesuai referensi',
+  `body_site_system` varchar(255) DEFAULT NULL COMMENT 'System referensi yang digunakan',
+  `medicalPersonelId` int UNSIGNED DEFAULT NULL COMMENT 'Dari tabel medical_personel (pemberi vaksin)',
+  `MedicalPersonelName` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Nama praktisi',
+  `catatan` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'Catatan reaksi atau keterangan tambahan',
+  `CreateAt` datetime NOT NULL COMMENT 'Tanggal-waktu Dibuat',
+  `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'Account pembuat',
+  `UpdateAt` datetime DEFAULT NULL COMMENT 'Tanggal-waktu Diupdate',
+  `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'Account pengubah',
+  PRIMARY KEY (`id_imunisasi`),
+  KEY `id_pasien` (`patientId`),
+  KEY `id_kunjungan` (`encounterId`),
+  KEY `id_imunisasi_referensi` (`id_imunisasi_referensi`),
+  KEY `id_praktisi` (`medicalPersonelId`),
+  KEY `nama_vaksin` (`nama_vaksin`),
+  KEY `imunisasi_to_account_1` (`CreateBy`),
+  KEY `imunisasi_to_account_2` (`UpdateBy`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Menyimpan data transaksi imunisasi pasien';
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `imunisasi_referensi`
+--
+
+DROP TABLE IF EXISTS `imunisasi_referensi`;
+CREATE TABLE IF NOT EXISTS `imunisasi_referensi` (
+  `id_imunisasi_referensi` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nama_vaksin` varchar(255) NOT NULL COMMENT 'Nama lokal vaksin, misal: BCG, Polio, Hepatitis B',
+  `kode_cvx` varchar(50) DEFAULT NULL COMMENT 'Kode CVX standar vaksin CDC/SatuSehat',
+  `kode_kemenkes` varchar(50) DEFAULT NULL COMMENT 'Kode referensi Kemenkes jika ada',
+  `display_vaksin` varchar(255) DEFAULT NULL COMMENT 'Deskripsi display standar SatuSehat',
+  `system_vaksin` text COMMENT 'System URI, misal: http://hl7.org/fhir/sid/cvx',
+  `target_penyakit` varchar(255) DEFAULT NULL COMMENT 'Penyakit sasaran, misal: Tuberculosis',
+  `status` tinyint(1) NOT NULL DEFAULT '1' COMMENT '1: Active, 0: Deleted',
+  `CreateAt` datetime NOT NULL COMMENT 'Tanggal-waktu dibuat',
+  `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'Account pembuat',
+  `UpdateAt` datetime DEFAULT NULL COMMENT 'Tanggal-waktu diubah',
+  `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'Account pengubah',
+  PRIMARY KEY (`id_imunisasi_referensi`),
+  UNIQUE KEY `nama_vaksin_2` (`nama_vaksin`),
+  KEY `imunisasi_referensi_to_account_1` (`CreateBy`),
+  KEY `imunisasi_referensi_to_account_2` (`UpdateBy`),
+  KEY `nama_vaksin` (`nama_vaksin`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Master referensi jenis vaksin imunisasi';
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `inpatient_bed`
 --
 
@@ -1037,7 +1105,7 @@ CREATE TABLE IF NOT EXISTS `procedure_encounter` (
   `procedureStart` datetime NOT NULL COMMENT 'Start Procedure (UTC)',
   `procedureEnd` datetime DEFAULT NULL COMMENT 'End Procedure (UTC)',
   `procedureReferenceId` int UNSIGNED NOT NULL COMMENT 'Dari tabel procedure_referance',
-  `resonReference` enum('ICD10','ICD11') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Versi ICD yang digunakan untuk resonCode',
+  `resonReference` enum('ICD9','ICD10','ICD11') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Versi ICD yang digunakan untuk resonCode',
   `resonCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Kode ICD10 - Alasan tindakan',
   `resonDisplay` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Description ICD10 - Alasan tindakan',
   `postProcedure` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'Keterangan/Catatan kondisi setelah tindakan',
@@ -1502,6 +1570,25 @@ ALTER TABLE `general_consent`
   ADD CONSTRAINT `gc_to_access` FOREIGN KEY (`petugas_edukasi_id`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `gc_to_encounter` FOREIGN KEY (`encounterId`) REFERENCES `encounter` (`encounterId`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `gc_to_patient` FOREIGN KEY (`patientId`) REFERENCES `patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `imunisasi`
+--
+ALTER TABLE `imunisasi`
+  ADD CONSTRAINT `imunisasi_encounter` FOREIGN KEY (`encounterId`) REFERENCES `encounter` (`encounterId`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `imunisasi_to_account_1` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `imunisasi_to_account_2` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `imunisasi_to_medical_personel` FOREIGN KEY (`medicalPersonelId`) REFERENCES `medical_personel` (`medicalPersonelId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `imunisasi_to_patinet` FOREIGN KEY (`patientId`) REFERENCES `patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `imunisasi_to_referensi` FOREIGN KEY (`id_imunisasi_referensi`) REFERENCES `imunisasi_referensi` (`id_imunisasi_referensi`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `nama_vaksin_imunisasi` FOREIGN KEY (`nama_vaksin`) REFERENCES `imunisasi_referensi` (`nama_vaksin`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+--
+-- Constraints for table `imunisasi_referensi`
+--
+ALTER TABLE `imunisasi_referensi`
+  ADD CONSTRAINT `imunisasi_referensi_to_account_1` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `imunisasi_referensi_to_account_2` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
 
 --
 -- Constraints for table `inpatient_bed`

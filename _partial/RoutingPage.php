@@ -16,6 +16,7 @@
         'Schedule'   => '_Page/Schedule/Schedule.php',
         'Procedure' => '_Page/Procedure/Procedure.php',
         'EpisodeOfCare' => '_Page/EpisodeOfCare/EpisodeOfCare.php',
+        'ImunisasiReference' => '_Page/ImunisasiReference/ImunisasiReference.php',
         'icd'       => '_Page/Icd/Icd.php',
         'Supplier'  => '_Page/Supplier/Supplier.php',
         'MedicalPersonel' => '_Page/MedicalPersonel/MedicalPersonel.php',
@@ -30,6 +31,7 @@
         'ObservationResume' => '_Page/ObservationResume/ObservationResume.php',
         'ConditionResume' => '_Page/ConditionResume/ConditionResume.php',
         'ProcedureResume' => '_Page/ProcedureResume/ProcedureResume.php',
+        'Imunisasi' => '_Page/Imunisasi/Imunisasi.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.php',

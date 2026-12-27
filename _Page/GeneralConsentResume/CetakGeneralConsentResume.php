@@ -77,7 +77,7 @@ $printedAt = patientFormatDateTime(gmdate('Y-m-d H:i:s'), 'd/m/Y H:i:s');
     <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="../../node_modules/bootstrap-icons/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../../assets/fonts/fonts.css?v=2">
-    <link rel="stylesheet" href="../../assets/css/main.css?v=38">
+    <link rel="stylesheet" href="../../assets/css/main.css?v=40">
 </head>
 <body class="gc-print-page">
     <main class="gc-doc">

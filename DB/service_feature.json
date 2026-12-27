@@ -1512,5 +1512,93 @@
                 "permission_access"  : true
             }
         ]
+    },
+    {
+        "feature_category": "Imunisasi Reference",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Imunisasi Reference",
+                "feature_description": "Menampilkan Data Referensi Imunisasi Pada Halaman Utama",
+                "endpoint"           : "_Page/ImunisasiReference/TabelImunisasiReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Tambah Imunisasi Reference",
+                "feature_description": "Menambah record Imunisasi Reference",
+                "endpoint"           : "_Page/ImunisasiReference/ProsesTambahImunisasiReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Imunisasi Reference",
+                "feature_description": "Menampilkan Detail Imunisasi Reference",
+                "endpoint"           : "_Page/ImunisasiReference/DetailImunisasiReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Edit Imunisasi Reference",
+                "feature_description": "Mengubah Data Imunisasi Reference",
+                "endpoint"           : "_Page/ImunisasiReference/ProsesEditImunisasiReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Hapus Imunisasi Reference",
+                "feature_description": "Menghapus Data Imunisasi Reference",
+                "endpoint"           : "_Page/ImunisasiReference/ProsesHapusImunisasiReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Imunisasi Reference",
+                "feature_description": "Export Data Imunisasi Reference",
+                "endpoint"           : "_Page/ImunisasiReference/ProsesExportImunisasiReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Import Imunisasi Reference",
+                "feature_description": "Import Data Imunisasi Reference",
+                "endpoint"           : "_Page/ImunisasiReference/ProsesImportImunisasiReference.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Imunisasi",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Imunisasi",
+                "feature_description": "Menampilkan Data Imunisasi Pada Halaman Utama",
+                "endpoint"           : "_Page/Imunisasi/TabelImunisasi.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Tambah Imunisasi",
+                "feature_description": "Menambah record Imunisasi",
+                "endpoint"           : "_Page/Imunisasi/ProsesTambah.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Imunisasi",
+                "feature_description": "Menampilkan Detail Imunisasi",
+                "endpoint"           : "_Page/Imunisasi/DetailImunisasi.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Edit Imunisasi",
+                "feature_description": "Mengubah Data Imunisasi",
+                "endpoint"           : "_Page/Imunisasi/ProsesEditImunisasi.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Hapus Imunisasi",
+                "feature_description": "Menghapus Data Imunisasi",
+                "endpoint"           : "_Page/Imunisasi/ProsesHapusImunisasi.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Imunisasi",
+                "feature_description": "Export Data Imunisasi",
+                "endpoint"           : "_Page/Imunisasi/ProsesExportImunisasi.php",
+                "permission_access"  : true
+            }
+        ]
     }
 ]

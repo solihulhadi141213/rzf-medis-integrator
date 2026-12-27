@@ -1296,6 +1296,22 @@ textarea:focus-visible {
   resize: vertical;
 }
 
+/* Input yang tidak dapat diubah (readonly/disabled) berlatar abu-abu agar mudah dibedakan dari input yang dapat diisi.
+   Berlaku global, termasuk saat fokus, dan untuk Select2 yang dinonaktifkan. Checkbox/radio tidak terpengaruh. */
+.form-control[readonly],
+.form-control[readonly]:focus,
+.form-control:disabled,
+.form-select:disabled,
+.select2-container--bootstrap-5.select2-container--disabled .select2-selection {
+  background-color: var(--bs-secondary-bg-subtle, #eef1f5);
+  color: var(--bs-secondary-text-emphasis, #3c4553);
+  border-color: var(--bs-secondary-border-subtle, #c7cfda);
+}
+
+.form-control[readonly]:focus {
+  box-shadow: none;
+}
+
 #ModalFormSetting .modal-content {
   height: 100%;
   max-height: 100%;
@@ -2297,14 +2313,15 @@ body.sidebar-collapsed .main-wrapper {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
-/* Select2 pada fitur Obat & Alkes, Referensi Pemeriksaan, Allergy Intolerance, Encounter Resume, Observation Resume, Condition Resume, dan Procedure Resume: tinggi, border, dan radius disamakan dengan .form-select di dalam modal. */
+/* Select2 pada fitur Obat & Alkes, Referensi Pemeriksaan, Allergy Intolerance, Encounter Resume, Observation Resume, Condition Resume, Procedure Resume, dan Imunisasi: tinggi, border, dan radius disamakan dengan .form-select di dalam modal. */
 .medication-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .observation-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .allergy-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .encounter-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .observation-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .condition-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
-.procedure-resume-select2 .select2-container--bootstrap-5 .select2-selection--single {
+.procedure-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
+.imunisasi-select2 .select2-container--bootstrap-5 .select2-selection--single {
   display: flex;
   align-items: center;
   min-height: 52px;
@@ -2325,7 +2342,9 @@ body.sidebar-collapsed .main-wrapper {
 .condition-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
 .condition-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
 .procedure-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
-.procedure-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection {
+.procedure-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
+.imunisasi-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.imunisasi-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection {
   border-color: var(--brand-green);
   box-shadow: none;
 }
