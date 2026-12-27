@@ -32,6 +32,7 @@
         'ConditionResume' => '_Page/ConditionResume/ConditionResume.php',
         'ProcedureResume' => '_Page/ProcedureResume/ProcedureResume.php',
         'Imunisasi' => '_Page/Imunisasi/Imunisasi.php',
+        'EpisodeOfCareResume' => '_Page/EpisodeOfCareResume/EpisodeOfCareResume.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.php',

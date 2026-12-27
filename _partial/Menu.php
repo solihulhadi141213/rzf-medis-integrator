@@ -29,6 +29,7 @@
                 ['title' => 'Pemeriksaan', 'page' => 'Observation'],
                 ['title' => 'Episode Perawatan', 'page' => 'EpisodeOfCare'],
                 ['title' => 'Imunisasi', 'page' => 'ImunisasiReference'],
+                ['title' => 'Rencana Perawatan', 'page' => 'CarePlanReference'],
                 ['title' => 'Sediaan Obat', 'page' => 'MedicationForm'],
                 ['title' => 'Denominator', 'page' => 'Denominator'],
                 ['title' => 'Numerator', 'page' => 'Numerator'],
@@ -62,6 +63,7 @@
                 ['title' => 'Allergy Intolerance', 'page' => 'AllergyIntoleranceResume'],
                 ['title' => 'Immunization', 'page' => 'Imunisasi'],
                 ['title' => 'Episode Of Care', 'page' => 'EpisodeOfCareResume'],
+                ['title' => 'Care Plan', 'page' => 'CarePlanResume'],
                 ['title' => 'Service Request', 'page' => 'ServiceRequestResume'],
                 ['title' => 'Specimen', 'page' => 'SpecimenResume'],
                 ['title' => 'Imaging Study', 'page' => 'ImagingStudyResume'],
@@ -69,7 +71,6 @@
                 ['title' => 'Medication Request', 'page' => 'MedicationRequestResume'],
                 ['title' => 'Medication Dispense', 'page' => 'MedicationDispenseResume'],
                 ['title' => 'Composition', 'page' => 'CompositionResume'],
-                ['title' => 'Care Plan', 'page' => 'CarePlanResume'],
             ],
         ],
         [

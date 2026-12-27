@@ -21,6 +21,7 @@ Pada saat fitur mengarah pada Page=Fitur maka menu aktif
 - Pemeriksaan (index.php?Page=Observation)
 - Episode Perawatan (index.php?Page=EpisodeOfCare)
 - Imunisasi (index.php?Page=ImunisasiReference)
+- Rencana Perawatan (index.php?Page=CarePlanReference)
 - Sediaan Obat (index.php?Page=MedicationForm)
 - Denominator (index.php?Page=Denominator)
 - Numerator (index.php?Page=Numerator)
@@ -44,6 +45,7 @@ Pada saat fitur mengarah pada Page=Fitur maka menu aktif
 - Allergy Intolerance (index.php?Page=AllergyIntoleranceResume)
 - Immunization (index.php?Page=Imunisasi)
 - Episode Of Care (index.php?Page=EpisodeOfCareResume)
+- Care Plan (index.php?Page=CarePlanResume)
 - Service Request (index.php?Page=ServiceRequestResume)
 - Specimen (index.php?Page=SpecimenResume)
 - Imaging Study (index.php?Page=ImagingStudyResume)
@@ -51,7 +53,6 @@ Pada saat fitur mengarah pada Page=Fitur maka menu aktif
 - Medication Request (index.php?Page=MedicationRequestResume)
 - Medication Dispense (index.php?Page=MedicationDispenseResume)
 - Composition (index.php?Page=CompositionResume)
-- Care Plan (index.php?Page=CarePlanResume)
 
 ### Apotek
 - Obat & Alkes (index.php?Page=Medication)

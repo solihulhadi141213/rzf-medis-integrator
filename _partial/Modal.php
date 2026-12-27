@@ -41,6 +41,7 @@
         'ConditionResume' => '_Page/ConditionResume/ModalConditionResume.php',
         'ProcedureResume' => '_Page/ProcedureResume/ModalProcedureResume.php',
         'Imunisasi' => '_Page/Imunisasi/ModalImunisasi.php',
+        'EpisodeOfCareResume' => '_Page/EpisodeOfCareResume/ModalEpisodeOfCareResume.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/ModalSettingGeneral.php',

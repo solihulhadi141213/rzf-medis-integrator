@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 27, 2026 at 12:29 PM
+-- Generation Time: Dec 27, 2026 at 11:26 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -288,28 +288,52 @@ CREATE TABLE IF NOT EXISTS `body_site` (
 
 DROP TABLE IF EXISTS `care_plan`;
 CREATE TABLE IF NOT EXISTS `care_plan` (
-  `carePlanId` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `CarePlanId` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Primary Care Plan',
   `patientId` int UNSIGNED NOT NULL COMMENT 'ID pasien (dari tabel patient)',
   `encounterId` int UNSIGNED NOT NULL COMMENT 'ID Encounter (Dari tabel encounter)',
   `medicalPersonelId` int UNSIGNED NOT NULL COMMENT 'ID medical personel (Dari tabel medical_personel)',
-  `satuSehatCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'ID Care Plan Dari SATUSEHAT',
-  `carePlanTitle` varchar(255) NOT NULL COMMENT 'Judul Dari Care Plan',
-  `carePlanStatus` enum('draft','active','on-hold','revoked','completed','entered-in-error','unknown') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'active' COMMENT 'Status terkini dari CarePlan',
-  `carePlanIntent` enum('proposal','plan','order','option') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'plan' COMMENT 'Menjelaskan tujuan atau maksud CarePlan',
-  `carePlanCategoryName` varchar(255) DEFAULT NULL COMMENT 'Kategori care plan dalam bahasa lokal',
-  `carePlanCategoryCode` varchar(20) DEFAULT NULL COMMENT 'Kode Kategori care plan Sesuai terminologi (SNOMED)',
-  `carePlanCategoryDisplay` varchar(266) DEFAULT NULL COMMENT 'Kategori care plan sesuai terminologi (SNOMED)',
-  `carePlanCategorySystem` varchar(255) DEFAULT NULL COMMENT 'Sistem Kategori Careplan yang digunakan (http://snomed.info/sct)',
-  `carePlaneDescription` text COMMENT 'Penjelasan naratif mengenai isi CarePlan',
+  `SatuSehatCode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'ID Care Plan Dari SATUSEHAT',
+  `CarePlanTitle` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Judul Care Plan',
+  `CarePlanStatus` enum('draft','active','on-hold','revoked','completed','entered-in-error','unknown') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'active' COMMENT 'Status terkini dari CarePlan',
+  `CarePlanIntent` enum('proposal','plan','order','option') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'plan' COMMENT 'Menjelaskan tujuan atau maksud CarePlan',
+  `CarePlanReferenceId` int UNSIGNED DEFAULT NULL COMMENT ' 	ID Referensi Care Plan',
+  `CarePlanCategoryName` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Nama Care Plan Lokal ',
+  `CarePlanCategoryCode` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Kode Care Plan Sesuai FHIR',
+  `CarePlanCategoryDisplay` varchar(266) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Display/Nama Care Plan Sesuai FHIR',
+  `CarePlanCategorySystem` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'System referensi Care Plan Sesuai FHIR',
+  `CarePlaneDescription` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'Penjelasan naratif mengenai isi CarePlan',
   `createAt` datetime NOT NULL COMMENT 'Timezone UTC',
-  `updateAt` datetime NOT NULL COMMENT 'Timezone UTC',
+  `updateAt` datetime DEFAULT NULL COMMENT 'Timezone UTC',
   `createBy` int UNSIGNED DEFAULT NULL COMMENT 'Dari tabel account',
   `updateBy` int UNSIGNED DEFAULT NULL COMMENT 'Dari tabel account',
-  PRIMARY KEY (`carePlanId`),
+  PRIMARY KEY (`CarePlanId`),
   KEY `careplan_to_patient` (`patientId`),
   KEY `careplan_to_encounter` (`encounterId`),
-  KEY `careplan_to_medicalpersonel` (`medicalPersonelId`)
+  KEY `careplan_to_medicalpersonel` (`medicalPersonelId`),
+  KEY `careplan_to_reference` (`CarePlanReferenceId`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Data care plan atau rencana perawatan';
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `care_plan_reference`
+--
+
+DROP TABLE IF EXISTS `care_plan_reference`;
+CREATE TABLE IF NOT EXISTS `care_plan_reference` (
+  `CarePlanReferenceId` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Referensi Care Plan',
+  `CarePlanCategoryName` varchar(255) NOT NULL COMMENT 'Nama Care Plan Lokal',
+  `CarePlanCategoryCode` varchar(255) NOT NULL COMMENT 'Kode Care Plan Sesuai FHIR',
+  `CarePlanCategoryDisplay` varchar(255) NOT NULL COMMENT 'Display/Nama Care Plan Sesuai FHIR',
+  `CarePlanCategorySystem` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'System referensi Care Plan Sesuai FHIR',
+  `CreateAt` datetime NOT NULL COMMENT 'Tanggal & Jam Create',
+  `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account Creator',
+  `UpdateAt` datetime DEFAULT NULL COMMENT 'Tanggal & Jam Update',
+  `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account Updater',
+  PRIMARY KEY (`CarePlanReferenceId`),
+  KEY `cpr_to_account_1` (`CreateBy`),
+  KEY `cpr_to_account_2` (`UpdateBy`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Referensi Jenis/Kategori Rencana Perawatan';
 
 -- --------------------------------------------------------
 
@@ -355,6 +379,7 @@ CREATE TABLE IF NOT EXISTS `encounter` (
   `encounterId` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `EncounterCode` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Kode Lokal Kunjungan',
   `satuSehatCode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'ID Encounter Dari SATUSEHAT',
+  `episodeOfCareId` int UNSIGNED DEFAULT NULL COMMENT 'Jika berkaitan dengan Episode of Care',
   `registrationDatetime` datetime DEFAULT NULL COMMENT 'Tanggal & Jam Pendaftaran (timezone UTC)',
   `patientId` int UNSIGNED NOT NULL COMMENT 'Dari tabel patient',
   `reasonForVisit` varchar(100) NOT NULL DEFAULT 'Berobat' COMMENT 'Latar belakang kunjungan : Berobat, Kontrol, MCU, Imunisasi, Konsultasi',
@@ -383,7 +408,8 @@ CREATE TABLE IF NOT EXISTS `encounter` (
   KEY `encounter_to_inpatient_room` (`inpatientRoomId`),
   KEY `encounter_to_inpatient_bed` (`inpatientBedId`),
   KEY `encounter_to_account_1` (`createBy`),
-  KEY `encounter_to_account_2` (`updateBy`)
+  KEY `encounter_to_account_2` (`updateBy`),
+  KEY `encounter_to_eoc` (`episodeOfCareId`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Kunjungan pasien';
 
 -- --------------------------------------------------------
@@ -434,13 +460,17 @@ DROP TABLE IF EXISTS `episode_of_care`;
 CREATE TABLE IF NOT EXISTS `episode_of_care` (
   `episodeOfCareId` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `episodeOfCareCode` varchar(50) NOT NULL COMMENT 'Kode Lokal Episode Of Care',
+  `satuSehatCode` varchar(255) DEFAULT NULL COMMENT 'Kode dari satusehat',
   `patientId` int UNSIGNED NOT NULL COMMENT 'Dari tabel patient',
   `encounterId` int UNSIGNED NOT NULL COMMENT 'dari tabel encounter',
   `diagnosisId` int UNSIGNED NOT NULL COMMENT 'Dari tabel Diagnosis',
   `medicalPersonelId` int UNSIGNED DEFAULT NULL COMMENT 'Dari tabel medical_personel',
+  `medicalPersonelName` varchar(255) NOT NULL,
+  `EpisodeOfCareReferenceId` int UNSIGNED DEFAULT NULL COMMENT 'Dari tabel episode_of_care_reference',
   `episodeOfCareTypeSystem` varchar(255) NOT NULL COMMENT 'Sistem referensi tipe perawatan',
   `episodeOfCareTypeCode` varchar(50) NOT NULL COMMENT 'Kode tipe perawatan',
   `episodeOfCareTypeDisplay` varchar(255) NOT NULL COMMENT 'Nama tipe perawatan',
+  `episodeOfCareTypeName` varchar(255) NOT NULL,
   `episodeOfCareStatus` enum('planned','waitlist','active','onhold','finished','cancelled','entered-in-error') NOT NULL COMMENT 'Status Perawatan',
   `episodeOfCareStart` date NOT NULL COMMENT 'Mulai perawatan',
   `episodeOfCareEnd` date DEFAULT NULL COMMENT 'Selesai perawatan',
@@ -454,7 +484,8 @@ CREATE TABLE IF NOT EXISTS `episode_of_care` (
   KEY `eoc_to_diagnosis` (`diagnosisId`),
   KEY `eoc_to_medical_personel` (`medicalPersonelId`),
   KEY `eoc_to_account_1` (`createBy`),
-  KEY `eoc_to_account_2` (`updateBy`)
+  KEY `eoc_to_account_2` (`updateBy`),
+  KEY `eoc_to_reference` (`EpisodeOfCareReferenceId`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Seri Kunjungan Perawatan pasien';
 
 -- --------------------------------------------------------
@@ -1506,7 +1537,15 @@ ALTER TABLE `body_site`
 ALTER TABLE `care_plan`
   ADD CONSTRAINT `careplan_to_encounter` FOREIGN KEY (`encounterId`) REFERENCES `encounter` (`encounterId`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `careplan_to_medicalpersonel` FOREIGN KEY (`medicalPersonelId`) REFERENCES `medical_personel` (`medicalPersonelId`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `careplan_to_patient` FOREIGN KEY (`patientId`) REFERENCES `patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `careplan_to_patient` FOREIGN KEY (`patientId`) REFERENCES `patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `careplan_to_reference` FOREIGN KEY (`CarePlanReferenceId`) REFERENCES `care_plan_reference` (`CarePlanReferenceId`) ON DELETE SET NULL ON UPDATE RESTRICT;
+
+--
+-- Constraints for table `care_plan_reference`
+--
+ALTER TABLE `care_plan_reference`
+  ADD CONSTRAINT `cpr_to_account_1` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `cpr_to_account_2` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
 
 --
 -- Constraints for table `diagnosis`
@@ -1524,6 +1563,7 @@ ALTER TABLE `diagnosis`
 ALTER TABLE `encounter`
   ADD CONSTRAINT `encounter_to_account_1` FOREIGN KEY (`createBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `encounter_to_account_2` FOREIGN KEY (`updateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `encounter_to_eoc` FOREIGN KEY (`episodeOfCareId`) REFERENCES `episode_of_care` (`episodeOfCareId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `encounter_to_inpatient_bed` FOREIGN KEY (`inpatientBedId`) REFERENCES `inpatient_bed` (`inpatientBedId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `encounter_to_inpatient_class` FOREIGN KEY (`inpatientClassId`) REFERENCES `inpatient_class` (`inpatientClassId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `encounter_to_inpatient_room` FOREIGN KEY (`inpatientRoomId`) REFERENCES `inpatient_room` (`inpatientRoomId`) ON DELETE SET NULL ON UPDATE RESTRICT,
@@ -1554,7 +1594,8 @@ ALTER TABLE `episode_of_care`
   ADD CONSTRAINT `eoc_to_diagnosis` FOREIGN KEY (`diagnosisId`) REFERENCES `diagnosis` (`diagnosisId`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `eoc_to_encounter` FOREIGN KEY (`encounterId`) REFERENCES `encounter` (`encounterId`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `eoc_to_medical_personel` FOREIGN KEY (`medicalPersonelId`) REFERENCES `medical_personel` (`medicalPersonelId`) ON DELETE SET NULL ON UPDATE RESTRICT,
-  ADD CONSTRAINT `eoc_to_patient` FOREIGN KEY (`patientId`) REFERENCES `patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `eoc_to_patient` FOREIGN KEY (`patientId`) REFERENCES `patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `eoc_to_reference` FOREIGN KEY (`EpisodeOfCareReferenceId`) REFERENCES `episode_of_care_reference` (`EpisodeOfCareReferenceId`) ON DELETE SET NULL ON UPDATE RESTRICT;
 
 --
 -- Constraints for table `episode_of_care_reference`

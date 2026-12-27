@@ -22,6 +22,7 @@
         'ConditionResume' => 'Condition Resume',
         'ProcedureResume' => 'Procedure Resume',
         'Imunisasi' => 'Imunisasi',
+        'EpisodeOfCareResume' => 'Episode Of Care',
         'EpisodeOfCare'   => 'Episode Perawatan',
         'ImunisasiReference' => 'Referensi Imunisasi',
         'MedicationForm'  => 'Sediaan Obat',
@@ -86,5 +87,5 @@
     <link rel="stylesheet" href="assets/fonts/fonts.css?v=2" />
 
     <!-- Style aplikasi -->
-    <link rel="stylesheet" href="assets/css/main.css?v=40" />
+    <link rel="stylesheet" href="assets/css/main.css?v=42" />
 </head>

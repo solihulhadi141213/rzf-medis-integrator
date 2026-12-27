@@ -2313,7 +2313,7 @@ body.sidebar-collapsed .main-wrapper {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
-/* Select2 pada fitur Obat & Alkes, Referensi Pemeriksaan, Allergy Intolerance, Encounter Resume, Observation Resume, Condition Resume, Procedure Resume, dan Imunisasi: tinggi, border, dan radius disamakan dengan .form-select di dalam modal. */
+/* Select2 pada fitur Obat & Alkes, Referensi Pemeriksaan, Allergy Intolerance, Encounter Resume, Observation Resume, Condition Resume, Procedure Resume, Imunisasi, dan Episode Of Care: tinggi, border, dan radius disamakan dengan .form-select di dalam modal. */
 .medication-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .observation-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .allergy-select2 .select2-container--bootstrap-5 .select2-selection--single,
@@ -2321,7 +2321,8 @@ body.sidebar-collapsed .main-wrapper {
 .observation-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .condition-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .procedure-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
-.imunisasi-select2 .select2-container--bootstrap-5 .select2-selection--single {
+.imunisasi-select2 .select2-container--bootstrap-5 .select2-selection--single,
+.eoc-resume-select2 .select2-container--bootstrap-5 .select2-selection--single {
   display: flex;
   align-items: center;
   min-height: 52px;
@@ -2344,9 +2345,28 @@ body.sidebar-collapsed .main-wrapper {
 .procedure-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
 .procedure-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
 .imunisasi-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
-.imunisasi-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection {
+.imunisasi-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
+.eoc-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.eoc-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection {
   border-color: var(--brand-green);
   box-shadow: none;
+}
+
+/* Kelola Kunjungan Episode Of Care: Select2 dan tombol Tambahkan dalam satu input group dengan tinggi yang sama. */
+.eoc-resume-link-group .eoc-resume-select2 {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.eoc-resume-link-group .eoc-resume-select2 .select2-container--bootstrap-5 .select2-selection--single {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.eoc-resume-link-group .eoc-resume-link-submit {
+  min-height: 52px;
+  white-space: nowrap;
+  border-radius: 0 10px 10px 0;
 }
 
 /* ====================================================================

@@ -63,7 +63,30 @@ $hasAssurance = (int)($formData['assurance'] ?? 0) === 1;
         <?php endif; ?>
     </div>
     <small class="form-text text-muted">Cari berdasarkan No.RM, nama, atau NIK.</small>
+    <?php if (!empty($formData['episodeOfCareId'])): ?>
+        <small class="form-text text-muted d-block">Pasien tidak dapat diganti selama kunjungan terikat Episode Of Care.</small>
+    <?php endif; ?>
     <div class="encounter-patient-info mt-2"></div>
+</div>
+
+<!-- ---------- Episode Of Care (opsional) ---------- -->
+<div class="mb-3">
+    <label for="episodeOfCareId<?= $formSuffix ?>" class="form-label">Episode Of Care</label>
+    <?php if (!empty($formData['isEpisodeOfCareBase'])): ?>
+        <!-- Kunjungan awal EOC: pilihan dikunci, nilai tetap dikirim lewat input tersembunyi -->
+        <input type="hidden" name="episodeOfCareId" value="<?= (int)$formData['episodeOfCareId'] ?>">
+        <input type="text" id="episodeOfCareId<?= $formSuffix ?>" class="form-control" value="<?= patientEscape(encounterEpisodeOfCareLabel($formData)) ?>" readonly>
+        <small class="form-text text-muted">Kunjungan ini adalah kunjungan awal Episode Of Care sehingga tidak dapat dilepas atau diganti.</small>
+    <?php else: ?>
+        <div class="encounter-select2-wrap">
+            <select name="episodeOfCareId" id="episodeOfCareId<?= $formSuffix ?>" class="form-select encounter-select2-eoc" data-selected="<?= (int)($formData['episodeOfCareId'] ?? 0) ?>">
+                <?php if (!empty($formData['episodeOfCareId'])): ?>
+                    <option value="<?= (int)$formData['episodeOfCareId'] ?>" selected><?= patientEscape(encounterEpisodeOfCareLabel($formData)) ?></option>
+                <?php endif; ?>
+            </select>
+        </div>
+        <small class="form-text text-muted">Opsional. Hanya bila kunjungan bagian dari episode perawatan pasien ini; tanggal kunjungan harus dalam periode Episode Of Care.</small>
+    <?php endif; ?>
 </div>
 
 <!-- ---------- Kunjungan ---------- -->

@@ -168,6 +168,8 @@ function encounterReadFormData(): array
         'sendSatusehat'         => patientInput('sendSatusehat') === '1',
         'satuSehatCode'         => patientInput('sendSatusehat') === '1' ? null : patientOptionalInput('satuSehatCode'),
         'medicalPersonelId'     => encounterOptionalId('medicalPersonelId', 'attending practitioner'),
+        // Episode Of Care (opsional; fitur Episode Of Care Resume)
+        'episodeOfCareId'       => encounterOptionalId('episodeOfCareId', 'episode of care'),
     ];
 }
 
@@ -291,6 +293,8 @@ function encounterValidateRelations(array $data, int $excludeId = 0, array $curr
         throw new InvalidArgumentException('The selected attending practitioner was not found.');
     }
 
+    encounterValidateEpisodeOfCare($data, $excludeId, $current);
+
     // Duplikat kode kunjungan dan ID Encounter SATUSEHAT
     $duplicates = [
         'EncounterCode' => 'Visit code is already in use.',
@@ -313,6 +317,72 @@ function encounterValidateRelations(array $data, int $excludeId = 0, array $curr
     }
 }
 
+// ---------- Validasi Episode Of Care (opsional; aturan fitur Episode Of Care Resume K13, K15) ----------
+// - Kunjungan awal suatu EOC: pasien tidak dapat diganti, EOC tidak dapat dilepas/diganti,
+//   dan tanggalnya tidak boleh melewati Tanggal Mulai EOC.
+// - Kunjungan lain: EOC milik pasien yang sama dan tanggal kunjungan (zona waktu pengguna) dalam periode EOC.
+function encounterValidateEpisodeOfCare(array $data, int $excludeId, array $current): void
+{
+    global $Conn;
+    $episodeOfCareId = $data['episodeOfCareId'] ?? null;
+
+    $baseEpisodeId = false;
+    if ($excludeId > 0) {
+        $baseStmt = $Conn->prepare('SELECT episodeOfCareId FROM episode_of_care WHERE encounterId = :id LIMIT 1');
+        $baseStmt->execute([':id' => $excludeId]);
+        $baseEpisodeId = $baseStmt->fetchColumn();
+        if ($baseEpisodeId !== false) {
+            if ((int)$data['patientId'] !== (int)($current['patientId'] ?? 0)) {
+                throw new InvalidArgumentException('This visit is the initial visit of an episode of care, so its patient cannot be changed.');
+            }
+            if ((int)$episodeOfCareId !== (int)$baseEpisodeId) {
+                throw new InvalidArgumentException('This visit is the initial visit of an episode of care and cannot be removed from it.');
+            }
+        }
+    }
+    if ($episodeOfCareId === null) {
+        return;
+    }
+
+    $stmt = $Conn->prepare('SELECT patientId, episodeOfCareStart, episodeOfCareEnd, episodeOfCareStatus FROM episode_of_care WHERE episodeOfCareId = :id LIMIT 1');
+    $stmt->execute([':id' => $episodeOfCareId]);
+    $episode = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!$episode) {
+        throw new InvalidArgumentException('The selected episode of care was not found.');
+    }
+    if ((int)$episode['patientId'] !== (int)$data['patientId']) {
+        throw new InvalidArgumentException('The selected episode of care belongs to another patient.');
+    }
+    $day = (string)$data['registrationDate'];
+    if ($baseEpisodeId !== false) {
+        if ($day > (string)$episode['episodeOfCareStart']) {
+            throw new InvalidArgumentException('The initial visit date of an episode of care must not be later than its start date (' . patientFormatDate($episode['episodeOfCareStart']) . ').');
+        }
+        return;
+    }
+    $isNewLink = (int)($current['episodeOfCareId'] ?? 0) !== (int)$episodeOfCareId;
+    if ($isNewLink && in_array($episode['episodeOfCareStatus'], ['cancelled', 'entered-in-error'], true)) {
+        throw new InvalidArgumentException('Visits cannot be added to an episode of care that is cancelled or entered in error.');
+    }
+    $end = (string)($episode['episodeOfCareEnd'] ?? '');
+    if ($day < (string)$episode['episodeOfCareStart'] || ($end !== '' && $day > $end)) {
+        throw new InvalidArgumentException('The visit date must be within the episode of care period ('
+            . patientFormatDate($episode['episodeOfCareStart']) . ' to ' . ($end !== '' ? patientFormatDate($end) : 'now') . ').');
+    }
+}
+
+// ---------- Label Episode Of Care untuk detail kunjungan ----------
+function encounterEpisodeOfCareLabel(array $data): string
+{
+    if (empty($data['episodeOfCareId'])) {
+        return '-';
+    }
+    $period = patientFormatDate($data['episodeOfCareStart'] ?? null) . ' s/d '
+        . (empty($data['episodeOfCareEnd']) ? 'sekarang' : patientFormatDate($data['episodeOfCareEnd']));
+    return trim((string)($data['episodeOfCareTypeName'] ?? '')) . ' (' . $period . ', ' . ($data['episodeOfCareStatus'] ?? '-') . ')'
+        . (!empty($data['isEpisodeOfCareBase']) ? ' - kunjungan awal' : '');
+}
+
 // ---------- Kolom yang ditulis pada insert/update ----------
 function encounterWritableColumns(): array
 {
@@ -320,7 +390,7 @@ function encounterWritableColumns(): array
         'EncounterCode', 'satuSehatCode', 'registrationDatetime', 'patientId', 'reasonForVisit',
         'chiefComplaint', 'priority', 'destination', 'polyclinicId', 'inpatientClassId',
         'inpatientRoomId', 'inpatientBedId', 'assurance', 'assuranceName', 'assuranceNumber',
-        'emergencyContactName', 'emergencyContactPhone', 'status',
+        'emergencyContactName', 'emergencyContactPhone', 'status', 'episodeOfCareId',
     ];
 }
 
@@ -382,7 +452,10 @@ function encounterGetRecord(int $id): ?array
                 ic.inpatientClassName, ir.inpatientRoomName,
                 ib.inpatientBedCode, ib.satuSehatCode AS bedIhs,
                 mp.medicalPersonelId, mp.name AS attenderName, mp.id_practitioner AS attenderIhs,
-                ca.name AS createName, ua.name AS updateName
+                ca.name AS createName, ua.name AS updateName,
+                eoc.episodeOfCareCode, eoc.satuSehatCode AS episodeOfCareIhs, eoc.episodeOfCareTypeName,
+                eoc.episodeOfCareStatus, eoc.episodeOfCareStart, eoc.episodeOfCareEnd,
+                (eoc.encounterId = e.encounterId) AS isEpisodeOfCareBase
          FROM encounter AS e
          INNER JOIN patient AS p ON p.patientId = e.patientId
          LEFT JOIN polyclinic AS po ON po.polyclinicId = e.polyclinicId
@@ -397,6 +470,7 @@ function encounterGetRecord(int $id): ?array
          LEFT JOIN medical_personel AS mp ON mp.medicalPersonelId = ep.medicalPersonelId
          LEFT JOIN account AS ca ON ca.accountId = e.createBy
          LEFT JOIN account AS ua ON ua.accountId = e.updateBy
+         LEFT JOIN episode_of_care AS eoc ON eoc.episodeOfCareId = e.episodeOfCareId
          WHERE e.encounterId = :id
          LIMIT 1"
     );
@@ -525,6 +599,7 @@ function encounterDetailSections(array $data, bool $complete = false): array
         'Nama Kontak Darurat' => $data['emergencyContactName'],
         'No.Kontak Darurat'   => $data['emergencyContactPhone'],
         'Status'              => encounterStatusLabel($data['status']) . ' (' . $data['status'] . ')',
+        'Episode Of Care'     => encounterEpisodeOfCareLabel($data),
     ];
 
     return [
@@ -701,6 +776,10 @@ function encounterSendSatusehat(int $encounterId): string
         ]],
         'serviceProvider' => ['reference' => 'Organization/' . $organizationId],
     ];
+    // Kunjungan bagian dari Episode Of Care yang sudah terkirim (K14)
+    if (trim((string)($record['episodeOfCareIhs'] ?? '')) !== '') {
+        $resource['episodeOfCare'] = [['reference' => 'EpisodeOfCare/' . $record['episodeOfCareIhs']]];
+    }
 
     $existingId = (string)($record['satuSehatCode'] ?? '');
     $url = $baseUrl . '/fhir-r4/v1/Encounter';

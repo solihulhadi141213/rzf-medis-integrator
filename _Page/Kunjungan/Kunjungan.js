@@ -387,6 +387,32 @@ $(document).ready(function () {
             ajax: select2Ajax(BASE_URL + 'Select2Asuransi.php')
         });
 
+        // Episode Of Care: hanya milik pasien terpilih (patientId dibaca saat pencarian)
+        const $episode = $form.find('.encounter-select2-eoc');
+        $episode.select2({
+            theme: 'bootstrap-5',
+            width: '100%',
+            dropdownParent: $modal,
+            placeholder: 'Pilih episode of care (opsional)...',
+            allowClear: true,
+            language: {
+                noResults: function () {
+                    return $patient.val() ? 'Pasien belum memiliki episode of care' : 'Pilih pasien terlebih dahulu';
+                }
+            },
+            ajax: $.extend(select2Ajax(BASE_URL + 'Select2EpisodeOfCare.php'), {
+                cache: false,
+                data: function (params) {
+                    return {
+                        keyword: params.term || '',
+                        page: params.page || 1,
+                        patientId: $patient.val() || '',
+                        selected: $episode.attr('data-selected') || ''
+                    };
+                }
+            })
+        });
+
         initializeInpatient($form);
         terapkanAsuransi($form);
         terapkanKirimSatusehat($form);
@@ -722,7 +748,10 @@ $(document).ready(function () {
         }
     });
     $(document).on('select2:select', '.encounter-select2-patient', function (event) {
-        tampilkanInfoPasien($(this).closest('form'), event.params ? event.params.data : null);
+        const $form = $(this).closest('form');
+        tampilkanInfoPasien($form, event.params ? event.params.data : null);
+        // Episode Of Care terikat pasien: kosongkan bila pasien diganti
+        $form.find('.encounter-select2-eoc').val(null).trigger('change');
     });
     $(document).on('change', '.encounter-assurance', function () {
         terapkanAsuransi($(this).closest('form'));
@@ -778,7 +807,7 @@ $(document).ready(function () {
         const $form = $('#ProsesTambah');
         hancurkanSelect2($form);
         $form[0].reset();
-        $form.find('.encounter-select2-patient, .encounter-select2-dpjp, .encounter-select2-assurance').empty();
+        $form.find('.encounter-select2-patient, .encounter-select2-dpjp, .encounter-select2-assurance, .encounter-select2-eoc').empty();
         $form.find('.encounter-patient-info').empty();
         INPATIENT_LEVELS.forEach(function (level) {
             resetInpatientSelect(inpatientSelect($form, level), level, level !== 'class');

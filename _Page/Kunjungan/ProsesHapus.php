@@ -23,6 +23,17 @@ if (!$encounterId || $encounterId < 1) {
 
 // ---------- Proses Database ----------
 try {
+    // Kunjungan awal Episode Of Care tidak dihapus: relasi CASCADE akan ikut menghapus EOC tanpa memperbarui SATUSEHAT (K16)
+    $baseStmt = $Conn->prepare('SELECT episodeOfCareCode FROM episode_of_care WHERE encounterId = :id LIMIT 1');
+    $baseStmt->execute([':id' => $encounterId]);
+    $episodeCode = $baseStmt->fetchColumn();
+    if ($episodeCode !== false) {
+        patientJson([
+            'status'  => 'error',
+            'message' => 'This visit is the initial visit of episode of care ' . $episodeCode . '. Delete the episode of care first (menu Episode Of Care).',
+        ], 409);
+    }
+
     $stmt = $Conn->prepare('DELETE FROM encounter WHERE encounterId = :id');
     $stmt->execute([':id' => $encounterId]);
     if ($stmt->rowCount() < 1) {

@@ -1313,6 +1313,12 @@
                 "permission_access"  : true
             },
             {
+                "feature_name"       : "Detail Episode Of Care",
+                "feature_description": "Menampilkan Detail Episode Of Care",
+                "endpoint"           : "_API/EpisodeOfCare/ListEpisodeOfCare.php",
+                "permission_access"  : true
+            },
+            {
                 "feature_name"       : "Create Episode Of Care",
                 "feature_description": "Membuat data Episode Of Care baru",
                 "endpoint"           : "_API/EpisodeOfCare/CreateEpisodeOfCare.php",
@@ -1328,6 +1334,12 @@
                 "feature_name"       : "Delete Episode Of Care",
                 "feature_description": "Menghapus data Episode Of Care",
                 "endpoint"           : "_API/EpisodeOfCare/DeleteEpisodeOfCare.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Episode Of Care",
+                "feature_description": "Export data Episode Of Care",
+                "endpoint"           : "_API/EpisodeOfCare/ExportEpisodeOfCare.php",
                 "permission_access"  : true
             }
         ]
