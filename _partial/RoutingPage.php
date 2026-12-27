@@ -29,6 +29,7 @@
         'GeneralConsentResume' => '_Page/GeneralConsentResume/GeneralConsentResume.php',
         'ObservationResume' => '_Page/ObservationResume/ObservationResume.php',
         'ConditionResume' => '_Page/ConditionResume/ConditionResume.php',
+        'ProcedureResume' => '_Page/ProcedureResume/ProcedureResume.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.php',

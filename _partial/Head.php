@@ -20,6 +20,7 @@
         'GeneralConsentResume' => 'General Consent',
         'ObservationResume' => 'Observation Resume',
         'ConditionResume' => 'Condition Resume',
+        'ProcedureResume' => 'Procedure Resume',
         'EpisodeOfCare'   => 'Episode Perawatan',
         'MedicationForm'  => 'Sediaan Obat',
         'Denominator'     => 'Denominator',
@@ -31,7 +32,7 @@
         'Kadalruarsa'     => 'Kadalruarsa',
         'MedicationRequest'=> 'Resep',
         'MedicationDispense'=> 'Penyerahan Obat',
-        'IDG'             => 'IDG',
+        'IGD'             => 'IGD',
         'Rajal'           => 'Rawat Jalan',
         'Ranap'           => 'Rawat Inap',
         'Radiologi'       => 'Radiologi',
@@ -83,5 +84,5 @@
     <link rel="stylesheet" href="assets/fonts/fonts.css?v=2" />
 
     <!-- Style aplikasi -->
-    <link rel="stylesheet" href="assets/css/main.css?v=37" />
+    <link rel="stylesheet" href="assets/css/main.css?v=38" />
 </head>

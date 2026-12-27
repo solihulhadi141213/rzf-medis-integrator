@@ -28,6 +28,7 @@
                 ['title' => 'Tindakan', 'page' => 'Procedure'],
                 ['title' => 'Pemeriksaan', 'page' => 'Observation'],
                 ['title' => 'Episode Perawatan', 'page' => 'EpisodeOfCare'],
+                ['title' => 'Imunisasi', 'page' => 'ImunisasiReference'],
                 ['title' => 'Sediaan Obat', 'page' => 'MedicationForm'],
                 ['title' => 'Denominator', 'page' => 'Denominator'],
                 ['title' => 'Numerator', 'page' => 'Numerator'],
@@ -59,7 +60,7 @@
                 ['title' => 'Condition', 'page' => 'ConditionResume'],
                 ['title' => 'Procedure', 'page' => 'ProcedureResume'],
                 ['title' => 'Allergy Intolerance', 'page' => 'AllergyIntoleranceResume'],
-                ['title' => 'Immunization', 'page' => 'ImmunizationResume'],
+                ['title' => 'Immunization', 'page' => 'Imunisasi'],
                 ['title' => 'Episode Of Care', 'page' => 'EpisodeOfCareResume'],
                 ['title' => 'Service Request', 'page' => 'ServiceRequestResume'],
                 ['title' => 'Specimen', 'page' => 'SpecimenResume'],
@@ -89,7 +90,7 @@
             'title' => 'Pemeriksaan',
             'icon' => 'bi-clipboard2-pulse-fill',
             'items' => [
-                ['title' => 'IDG', 'page' => 'IDG'],
+                ['title' => 'IGD', 'page' => 'IGD'],
                 ['title' => 'Rawat Jalan', 'page' => 'Rajal'],
                 ['title' => 'Rawat Inap', 'page' => 'Ranap'],
                 ['title' => 'Radiologi', 'page' => 'Radiologi'],
@@ -97,10 +98,21 @@
             ],
         ],
         [
+            'id' => 'menuKeuangan',
+            'title' => 'Keuangan',
+            'icon' => 'bi-wallet-fill',
+            'items' => [
+                ['title' => 'Kas', 'page' => 'CashReference'],
+                ['title' => 'Operasional', 'page' => 'OperationalReferense'],
+                ['title' => 'Tarif Tindakan', 'page' => 'ServicePriceReference'],
+            ],
+        ],
+        [
             'id' => 'menuTransaksi',
             'title' => 'Transaksi',
             'icon' => 'bi-receipt-cutoff',
             'items' => [
+                ['title' => 'Operasional', 'page' => 'Operasional'],
                 ['title' => 'Pembelian', 'page' => 'Pembelian'],
                 ['title' => 'Penjualan', 'page' => 'Penjualan'],
                 ['title' => 'Retur', 'page' => 'Retur'],

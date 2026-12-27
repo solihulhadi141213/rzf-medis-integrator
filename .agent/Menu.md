@@ -20,6 +20,7 @@ Pada saat fitur mengarah pada Page=Fitur maka menu aktif
 - Tindakan (index.php?Page=Procedure)
 - Pemeriksaan (index.php?Page=Observation)
 - Episode Perawatan (index.php?Page=EpisodeOfCare)
+- Imunisasi (index.php?Page=ImunisasiReference)
 - Sediaan Obat (index.php?Page=MedicationForm)
 - Denominator (index.php?Page=Denominator)
 - Numerator (index.php?Page=Numerator)
@@ -41,7 +42,7 @@ Pada saat fitur mengarah pada Page=Fitur maka menu aktif
 - Condition (index.php?Page=ConditionResume)
 - Procedure (index.php?Page=ProcedureResume)
 - Allergy Intolerance (index.php?Page=AllergyIntoleranceResume)
-- Immunization (index.php?Page=ImmunizationResume)
+- Immunization (index.php?Page=Imunisasi)
 - Episode Of Care (index.php?Page=EpisodeOfCareResume)
 - Service Request (index.php?Page=ServiceRequestResume)
 - Specimen (index.php?Page=SpecimenResume)
@@ -61,13 +62,18 @@ Pada saat fitur mengarah pada Page=Fitur maka menu aktif
 - Penyerahan Obat (index.php?Page=MedicationDispense)
 
 ### Pemeriksaan
-- IDG (index.php?Page=IDG)
+- IGD (index.php?Page=IGD)
 - Rawat Jalan (index.php?Page=Rajal)
 - Rawat Inap (index.php?Page=Ranap)
 - Radiologi (index.php?Page=Radiologi)
 - Laboratorium (index.php?Page=Laboratorium)
 
+### Keuangan
+- Kas (index.php?Page=CashReference)
+- Operasional (index.php?Page=OperationalReferense)
+- Tarif Tindakan (index.php?Page=ServicePriceReference)
 ### Transaksi
+- Operasional (index.php?Page=Operasional)
 - Pembelian (index.php?Page=Pembelian)
 - Penjualan (index.php?Page=Penjualan)
 - Retur (index.php?Page=Retur)
