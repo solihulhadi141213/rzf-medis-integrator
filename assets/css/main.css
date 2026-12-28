@@ -2325,7 +2325,9 @@ body.sidebar-collapsed .main-wrapper {
 .procedure-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .imunisasi-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .eoc-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
-.care-plan-resume-select2 .select2-container--bootstrap-5 .select2-selection--single {
+.care-plan-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
+.ci-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
+.features-select2 .select2-container--bootstrap-5 .select2-selection--single {
   display: flex;
   align-items: center;
   min-height: 52px;
@@ -2352,7 +2354,11 @@ body.sidebar-collapsed .main-wrapper {
 .eoc-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
 .eoc-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
 .care-plan-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
-.care-plan-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection {
+.care-plan-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
+.ci-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.ci-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
+.features-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.features-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection {
   border-color: var(--brand-green);
   box-shadow: none;
 }

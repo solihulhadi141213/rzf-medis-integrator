@@ -29,6 +29,7 @@
         'Procedure' => '_Page/Procedure/ModalProcedure.php',
         'ImunisasiReference' => '_Page/ImunisasiReference/ModalImunisasiReference.php',
         'CarePlanReference' => '_Page/CarePlanReference/ModalCarePlanReference.php',
+        'ClinicalImpressionReference' => '_Page/ClinicalImpressionReference/ModalClinicalImpressionReference.php',
         'Supplier'  => '_Page/Supplier/ModalSupplier.php',
         'Inpatient' => '_Page/Inpatient/ModalInpatient.php',
         'Pasien'    => '_Page/Pasien/ModalPasien.php',
@@ -44,6 +45,7 @@
         'Imunisasi' => '_Page/Imunisasi/ModalImunisasi.php',
         'EpisodeOfCareResume' => '_Page/EpisodeOfCareResume/ModalEpisodeOfCareResume.php',
         'CarePlanResume' => '_Page/CarePlanResume/ModalCarePlanResume.php',
+        'ClinicalImpressionResume' => '_Page/ClinicalImpressionResume/ModalClinicalImpressionResume.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/ModalSettingGeneral.php',

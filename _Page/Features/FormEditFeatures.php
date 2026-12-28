@@ -31,7 +31,12 @@ if (!$record) {
     </div>
     <div class="mb-3">
         <label class="form-label" for="edit_feature_category">Kategori <span class="text-danger">*</span></label>
-        <input type="text" class="form-control" id="edit_feature_category" name="feature_category" maxlength="255" list="features_category_options" value="<?= featureEscape($record['feature_category']) ?>" required>
+        <div class="features-select2">
+            <select class="form-select features-category-select" id="edit_feature_category" name="feature_category" required>
+                <option value="<?= featureEscape($record['feature_category']) ?>" selected><?= featureEscape($record['feature_category']) ?></option>
+            </select>
+        </div>
+        <div class="form-text">Pilih kategori yang ada atau ketik kategori baru, maksimal 255 karakter.</div>
     </div>
     <div class="mb-3">
         <label class="form-label" for="edit_feature_description">Deskripsi</label>

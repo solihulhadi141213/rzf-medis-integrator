@@ -231,6 +231,59 @@ $(document).ready(function () {
         );
     }
 
+    // ---------- Select2 Kategori (10 per halaman dengan infinite scroll, dimuat ulang setiap dibuka, bisa input manual) ----------
+    function initSelectKategori(select) {
+        if (!select.length || typeof $.fn.select2 !== 'function') {
+            return;
+        }
+        // Dropdown ditempelkan ke pembungkus select (bukan modal) agar posisinya tetap di bawah input.
+        const parent = select.parent().addClass('position-relative');
+        select.select2({
+            theme: 'bootstrap-5',
+            width: '100%',
+            dropdownParent: parent,
+            placeholder: 'Pilih atau ketik kategori',
+            tags: true,
+            language: {
+                noResults: function () {
+                    return 'Kategori tidak ditemukan';
+                },
+                searching: function () {
+                    return 'Mencari...';
+                },
+                loadingMore: function () {
+                    return 'Memuat data berikutnya...';
+                }
+            },
+            // Kategori baru dari ketikan pengguna: spasi dirapikan, maksimal 255 karakter.
+            createTag: function (params) {
+                const teks = String(params.term || '').replace(/\s+/g, ' ').trim();
+                if (teks === '' || teks.length > 255) {
+                    return null;
+                }
+                return { id: teks, text: teks, newTag: true };
+            },
+            templateResult: function (item) {
+                return item.newTag ? $('<span>').text(item.text + ' (kategori baru)') : item.text;
+            },
+            ajax: {
+                url: '_Page/Features/Select2Category.php',
+                dataType: 'json',
+                delay: 250,
+                cache: false,
+                data: function (params) {
+                    return { q: params.term || '', page: params.page || 1 };
+                },
+                processResults: function (data) {
+                    return {
+                        results: Array.isArray(data.results) ? data.results : [],
+                        pagination: { more: !!(data.pagination && data.pagination.more) }
+                    };
+                }
+            }
+        });
+    }
+
     // ---------- Dropdown opsi di luar area tabel ----------
     $(document).on('show.bs.dropdown', '.features-table-wrap .dropdown', function () {
         const menu = $(this).children('.dropdown-menu').first();
@@ -295,6 +348,7 @@ $(document).ready(function () {
         }).done(function (html) {
             $('#FormAddFeaturesContainer').html(html);
             $('#features_add_button').prop('disabled', !$('#FormAddFeaturesContainer').find('form').length);
+            initSelectKategori($('#add_feature_category'));
             $('#add_feature_name').trigger('focus');
         }).fail(function () {
             $('#FormAddFeaturesContainer').html('<div class="alert alert-danger">Form tambah gagal dimuat.</div>');
@@ -341,7 +395,8 @@ $(document).ready(function () {
         }).done(function (html) {
             $('#FormEditFeaturesContainer').html(html);
             $('#features_edit_button').prop('disabled', !$('#FormEditFeaturesContainer').find('form').length);
-            $('#edit_feature_category').trigger('focus');
+            initSelectKategori($('#edit_feature_category'));
+            $('#edit_feature_description').trigger('focus');
         }).fail(function () {
             $('#FormEditFeaturesContainer').html('<div class="alert alert-danger">Form edit gagal dimuat.</div>');
         });

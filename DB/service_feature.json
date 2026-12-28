@@ -1665,5 +1665,93 @@
                 "permission_access"  : true
             }
         ]
+    },
+    {
+        "feature_category": "Clinical Impression Reference",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Clinical Impression Reference",
+                "feature_description": "Menampilkan Clinical Impression Reference Pada Halaman Utama",
+                "endpoint"           : "_Page/ClinicalImpressionReference/TabelClinicalImpressionReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Tambah Clinical Impression Reference",
+                "feature_description": "Menambah record Clinical Impression Reference",
+                "endpoint"           : "_Page/ClinicalImpressionReference/ProsesTambah.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Clinical Impression Reference",
+                "feature_description": "Menampilkan Detail Clinical Impression Reference",
+                "endpoint"           : "_Page/ClinicalImpressionReference/DetailClinicalImpressionReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Edit Clinical Impression Reference",
+                "feature_description": "Mengubah Data Clinical Impression Reference",
+                "endpoint"           : "_Page/ClinicalImpressionReference/ProsesEdit.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Hapus Clinical Impression Reference",
+                "feature_description": "Menghapus Data Clinical Impression Reference",
+                "endpoint"           : "_Page/ClinicalImpressionReference/ProsesHapus.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Clinical Impression Reference",
+                "feature_description": "Export Data Clinical Impression Reference",
+                "endpoint"           : "_Page/ClinicalImpressionReference/ProsesExport.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Import Clinical Impression Reference",
+                "feature_description": "Import Data Clinical Impression Reference",
+                "endpoint"           : "_Page/ClinicalImpressionReference/ProsesImport.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Clinical Impression Resume",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Clinical Impression Resume",
+                "feature_description": "Menampilkan Clinical Impression Pada Halaman Utama",
+                "endpoint"           : "_Page/ClinicalImpressionResume/TabelClinicalImpression.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Tambah Clinical Impression Resume",
+                "feature_description": "Menambah record Clinical Impression",
+                "endpoint"           : "_Page/ClinicalImpressionResume/ProsesTambah.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Clinical Impression Resume",
+                "feature_description": "Menampilkan Detail Clinical Impression",
+                "endpoint"           : "_Page/ClinicalImpressionResume/DetailClinicalImpression.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Edit Clinical Impression Resume",
+                "feature_description": "Mengubah Data Clinical Impression",
+                "endpoint"           : "_Page/ClinicalImpressionResume/ProsesEdit.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Hapus Clinical Impression Resume",
+                "feature_description": "Menghapus Data Clinical Impression",
+                "endpoint"           : "_Page/ClinicalImpressionResume/ProsesHapus.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Clinical Impression Resume",
+                "feature_description": "Export Data Clinical Impression",
+                "endpoint"           : "_Page/ClinicalImpressionResume/ProsesExport.php",
+                "permission_access"  : true
+            }
+        ]
     }
 ]

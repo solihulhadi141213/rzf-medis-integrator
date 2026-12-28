@@ -14,11 +14,6 @@ if (!featureHasAccess('List Kode Fitur')) {
 
 // ---------- Data halaman ----------
 $csrf = featureEscape(featureCsrfToken());
-try {
-    $categories = featureGetCategories();
-} catch (Throwable $exception) {
-    $categories = [];
-}
 ?>
 <section id="ViewFeatures" data-feature-view="features">
     <div class="page-header page-header-app">
@@ -85,8 +80,3 @@ try {
 </section>
 
 <input type="hidden" id="features_csrf" value="<?= $csrf ?>">
-<datalist id="features_category_options">
-    <?php foreach ($categories as $category): ?>
-        <option value="<?= featureEscape($category) ?>"></option>
-    <?php endforeach; ?>
-</datalist>

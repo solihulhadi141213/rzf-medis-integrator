@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 28, 2026 at 02:48 PM
+-- Generation Time: Dec 28, 2026 at 07:45 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -311,7 +311,9 @@ CREATE TABLE IF NOT EXISTS `care_plan` (
   KEY `careplan_to_patient` (`patientId`),
   KEY `careplan_to_encounter` (`encounterId`),
   KEY `careplan_to_medicalpersonel` (`medicalPersonelId`),
-  KEY `careplan_to_reference` (`CarePlanReferenceId`)
+  KEY `careplan_to_reference` (`CarePlanReferenceId`),
+  KEY `careplan_to_account_1` (`createBy`),
+  KEY `careplan_to_account_2` (`updateBy`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Data care plan atau rencana perawatan';
 
 -- --------------------------------------------------------
@@ -335,6 +337,84 @@ CREATE TABLE IF NOT EXISTS `care_plan_reference` (
   KEY `cpr_to_account_1` (`CreateBy`),
   KEY `cpr_to_account_2` (`UpdateBy`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Referensi Jenis/Kategori Rencana Perawatan';
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `clinical_impression`
+--
+
+DROP TABLE IF EXISTS `clinical_impression`;
+CREATE TABLE IF NOT EXISTS `clinical_impression` (
+  `id_clinical_impression` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Primary Clinical Impression',
+  `ClinicalImpressionCode` varchar(255) NOT NULL COMMENT 'Kode lokal clinical impression',
+  `patientId` int UNSIGNED NOT NULL COMMENT 'ID Dari tabel patient',
+  `encounterId` int UNSIGNED NOT NULL COMMENT 'ID Dari tabel encounter',
+  `medicalPersonelId` int UNSIGNED DEFAULT NULL COMMENT 'ID dari tabel medical_personel',
+  `medicalPersonelName` varchar(255) NOT NULL COMMENT 'Nama medical personel',
+  `id_clinical_impression_reference` int UNSIGNED DEFAULT NULL COMMENT 'ID Referensi clinical impression',
+  `clinical_impression_name` varchar(255) NOT NULL COMMENT 'Nama kategori (secara lokal) ',
+  `clinical_impression_code` varchar(255) NOT NULL COMMENT 'Kode kategori clinical impression berdasarkan FHIR ',
+  `clinical_impression_display` varchar(255) NOT NULL COMMENT ' 	Nama kategori clinical impression berdasarkan FHIR ',
+  `clinical_impression_system` varchar(255) NOT NULL COMMENT 'Sistem referensi kategori clinical impression berdasarkan FHIR 	',
+  `prognosis_code` varchar(255) NOT NULL COMMENT 'Kode Prognosis',
+  `prognosis_display` varchar(255) NOT NULL COMMENT 'display Prognosis',
+  `prognosis_system` varchar(255) NOT NULL COMMENT 'System Prognosis',
+  `DatetimeAssesment` datetime NOT NULL COMMENT 'Tanggal & Jam assesment',
+  `summary` text NOT NULL COMMENT 'Ringkasan penilaian',
+  `status` enum('completed','in-progress','entered-in-error') NOT NULL COMMENT 'Status clinical impression',
+  `SatuSehatCode` varchar(255) NOT NULL COMMENT 'ID Clinical Impression dari satusehat',
+  `CreateAt` datetime NOT NULL COMMENT 'Tanggal & Jam Dibuat',
+  `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account Pembuat',
+  `UpdateAt` datetime DEFAULT NULL COMMENT 'Tanggal & Jam Diupdate',
+  `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account yang memperbaharui',
+  PRIMARY KEY (`id_clinical_impression`),
+  KEY `clinical_impression_to_patient` (`patientId`),
+  KEY `clinical_impression_to_encounter` (`encounterId`),
+  KEY `clinical_impression_to_medical_personel` (`medicalPersonelId`),
+  KEY `clinical_impression_to_reference` (`id_clinical_impression_reference`),
+  KEY `clinical_impression_to_account_1` (`CreateBy`),
+  KEY `clinical_impression_to_account_2` (`UpdateBy`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `clinical_impression_investigation`
+--
+
+DROP TABLE IF EXISTS `clinical_impression_investigation`;
+CREATE TABLE IF NOT EXISTS `clinical_impression_investigation` (
+  `id_clinical_impression_investigation` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `id_clinical_impression` int UNSIGNED NOT NULL COMMENT 'Relasi asesmen clinical impression id_clinical_impression',
+  `keterangan` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Kelompok pemeriksaan (Contoh : Pemeriksaan tekanan darah)',
+  `resource_type` enum('Observation','Condition','Procedure','AllergyIntolerance','DiagnosticReport') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Observation, DiagnosticReport, dll.',
+  `resource_id` varchar(255) NOT NULL COMMENT 'ID resource SATUSEHAT',
+  PRIMARY KEY (`id_clinical_impression_investigation`),
+  KEY `investigation_to_clinical_impression` (`id_clinical_impression`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `clinical_impression_reference`
+--
+
+DROP TABLE IF EXISTS `clinical_impression_reference`;
+CREATE TABLE IF NOT EXISTS `clinical_impression_reference` (
+  `id_clinical_impression_reference` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Primary Referensi',
+  `clinical_impression_name` varchar(255) NOT NULL COMMENT 'Nama kategori (secara lokal)',
+  `clinical_impression_code` varchar(255) NOT NULL COMMENT 'Kode kategori clinical impression berdasarkan FHIR',
+  `clinical_impression_display` varchar(255) NOT NULL COMMENT 'Nama kategori clinical impression berdasarkan FHIR',
+  `clinical_impression_system` text NOT NULL COMMENT 'Sistem referensi kategori clinical impression berdasarkan FHIR',
+  `CreateAt` datetime NOT NULL COMMENT 'Tanggal & Waktu Dibuat',
+  `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account Pembuat',
+  `UpdateAt` datetime DEFAULT NULL COMMENT 'Tanggal & Waktu Diupdate',
+  `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'ID Account yang mengubah',
+  PRIMARY KEY (`id_clinical_impression_reference`),
+  KEY `clinical_impression_to_access_1` (`CreateBy`),
+  KEY `clinical_impression_to_access_2` (`UpdateBy`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Referensi kategori clinical implession ';
 
 -- --------------------------------------------------------
 
@@ -1536,6 +1616,8 @@ ALTER TABLE `body_site`
 -- Constraints for table `care_plan`
 --
 ALTER TABLE `care_plan`
+  ADD CONSTRAINT `careplan_to_account_1` FOREIGN KEY (`createBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `careplan_to_account_2` FOREIGN KEY (`updateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `careplan_to_encounter` FOREIGN KEY (`encounterId`) REFERENCES `encounter` (`encounterId`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `careplan_to_medicalpersonel` FOREIGN KEY (`medicalPersonelId`) REFERENCES `medical_personel` (`medicalPersonelId`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `careplan_to_patient` FOREIGN KEY (`patientId`) REFERENCES `patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -1547,6 +1629,30 @@ ALTER TABLE `care_plan`
 ALTER TABLE `care_plan_reference`
   ADD CONSTRAINT `cpr_to_account_1` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `cpr_to_account_2` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
+
+--
+-- Constraints for table `clinical_impression`
+--
+ALTER TABLE `clinical_impression`
+  ADD CONSTRAINT `clinical_impression_to_account_1` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `clinical_impression_to_account_2` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `clinical_impression_to_encounter` FOREIGN KEY (`encounterId`) REFERENCES `encounter` (`encounterId`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `clinical_impression_to_medical_personel` FOREIGN KEY (`medicalPersonelId`) REFERENCES `medical_personel` (`medicalPersonelId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `clinical_impression_to_patient` FOREIGN KEY (`patientId`) REFERENCES `patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `clinical_impression_to_reference` FOREIGN KEY (`id_clinical_impression_reference`) REFERENCES `clinical_impression_reference` (`id_clinical_impression_reference`) ON DELETE SET NULL ON UPDATE RESTRICT;
+
+--
+-- Constraints for table `clinical_impression_investigation`
+--
+ALTER TABLE `clinical_impression_investigation`
+  ADD CONSTRAINT `investigation_to_clinical_impression` FOREIGN KEY (`id_clinical_impression`) REFERENCES `clinical_impression` (`id_clinical_impression`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `clinical_impression_reference`
+--
+ALTER TABLE `clinical_impression_reference`
+  ADD CONSTRAINT `clinical_impression_to_access_1` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `clinical_impression_to_access_2` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
 
 --
 -- Constraints for table `diagnosis`

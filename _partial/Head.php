@@ -24,9 +24,11 @@
         'Imunisasi' => 'Imunisasi',
         'EpisodeOfCareResume' => 'Episode Of Care',
         'CarePlanResume' => 'Care Plan',
+        'ClinicalImpressionResume' => 'Clinical Impression',
         'EpisodeOfCare'   => 'Episode Perawatan',
         'ImunisasiReference' => 'Referensi Imunisasi',
         'CarePlanReference' => 'Referensi Rencana Perawatan',
+        'ClinicalImpressionReference' => 'Referensi Evaluasi Klinis',
         'MedicationForm'  => 'Sediaan Obat',
         'Denominator'     => 'Denominator',
         'Numerator'       => 'Numerator',
@@ -89,5 +91,5 @@
     <link rel="stylesheet" href="assets/fonts/fonts.css?v=2" />
 
     <!-- Style aplikasi -->
-    <link rel="stylesheet" href="assets/css/main.css?v=44" />
+    <link rel="stylesheet" href="assets/css/main.css?v=46" />
 </head>
