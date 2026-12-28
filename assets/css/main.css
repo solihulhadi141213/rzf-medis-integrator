@@ -2303,8 +2303,10 @@ body.sidebar-collapsed .main-wrapper {
   padding: 4px 20px 20px;
 }
 
-/* Referensi Pemeriksaan: daftar pilihan cepat URL system nilai coded (tampil di bawah input saat diklik 2x). */
-.observation-system-suggest {
+/* Referensi Pemeriksaan, Referensi Rencana Perawatan, dan Care Plan: daftar pilihan cepat URL system (tampil di bawah input saat diklik 2x). */
+.observation-system-suggest,
+.care-plan-reference-system-suggest,
+.care-plan-resume-system-suggest {
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
@@ -2313,7 +2315,7 @@ body.sidebar-collapsed .main-wrapper {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
-/* Select2 pada fitur Obat & Alkes, Referensi Pemeriksaan, Allergy Intolerance, Encounter Resume, Observation Resume, Condition Resume, Procedure Resume, Imunisasi, dan Episode Of Care: tinggi, border, dan radius disamakan dengan .form-select di dalam modal. */
+/* Select2 pada fitur Obat & Alkes, Referensi Pemeriksaan, Allergy Intolerance, Encounter Resume, Observation Resume, Condition Resume, Procedure Resume, Imunisasi, Episode Of Care, dan Care Plan: tinggi, border, dan radius disamakan dengan .form-select di dalam modal. */
 .medication-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .observation-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .allergy-select2 .select2-container--bootstrap-5 .select2-selection--single,
@@ -2322,7 +2324,8 @@ body.sidebar-collapsed .main-wrapper {
 .condition-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .procedure-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .imunisasi-select2 .select2-container--bootstrap-5 .select2-selection--single,
-.eoc-resume-select2 .select2-container--bootstrap-5 .select2-selection--single {
+.eoc-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
+.care-plan-resume-select2 .select2-container--bootstrap-5 .select2-selection--single {
   display: flex;
   align-items: center;
   min-height: 52px;
@@ -2347,7 +2350,9 @@ body.sidebar-collapsed .main-wrapper {
 .imunisasi-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
 .imunisasi-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
 .eoc-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
-.eoc-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection {
+.eoc-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
+.care-plan-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.care-plan-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection {
   border-color: var(--brand-green);
   box-shadow: none;
 }

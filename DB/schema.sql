@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 27, 2026 at 11:26 PM
+-- Generation Time: Dec 28, 2026 at 02:48 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -292,6 +292,7 @@ CREATE TABLE IF NOT EXISTS `care_plan` (
   `patientId` int UNSIGNED NOT NULL COMMENT 'ID pasien (dari tabel patient)',
   `encounterId` int UNSIGNED NOT NULL COMMENT 'ID Encounter (Dari tabel encounter)',
   `medicalPersonelId` int UNSIGNED NOT NULL COMMENT 'ID medical personel (Dari tabel medical_personel)',
+  `CarePlanCode` varchar(255) NOT NULL COMMENT 'Kode lokal dokumen rencana perawatan',
   `SatuSehatCode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'ID Care Plan Dari SATUSEHAT',
   `CarePlanTitle` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'Judul Care Plan',
   `CarePlanStatus` enum('draft','active','on-hold','revoked','completed','entered-in-error','unknown') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'active' COMMENT 'Status terkini dari CarePlan',
@@ -301,7 +302,7 @@ CREATE TABLE IF NOT EXISTS `care_plan` (
   `CarePlanCategoryCode` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Kode Care Plan Sesuai FHIR',
   `CarePlanCategoryDisplay` varchar(266) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Display/Nama Care Plan Sesuai FHIR',
   `CarePlanCategorySystem` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'System referensi Care Plan Sesuai FHIR',
-  `CarePlaneDescription` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'Penjelasan naratif mengenai isi CarePlan',
+  `CarePlanDescription` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'Penjelasan naratif mengenai isi CarePlan',
   `createAt` datetime NOT NULL COMMENT 'Timezone UTC',
   `updateAt` datetime DEFAULT NULL COMMENT 'Timezone UTC',
   `createBy` int UNSIGNED DEFAULT NULL COMMENT 'Dari tabel account',

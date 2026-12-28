@@ -23,8 +23,10 @@
         'ProcedureResume' => 'Procedure Resume',
         'Imunisasi' => 'Imunisasi',
         'EpisodeOfCareResume' => 'Episode Of Care',
+        'CarePlanResume' => 'Care Plan',
         'EpisodeOfCare'   => 'Episode Perawatan',
         'ImunisasiReference' => 'Referensi Imunisasi',
+        'CarePlanReference' => 'Referensi Rencana Perawatan',
         'MedicationForm'  => 'Sediaan Obat',
         'Denominator'     => 'Denominator',
         'Numerator'       => 'Numerator',
@@ -87,5 +89,5 @@
     <link rel="stylesheet" href="assets/fonts/fonts.css?v=2" />
 
     <!-- Style aplikasi -->
-    <link rel="stylesheet" href="assets/css/main.css?v=42" />
+    <link rel="stylesheet" href="assets/css/main.css?v=44" />
 </head>

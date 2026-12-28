@@ -1269,7 +1269,54 @@
         ]
     },
     {
-        "feature_category": "Care Plan ",
+        "feature_category": "Care Plan Reference",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Care Plan Reference",
+                "feature_description": "Menampilkan Daftar Referensi Rencana Perawatan",
+                "endpoint"           : "_API/CarePlanReference/CarePlanReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Care Plan Reference",
+                "feature_description": "Menampilkan Detail Referensi Rencana Perawatan",
+                "endpoint"           : "_API/CarePlanReference/DetailCarePlanReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Create Care Plan Reference",
+                "feature_description": "Menambah Referensi Rencana Perawatan",
+                "endpoint"           : "_API/CarePlanReference/ProsesTambahCarePlanReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Update Care Plan Reference",
+                "feature_description": "Mengubah Referensi Rencana Perawatan",
+                "endpoint"           : "_API/CarePlanReference/ProsesEditCarePlanReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Delete Care Plan Reference",
+                "feature_description": "Menghapus Referensi Rencana Perawatan",
+                "endpoint"           : "_API/CarePlanReference/ProsesHapusCarePlanReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Care Plan Reference",
+                "feature_description": "Export Referensi Rencana Perawatan Ke Excel",
+                "endpoint"           : "_API/CarePlanReference/ProsesExportCarePlanReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Import Care Plan Reference",
+                "feature_description": "Import Care Plan Reference Referensi Rencana Perawatan Dari Excel",
+                "endpoint"           : "_API/CarePlanReference/ProsesImportCarePlanReference.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Care Plan",
         "service_feature" : [
             {
                 "feature_name"       : "List Care Plan",
@@ -1299,6 +1346,12 @@
                 "feature_name"       : "Delete Care Plan",
                 "feature_description": "Menghapus data Rencana Perawatan",
                 "endpoint"           : "_API/CarePlan/DeleteCarePlan.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Care Plan",
+                "feature_description": "Export data Rencana Perawatan Ke Excel",
+                "endpoint"           : "_API/CarePlan/ExportCarePlan.php",
                 "permission_access"  : true
             }
         ]

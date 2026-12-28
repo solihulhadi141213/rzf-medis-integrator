@@ -17,8 +17,8 @@
         echo $scriptTag('_Page/Dashboard/Dashboard.js');
     }
 
-    // Select2 (diperlukan oleh halaman Procedure, EpisodeOfCare, MedicationForm, Supplier, Schedule, Pasien, Kunjungan, Medication, Observation, AllergyIntoleranceResume, EncounterResume, ObservationResume, ConditionResume, ProcedureResume, Imunisasi, dan EpisodeOfCareResume).
-    if (in_array($activePage, ['Procedure', 'EpisodeOfCare', 'MedicationForm', 'Supplier', 'Schedule', 'Pasien', 'Kunjungan', 'Medication', 'Observation', 'AllergyIntoleranceResume', 'EncounterResume', 'ObservationResume', 'ConditionResume', 'ProcedureResume', 'Imunisasi', 'EpisodeOfCareResume'], true)) {
+    // Select2 (diperlukan oleh halaman Procedure, EpisodeOfCare, MedicationForm, Supplier, Schedule, Pasien, Kunjungan, Medication, Observation, AllergyIntoleranceResume, EncounterResume, ObservationResume, ConditionResume, ProcedureResume, Imunisasi, EpisodeOfCareResume, dan CarePlanResume).
+    if (in_array($activePage, ['Procedure', 'EpisodeOfCare', 'MedicationForm', 'Supplier', 'Schedule', 'Pasien', 'Kunjungan', 'Medication', 'Observation', 'AllergyIntoleranceResume', 'EncounterResume', 'ObservationResume', 'ConditionResume', 'ProcedureResume', 'Imunisasi', 'EpisodeOfCareResume', 'CarePlanResume'], true)) {
         echo $scriptTag('node_modules/select2/dist/js/select2.min.js');
     }
 
@@ -37,6 +37,7 @@
         'Procedure' => '_Page/Procedure/Procedure.js',
         'EpisodeOfCare' => '_Page/EpisodeOfCare/EpisodeOfCare.js',
         'ImunisasiReference' => '_Page/ImunisasiReference/ImunisasiReference.js',
+        'CarePlanReference' => '_Page/CarePlanReference/CarePlanReference.js',
         'icd'      => '_Page/Icd/Icd.js',
         'Supplier' => '_Page/Supplier/Supplier.js',
         'MedicalPersonel' => '_Page/MedicalPersonel/MedicalPersonel.js',
@@ -53,6 +54,7 @@
         'ProcedureResume' => '_Page/ProcedureResume/ProcedureResume.js',
         'Imunisasi' => '_Page/Imunisasi/Imunisasi.js',
         'EpisodeOfCareResume' => '_Page/EpisodeOfCareResume/EpisodeOfCareResume.js',
+        'CarePlanResume' => '_Page/CarePlanResume/CarePlanResume.js',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.js',
