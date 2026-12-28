@@ -29,6 +29,7 @@ try {
     $stmt = $Conn->prepare('DELETE FROM medication_denominator WHERE medicationDenominatorId = :id');
     $stmt->execute([':id' => (int) $id]);
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Medication Denominator');
     denominatorJson(['status' => 'success', 'message' => 'Referensi denominator berhasil dihapus.']);
 } catch (Throwable $exception) {
     error_log('[Denominator delete] ' . $exception->getMessage());

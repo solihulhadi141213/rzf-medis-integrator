@@ -157,6 +157,7 @@ try {
         error_log('[General setting logo cleanup] ' . $exception->getMessage());
     }
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Pengaturan Umum');
     settingGeneralJson([
         'status' => 'success',
         'message' => $id === null ? 'The setting was created successfully.' : 'The setting was updated successfully.',

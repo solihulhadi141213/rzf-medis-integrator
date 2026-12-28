@@ -65,6 +65,7 @@ try {
     $Conn->prepare('DELETE FROM procedure_performer WHERE procedureId = :id')->execute([':id' => $procedureId]);
     $Conn->prepare('DELETE FROM procedure_encounter WHERE procedureId = :id')->execute([':id' => $procedureId]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Procedure');
     procedureResumeJson([
         'status'  => 'success',
         'message' => $procedureCode !== ''

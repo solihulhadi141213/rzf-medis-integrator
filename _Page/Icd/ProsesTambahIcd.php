@@ -33,6 +33,7 @@ try {
         ':short_des' => $shortDescription,
         ':icd' => $version,
     ]);
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create ICD');
     icdJson(['status' => 'success', 'message' => 'Referensi ICD berhasil ditambahkan.']);
 } catch (PDOException $exception) {
     if ($exception->getCode() === '23000') {

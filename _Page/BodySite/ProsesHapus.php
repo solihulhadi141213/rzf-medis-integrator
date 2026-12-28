@@ -27,6 +27,7 @@ try {
         bodySiteJson(['status' => 'error', 'message' => 'Data body site tidak ditemukan.']);
     }
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Body Site');
     bodySiteJson(['status' => 'success', 'message' => 'Referensi body site berhasil dihapus.']);
 } catch (PDOException $exception) {
     error_log('[BodySite delete] ' . $exception->getMessage());

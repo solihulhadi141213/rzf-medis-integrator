@@ -55,6 +55,7 @@ try {
     $stmt->bindValue(':id', (int)$id, PDO::PARAM_INT);
     $stmt->execute();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Schedule');
     scheduleJson(['status' => 'success', 'message' => 'Jadwal dokter berhasil diperbarui.']);
 } catch (Throwable $exception) {
     error_log('[Schedule update] ' . $exception->getMessage());

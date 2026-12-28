@@ -64,6 +64,7 @@ try {
     // ---------- Hapus data lokal ----------
     $Conn->prepare('DELETE FROM imunisasi WHERE id_imunisasi = :id')->execute([':id' => $recordId]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Hapus Imunisasi');
     imunisasiJson([
         'status'  => 'success',
         'message' => $immunizationId !== ''

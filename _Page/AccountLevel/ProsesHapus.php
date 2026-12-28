@@ -44,6 +44,7 @@ try {
     }
 
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Account Level');
     accountLevelJson(['status' => 'success', 'message' => 'The account level was deleted successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

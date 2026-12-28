@@ -100,6 +100,7 @@ try {
         }
     }
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create ICD');
     icdJson([
         'status' => 'success',
         'message' => 'Import selesai: ' . $successCount . ' berhasil, ' . $failedCount . ' gagal.',

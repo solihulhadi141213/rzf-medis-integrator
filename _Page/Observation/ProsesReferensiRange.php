@@ -56,6 +56,7 @@ try {
     if ($action === 'delete') {
         $Conn->prepare('DELETE FROM observation_reference_range WHERE observationResultRangeId = :id AND observationReferenceId = :observationId')
             ->execute([':id' => $rangeId, ':observationId' => $observationId]);
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, $permissions[$action]);
         observationJson(['status' => 'success', 'message' => 'Range value deleted successfully.']);
     }
     if ($parent['InterpretationType'] !== 'Range') {
@@ -142,6 +143,7 @@ try {
                  InterpertationLabel, InterpertationDisplay, InterpertationCode, InterpertationSystem, InterpertationConclusion, normalResult)
              VALUES (:observationId, :ageId, :gender, :min, :max, :operator, :label, :display, :code, :system, :conclusion, :normal)'
         )->execute($parameters);
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, $permissions[$action]);
         observationJson(['status' => 'success', 'message' => 'Range value added successfully.']);
     }
     $Conn->prepare(
@@ -151,6 +153,7 @@ try {
              InterpertationSystem = :system, InterpertationConclusion = :conclusion, normalResult = :normal
          WHERE observationResultRangeId = :id AND observationReferenceId = :observationId'
     )->execute($parameters + [':id' => $rangeId]);
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, $permissions[$action]);
     observationJson(['status' => 'success', 'message' => 'Range value updated successfully.']);
 } catch (Throwable $exception) {
     error_log('[Observation range] ' . $exception->getMessage());

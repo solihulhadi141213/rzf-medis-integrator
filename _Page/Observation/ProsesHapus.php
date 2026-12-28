@@ -46,12 +46,14 @@ try {
             'UPDATE observation_reference SET status = 0, updateAt = :updateAt, updateBy = :updateBy WHERE observationReferenceId = :id'
         )->execute([':updateAt' => gmdate('Y-m-d H:i:s'), ':updateBy' => observationAccountId(), ':id' => $id]);
         $Conn->commit();
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Observation Reference');
         observationJson(['status' => 'success', 'message' => 'Observation reference deleted (status changed to Deleted).']);
     }
 
     // Kelompok usia, coded, range, dan hasil pemeriksaan pasien (observation_result) ikut terhapus melalui FK ON DELETE CASCADE
     $Conn->prepare('DELETE FROM observation_reference WHERE observationReferenceId = :id')->execute([':id' => $id]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Observation Reference');
     observationJson(['status' => 'success', 'message' => 'Observation reference deleted permanently.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

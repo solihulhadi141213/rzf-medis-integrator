@@ -14,4 +14,7 @@ if (!$id || $id < 1) {
 }
 
 $emailGatewayJson = emailGatewayDelete((int) $id);
+if (($emailGatewayJson['status'] ?? '') === 'success') {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Email Gateway');
+}
 emailGatewayJson($emailGatewayJson);

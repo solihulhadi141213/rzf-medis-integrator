@@ -61,6 +61,7 @@ try {
     }
     $Conn->prepare('UPDATE general_consent SET ' . implode(', ', $assignments) . ' WHERE id_general_consent = :id')->execute($parameters);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update General Consent Resume');
     patientJson(['status' => 'success', 'message' => 'Signature saved successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

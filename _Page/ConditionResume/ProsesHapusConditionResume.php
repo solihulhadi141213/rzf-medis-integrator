@@ -82,6 +82,7 @@ try {
     // ---------- Hapus data lokal ----------
     $Conn->prepare('DELETE FROM diagnosis WHERE diagnosisId = :id')->execute([':id' => $diagnosisId]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Condition');
     conditionJson([
         'status'  => 'success',
         'message' => $conditionId !== ''

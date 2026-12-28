@@ -64,6 +64,7 @@ try {
     // ---------- Hapus data lokal ----------
     $Conn->prepare('DELETE FROM care_plan WHERE CarePlanId = :id')->execute([':id' => $recordId]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Care Plan');
     carePlanResumeJson([
         'status'  => 'success',
         'message' => $carePlanId !== ''

@@ -41,6 +41,7 @@ try {
         $stmt = $Conn->prepare('UPDATE imunisasi_referensi SET status = 0, UpdateAt = :updateAt, UpdateBy = :updateBy WHERE id_imunisasi_referensi = :id');
         $stmt->execute([':updateAt' => gmdate('Y-m-d H:i:s'), ':updateBy' => imunisasiReferenceAccountId(), ':id' => $id]);
         $Conn->commit();
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Hapus Imunisasi Reference');
         imunisasiReferenceJson(['status' => 'success', 'message' => 'Referensi imunisasi berhasil dihapus (soft).']);
     }
 
@@ -55,6 +56,7 @@ try {
     $stmt = $Conn->prepare('DELETE FROM imunisasi_referensi WHERE id_imunisasi_referensi = :id');
     $stmt->execute([':id' => $id]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Hapus Imunisasi Reference');
     imunisasiReferenceJson(['status' => 'success', 'message' => 'Referensi imunisasi berhasil dihapus permanen.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

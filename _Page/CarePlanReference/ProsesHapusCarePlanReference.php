@@ -29,6 +29,7 @@ try {
     $stmt = $Conn->prepare('DELETE FROM care_plan_reference WHERE CarePlanReferenceId = :id');
     $stmt->execute([':id' => $id]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Care Plan Reference');
     carePlanReferenceJson(['status' => 'success', 'message' => 'Referensi rencana perawatan berhasil dihapus.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

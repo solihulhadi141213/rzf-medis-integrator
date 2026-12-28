@@ -103,7 +103,7 @@ Selalu penuhi aturan tampilan yang ditulis pada :
 - `.agent\Allergen.CodingRules.md`
 - `.agent\Allergen.CodingSkill.md`
 
-## Logging
+## Logging (_API)
 - Setiap proses pada script `_API` dicatat dalam format **JSON**.
 - Logging di hari yang sama disimpan pada 1 file **JSON** menggunakan nama sesuai waktu (ex: 01-01-2027.json)
 
@@ -288,6 +288,17 @@ Untuk menjaga konsistensi dan keamanan pencatatan log, seluruh service API disar
 6. Informasi tambahan yang tidak tersedia dapat menggunakan nilai `null` atau tidak disertakan, sesuai kebijakan implementasi.
 7. Objek `context` hanya berisi informasi yang relevan dengan kejadian.
 8. Data sensitif dan kredensial autentikasi tidak boleh dicatat dalam file log.
+
+## Logging Features
+- Logging Features dicatat pada database di tabel `log`
+- Tujuan : Mencatat aktivitas pengguna pada fitur yang ada di directory `_Page`.
+- Pedoman Pencatatan :
+  - Proses pencatatan aktivitas user menggunakan function  atau helper pada `_Config\Helper.php` yang reuseable agar ringkas.
+  - Atribut `accountId` mencatat AccountId milik user yang melakukan proses.
+  - Atribut `logCategory` diisi dengan `feature_category` yang digunakan untuk melindungi fitur tersebut.
+  - Atribut `deskripsi_log` diisi dengan `feature_description` yang digunakan untuk melindungi fitur tersebut.
+  - Atribut `datetime_log` diisi dengan tanggal dan jam (UTC) proses dilakukan.
+  - Jika suatu proses atau fitur tidak dilindungi ijin akses, tidak perlu dicatat log nya.
 
 ## Pencarian/Filter
 Selalu auto focus pada form kata kunci pencarian.

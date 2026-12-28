@@ -74,12 +74,14 @@ try {
 if ($data['sendSatusehat']) {
     try {
         $encounterIhs = encounterSendSatusehat($encounterId);
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Encounter');
         patientJson([
             'status'      => 'success',
             'message'     => 'Visit was added and sent to SATUSEHAT (Encounter ID ' . $encounterIhs . ').',
             'encounterId' => $encounterId,
         ]);
     } catch (UnexpectedValueException $exception) {
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Encounter');
         patientJson([
             'status'      => 'success',
             'warning'     => true,
@@ -88,6 +90,7 @@ if ($data['sendSatusehat']) {
         ]);
     } catch (Throwable $exception) {
         error_log('[Encounter create SATUSEHAT] ' . $exception->getMessage());
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Encounter');
         patientJson([
             'status'      => 'success',
             'warning'     => true,
@@ -97,4 +100,5 @@ if ($data['sendSatusehat']) {
     }
 }
 
+LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Encounter');
 patientJson(['status' => 'success', 'message' => 'Visit was added successfully.', 'encounterId' => $encounterId]);

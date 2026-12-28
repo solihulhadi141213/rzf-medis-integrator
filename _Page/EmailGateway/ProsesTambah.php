@@ -19,4 +19,7 @@ if ($validationError !== null) {
 }
 
 $result = emailGatewayPersist($data);
+if (($result['status'] ?? '') === 'success') {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Email Gateway');
+}
 emailGatewayJson($result);

@@ -41,6 +41,7 @@ try {
     $id = (int) $Conn->lastInsertId();
     $seeded = observationSeedBooleanCoded($id);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Observation Reference');
     observationJson([
         'status'  => 'success',
         'message' => $seeded

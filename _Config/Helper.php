@@ -107,6 +107,73 @@
         return ($stmt->fetch() !== false);
     }
 
+    // ---------- Log Aktivitas Pengguna (tabel log) ----------
+    // Menyimpan satu baris log aktivitas. Waktu dicatat dalam UTC.
+    // Kegagalan pencatatan hanya ditulis ke error_log agar tidak menggagalkan proses utama.
+    function SaveActivityLog(PDO $Conn, int $accountId, string $category, string $description): bool
+    {
+        $category = trim($category);
+        $description = trim($description);
+        if ($accountId <= 0 || $category === '' || $description === '') {
+            return false;
+        }
+
+        try {
+            $stmt = $Conn->prepare(
+                'INSERT INTO log (accountId, logCategory, logDescription, logDatetime)
+                 VALUES (:accountId, :logCategory, :logDescription, :logDatetime)'
+            );
+
+            return $stmt->execute([
+                ':accountId' => $accountId,
+                ':logCategory' => mb_substr($category, 0, 255, 'UTF-8'),
+                ':logDescription' => $description,
+                ':logDatetime' => gmdate('Y-m-d H:i:s'),
+            ]);
+        } catch (Throwable $exception) {
+            error_log('[SaveActivityLog] ' . $exception->getMessage());
+            return false;
+        }
+    }
+
+    // Mencatat aktivitas berdasarkan izin akses (feature_name) yang melindungi proses.
+    // logCategory = feature_category, logDescription = feature_description (atau feature_name bila kosong).
+    // Fitur yang tidak terdaftar di service_feature tidak dicatat.
+    function LogFeatureActivity(PDO $Conn, int $accountId, string $featureName): bool
+    {
+        $featureName = trim($featureName);
+        if ($accountId <= 0 || $featureName === '') {
+            return false;
+        }
+
+        try {
+            $stmt = $Conn->prepare(
+                'SELECT feature_category, feature_description
+                 FROM service_feature
+                 WHERE feature_name = :featureName
+                 LIMIT 1'
+            );
+            $stmt->execute([':featureName' => $featureName]);
+            $feature = $stmt->fetch(PDO::FETCH_ASSOC);
+        } catch (Throwable $exception) {
+            error_log('[LogFeatureActivity] ' . $exception->getMessage());
+            return false;
+        }
+
+        if (!$feature) {
+            return false;
+        }
+
+        $description = trim((string) ($feature['feature_description'] ?? ''));
+
+        return SaveActivityLog(
+            $Conn,
+            $accountId,
+            (string) $feature['feature_category'],
+            $description !== '' ? $description : $featureName
+        );
+    }
+
     // Menangkap data dari header
     function getRequestHeader(string $name): string{
         if (function_exists('getallheaders')) {

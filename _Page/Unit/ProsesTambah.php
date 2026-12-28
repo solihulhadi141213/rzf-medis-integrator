@@ -42,6 +42,7 @@ try {
         ':createBy' => (int)$SessionIdAkses,
     ]);
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Unit Reference');
     unitJson(['status' => 'success', 'message' => 'Referensi unit/satuan berhasil ditambahkan.']);
 } catch (Throwable $exception) {
     error_log('[Unit create] ' . $exception->getMessage());

@@ -22,6 +22,7 @@ try {
     if ($stmt->rowCount() < 1) {
         icdJson(['status' => 'error', 'message' => 'Data ICD tidak ditemukan.'], 404);
     }
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete ICD');
     icdJson(['status' => 'success', 'message' => 'Referensi ICD berhasil dihapus.']);
 } catch (PDOException $exception) {
     error_log('[ICD delete] ' . $exception->getMessage());

@@ -112,6 +112,7 @@ if ($results === []) {
     imunisasiReferenceJson(['status' => 'error', 'message' => 'The Excel file has no data to import.'], 422);
 }
 
+LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Import Imunisasi Reference');
 imunisasiReferenceJson([
     'status'  => 'success',
     'message' => 'Import selesai: ' . $successCount . ' berhasil, ' . $failedCount . ' gagal.',

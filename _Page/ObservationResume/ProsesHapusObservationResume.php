@@ -64,6 +64,7 @@ try {
     // ---------- Hapus data lokal ----------
     $Conn->prepare('DELETE FROM observation_result WHERE observationResumeId = :id')->execute([':id' => $observationResumeId]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Hapus Observation Resume');
     observationJson([
         'status'  => 'success',
         'message' => $satusehatCode !== ''

@@ -89,6 +89,7 @@ try {
 
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Body Site');
     bodySiteJson([
         'status' => 'success',
         'message' => "Import selesai. Berhasil: $success, gagal: $failed.",

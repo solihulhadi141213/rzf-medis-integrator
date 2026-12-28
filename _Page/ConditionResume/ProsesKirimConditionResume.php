@@ -42,6 +42,7 @@ try {
 }
 
 if ($result['ok']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Condition');
     conditionJson(['status' => 'success', 'message' => 'Diagnosis sent to SATUSEHAT (ID ' . $result['id'] . ').']);
 }
 conditionJson([

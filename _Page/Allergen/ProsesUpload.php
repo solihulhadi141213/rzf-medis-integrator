@@ -96,6 +96,7 @@ try {
 
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Allergen');
     allergenJson([
         'status' => 'success',
         'message' => "Import selesai. Berhasil: $success, gagal: $failed.",

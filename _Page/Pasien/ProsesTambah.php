@@ -53,6 +53,7 @@ try {
     $Conn->commit();
 
     // patientId dipakai modal tambah kunjungan untuk langsung memilih pasien baru
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Patient');
     patientJson(['status' => 'success', 'message' => 'Patient was added successfully.', 'patientId' => $patientId]);
 } catch (InvalidArgumentException $exception) {
     if ($Conn->inTransaction()) {

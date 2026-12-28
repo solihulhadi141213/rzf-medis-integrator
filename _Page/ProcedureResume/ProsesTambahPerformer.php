@@ -48,6 +48,7 @@ try {
     procedureResumeInsertPerformer($procedureId, $performer);
     procedureResumeTouch($procedureId);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Add Performer');
     procedureResumeJson(['status' => 'success', 'message' => 'Performer added successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

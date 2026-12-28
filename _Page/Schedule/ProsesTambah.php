@@ -44,6 +44,7 @@ try {
     $stmt->bindValue(':updateBy', (int)$SessionIdAkses, PDO::PARAM_INT);
     $stmt->execute();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Schedule');
     scheduleJson(['status' => 'success', 'message' => 'Jadwal dokter berhasil ditambahkan.']);
 } catch (Throwable $exception) {
     error_log('[Schedule create] ' . $exception->getMessage());

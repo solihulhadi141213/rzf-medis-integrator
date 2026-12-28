@@ -53,6 +53,7 @@ try {
         ':updatedBy' => (int)$SessionIdAkses,
     ]);
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Allergen');
     allergenJson(['status' => 'success', 'message' => 'Referensi alergen berhasil ditambahkan.']);
 } catch (Throwable $exception) {
     error_log('[Allergen create] ' . $exception->getMessage());

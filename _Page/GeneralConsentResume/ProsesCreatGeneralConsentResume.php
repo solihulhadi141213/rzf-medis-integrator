@@ -94,6 +94,7 @@ try {
     ]);
     $id = (int) $Conn->lastInsertId();
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Creat General Consent Resume');
     patientJson(['status' => 'success', 'message' => 'General Consent document created. Complete the signatures.', 'id' => $id]);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

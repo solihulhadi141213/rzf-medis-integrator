@@ -26,6 +26,7 @@ try {
         unitJson(['status' => 'error', 'message' => 'Data unit/satuan tidak ditemukan.']);
     }
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Unit Reference');
     unitJson(['status' => 'success', 'message' => 'Referensi unit/satuan berhasil dihapus.']);
 } catch (PDOException $exception) {
     error_log('[Unit delete] ' . $exception->getMessage());

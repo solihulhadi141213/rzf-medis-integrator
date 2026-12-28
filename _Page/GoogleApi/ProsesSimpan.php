@@ -37,6 +37,7 @@ try {
         $stmt->execute([':environment' => $data['credential_env'], ':client_id' => $data['client_id'], ':client_secret' => $data['client_secret'], ':status' => (int) $data['status']]);
     }
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Google API');
     googleApiJson(['status' => 'success', 'message' => 'Google API setting saved successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) $Conn->rollBack();

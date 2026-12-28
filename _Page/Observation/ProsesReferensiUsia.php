@@ -58,6 +58,7 @@ try {
     if ($action === 'delete') {
         $Conn->prepare('DELETE FROM observation_reference_age WHERE observationReferenceAgeId = :id AND observationReferenceId = :observationId')
             ->execute([':id' => $ageId, ':observationId' => $observationId]);
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, $permissions[$action]);
         observationJson(['status' => 'success', 'message' => 'Age group deleted successfully.']);
     }
     if ((int) $allowAge !== 1) {
@@ -124,12 +125,14 @@ try {
             'INSERT INTO observation_reference_age (observationReferenceId, ageCategory, ageMin, ageMax, ageUnit)
              VALUES (:observationId, :category, :ageMin, :ageMax, :ageUnit)'
         )->execute($parameters);
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, $permissions[$action]);
         observationJson(['status' => 'success', 'message' => 'Age group added successfully.']);
     }
     $Conn->prepare(
         'UPDATE observation_reference_age SET ageCategory = :category, ageMin = :ageMin, ageMax = :ageMax, ageUnit = :ageUnit
          WHERE observationReferenceAgeId = :id AND observationReferenceId = :observationId'
     )->execute($parameters + [':id' => $ageId]);
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, $permissions[$action]);
     observationJson(['status' => 'success', 'message' => 'Age group updated successfully.']);
 } catch (Throwable $exception) {
     error_log('[Observation age group] ' . $exception->getMessage());

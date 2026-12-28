@@ -25,6 +25,7 @@ try {
         scheduleJson(['status' => 'error', 'message' => 'Data jadwal tidak ditemukan.']);
     }
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Schedule');
     scheduleJson(['status' => 'success', 'message' => 'Jadwal dokter berhasil dihapus.']);
 } catch (PDOException $exception) {
     error_log('[Schedule delete] ' . $exception->getMessage());

@@ -71,6 +71,7 @@ try {
     ]);
     procedureResumeTouch($procedureId);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Performer');
     procedureResumeJson(['status' => 'success', 'message' => 'Performer updated successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

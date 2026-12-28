@@ -30,6 +30,7 @@ try {
     }
     procedureResumeTouch($procedureId);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Performer');
     procedureResumeJson(['status' => 'success', 'message' => 'Performer deleted successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

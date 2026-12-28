@@ -25,6 +25,7 @@ try {
     if ($stmt->rowCount() < 1) {
         patientJson(['status' => 'error', 'message' => 'The General Consent document was not found.'], 404);
     }
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete General Consent Resume');
     patientJson(['status' => 'success', 'message' => 'General Consent document deleted permanently.']);
 } catch (Throwable $exception) {
     error_log('[General Consent delete] ' . $exception->getMessage());

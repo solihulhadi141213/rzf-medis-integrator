@@ -188,6 +188,8 @@ try {
     $insert = $Conn->prepare('INSERT INTO account_token (accountId, account_token, local_timezone_user, datetime_create, datetime_expired) VALUES (:account_id, :token, :timezone, :created, :expired)');
     $insert->execute([':account_id' => $accountId, ':token' => $accountToken, ':timezone' => 'UTC', ':created' => $created, ':expired' => $expired]);
     $Conn->commit();
+    // ---------- Log aktivitas login ----------
+    SaveActivityLog($Conn, $accountId, 'Login', 'Login ke aplikasi menggunakan akun Google');
     session_regenerate_id(true);
     $cookieOptions = ['expires' => time() + 3600, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off', 'httponly' => true, 'samesite' => 'Lax'];
     setcookie('accountId', (string) $accountId, $cookieOptions);

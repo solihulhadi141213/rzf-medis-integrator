@@ -19,6 +19,7 @@
             procedureJson(['status' => 'error', 'message' => 'Data referensi tindakan tidak ditemukan.']);
         }
 
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Procedure Reference');
         procedureJson(['status' => 'success', 'message' => 'Referensi tindakan berhasil dihapus.']);
     } catch (PDOException $exception) {
         error_log('[Procedure delete] ' . $exception->getMessage());

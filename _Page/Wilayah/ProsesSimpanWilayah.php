@@ -69,6 +69,7 @@ try {
         $message = 'Data wilayah berhasil ditambahkan.';
     }
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, ($mode === 'create' ? 'Create ' : 'Update ') . $meta['permission']);
     wilayahJson(['status' => 'success', 'message' => $message]);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) $Conn->rollBack();

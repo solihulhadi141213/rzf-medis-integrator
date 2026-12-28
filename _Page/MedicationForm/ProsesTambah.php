@@ -69,6 +69,7 @@ try {
     $stmt->bindValue(':updateBy', $accountId, $accountId !== null ? PDO::PARAM_INT : PDO::PARAM_NULL);
     $stmt->execute();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Medication Form');
     medicationFormJson(['status' => 'success', 'message' => 'Referensi medication form berhasil ditambahkan.']);
 } catch (Throwable $exception) {
     error_log('[MedicationForm create] ' . $exception->getMessage());

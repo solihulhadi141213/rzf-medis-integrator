@@ -29,6 +29,7 @@ try {
     $stmt = $Conn->prepare('DELETE FROM medication_form_reference WHERE medicationFormId = :id');
     $stmt->execute([':id' => (int) $id]);
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Medication Form');
     medicationFormJson(['status' => 'success', 'message' => 'Referensi medication form berhasil dihapus.']);
 } catch (Throwable $exception) {
     error_log('[MedicationForm delete] ' . $exception->getMessage());

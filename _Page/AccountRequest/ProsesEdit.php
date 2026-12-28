@@ -104,6 +104,7 @@ try {
 
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Account');
     accountRequestJson(['status' => 'success', 'message' => 'Data permintaan akses berhasil diperbarui.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

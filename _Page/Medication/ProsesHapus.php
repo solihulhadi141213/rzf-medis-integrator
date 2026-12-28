@@ -104,6 +104,7 @@ if ($mode === 'soft' && $hasSatusehat) {
         medicationSendSatusehat($medicationId);
         $message = 'Medication status changed to Deleted and set to inactive in SATUSEHAT.';
     } catch (UnexpectedValueException $exception) {
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Medication');
         medicationJson([
             'status'  => 'success',
             'warning' => true,
@@ -111,6 +112,7 @@ if ($mode === 'soft' && $hasSatusehat) {
         ]);
     } catch (Throwable $exception) {
         error_log('[Medication delete SATUSEHAT] ' . $exception->getMessage());
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Medication');
         medicationJson([
             'status'  => 'success',
             'warning' => true,
@@ -119,4 +121,5 @@ if ($mode === 'soft' && $hasSatusehat) {
     }
 }
 
+LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Medication');
 medicationJson(['status' => 'success', 'message' => $message]);

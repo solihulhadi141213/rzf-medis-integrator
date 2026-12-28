@@ -39,6 +39,7 @@ try {
     if ($stmt->rowCount() < 1) {
         patientJson(['status' => 'error', 'message' => 'Visit was not found.'], 404);
     }
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Encounter');
     patientJson(['status' => 'success', 'message' => 'Visit was deleted successfully.']);
 } catch (Throwable $exception) {
     error_log('[Encounter delete] ' . $exception->getMessage());

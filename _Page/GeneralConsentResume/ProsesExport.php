@@ -125,6 +125,7 @@ try {
     while (ob_get_level() > 0) {
         ob_end_clean();
     }
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'List General Consent Resume');
     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     header('Content-Disposition: attachment; filename="' . $filename . '"');
     header('Cache-Control: max-age=0');

@@ -25,6 +25,7 @@ try {
     if ($stmt->rowCount() < 1) {
         allergyJson(['status' => 'error', 'message' => 'The allergy data was not found.'], 404);
     }
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Allergy');
     allergyJson(['status' => 'success', 'message' => 'Allergy data deleted permanently.']);
 } catch (Throwable $exception) {
     error_log('[Allergy delete] ' . $exception->getMessage());

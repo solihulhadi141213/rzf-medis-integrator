@@ -44,6 +44,7 @@ try {
         ':updateAt' => null,
     ]);
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Episode Of Care Reference');
     episodeJson(['status' => 'success', 'message' => 'Referensi episode perawatan berhasil ditambahkan.']);
 } catch (Throwable $exception) {
     error_log('[Episode create] ' . $exception->getMessage());

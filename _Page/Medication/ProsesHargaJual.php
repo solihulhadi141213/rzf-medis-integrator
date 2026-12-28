@@ -39,6 +39,7 @@ try {
     if ($action === 'delete') {
         $Conn->prepare('DELETE FROM medication_selling_price WHERE medicationSellingPriceId = :id AND medicationId = :medicationId')
             ->execute([':id' => $priceId, ':medicationId' => $medicationId]);
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Medication');
         medicationJson(['status' => 'success', 'message' => 'Selling price deleted successfully.']);
     }
 
@@ -82,6 +83,7 @@ try {
             'INSERT INTO medication_selling_price (medicationId, medicationSellingPriceName, medicationSellingPriceDescription, medicationSellingPrice)
              VALUES (:medicationId, :name, :description, :price)'
         )->execute($parameters);
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Medication');
         medicationJson(['status' => 'success', 'message' => 'Selling price added successfully.']);
     }
 
@@ -90,6 +92,7 @@ try {
          SET medicationSellingPriceName = :name, medicationSellingPriceDescription = :description, medicationSellingPrice = :price
          WHERE medicationSellingPriceId = :id AND medicationId = :medicationId'
     )->execute($parameters + [':id' => $priceId]);
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Medication');
     medicationJson(['status' => 'success', 'message' => 'Selling price updated successfully.']);
 } catch (Throwable $exception) {
     error_log('[Medication selling price] ' . $exception->getMessage());

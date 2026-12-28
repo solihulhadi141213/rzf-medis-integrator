@@ -48,6 +48,7 @@ try {
 }
 
 if ($result['ok']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Edit Observation Resume');
     observationJson(['status' => 'success', 'message' => 'Observation result sent to SATUSEHAT (ID ' . $result['id'] . ').']);
 }
 observationJson([

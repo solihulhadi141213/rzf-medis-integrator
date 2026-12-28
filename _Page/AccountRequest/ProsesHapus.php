@@ -33,6 +33,7 @@ try {
     $stmt = $Conn->prepare('DELETE FROM account_request WHERE id_account_request = :id');
     $stmt->execute([':id' => (int) $id]);
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Account');
     accountRequestJson(['status' => 'success', 'message' => 'Data permintaan akses berhasil dihapus.']);
 } catch (Throwable $exception) {
     error_log('[AccountRequest delete] ' . $exception->getMessage());

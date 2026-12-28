@@ -46,6 +46,10 @@ $result = emailGatewaySendMail(
     $message
 );
 
+if ($result['success']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Email Gateway');
+}
+
 emailGatewayJson([
     'status' => $result['success'] ? 'success' : 'error',
     'message' => $result['message'],

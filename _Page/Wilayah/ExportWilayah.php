@@ -19,6 +19,7 @@ try {
     foreach (range('A', 'I') as $column) $sheet->getColumnDimension($column)->setAutoSize(true);
     $sheet->freezePane('A2');
     $fileName = 'referensi-wilayah-' . gmdate('Ymd-His') . '.xlsx';
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Export Region');
     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     header('Content-Disposition: attachment; filename="' . $fileName . '"');
     header('Cache-Control: max-age=0, no-store');

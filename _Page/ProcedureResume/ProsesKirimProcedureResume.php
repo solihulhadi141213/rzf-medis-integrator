@@ -42,6 +42,7 @@ try {
 }
 
 if ($result['ok']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Procedure');
     procedureResumeJson(['status' => 'success', 'message' => 'Procedure sent to SATUSEHAT (ID ' . $result['id'] . ').']);
 }
 procedureResumeJson([

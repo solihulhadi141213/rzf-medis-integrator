@@ -37,6 +37,7 @@ try {
     $Conn->commit();
 
     accountDeletePhotoFile(isset($record['photo']) ? (string) $record['photo'] : null);
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Account');
     accountJson(['status' => 'success', 'message' => 'The account was deleted successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

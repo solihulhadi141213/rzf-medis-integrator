@@ -61,12 +61,15 @@ try {
 // ---------- Kirim ke SATUSEHAT (opsional) ----------
 // Data lokal tetap tersimpan bila pengiriman gagal; pengguna dapat mengirim ulang melalui form edit.
 if (!$sendSatusehat) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Medication (Non Racikan)');
     medicationJson(['status' => 'success', 'message' => 'Medication saved successfully.']);
 }
 try {
     $satusehatId = medicationSendSatusehat($medicationId);
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Medication (Non Racikan)');
     medicationJson(['status' => 'success', 'message' => 'Medication saved and sent to SATUSEHAT (ID ' . $satusehatId . ').']);
 } catch (UnexpectedValueException $exception) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Medication (Non Racikan)');
     medicationJson([
         'status'  => 'success',
         'warning' => true,
@@ -74,6 +77,7 @@ try {
     ]);
 } catch (Throwable $exception) {
     error_log('[Medication create SATUSEHAT] ' . $exception->getMessage());
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Medication (Non Racikan)');
     medicationJson([
         'status'  => 'success',
         'warning' => true,

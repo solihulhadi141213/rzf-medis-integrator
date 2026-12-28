@@ -32,6 +32,7 @@ try {
     }
 
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Medical Personel');
     medicalPersonelJson(['status' => 'success', 'message' => 'Medical personel was deleted successfully.']);
 } catch (Throwable $exception) {
     $Conn->rollBack();

@@ -33,6 +33,7 @@ try {
     $stmt = $Conn->prepare('UPDATE imunisasi_referensi SET status = 1, UpdateAt = :updateAt, UpdateBy = :updateBy WHERE id_imunisasi_referensi = :id');
     $stmt->execute([':updateAt' => gmdate('Y-m-d H:i:s'), ':updateBy' => imunisasiReferenceAccountId(), ':id' => $id]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Edit Imunisasi Reference');
     imunisasiReferenceJson(['status' => 'success', 'message' => 'Referensi imunisasi berhasil dipulihkan.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

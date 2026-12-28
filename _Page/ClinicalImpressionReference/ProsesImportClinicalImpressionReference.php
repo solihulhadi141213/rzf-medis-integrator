@@ -107,6 +107,7 @@ if ($results === []) {
     clinicalImpressionReferenceJson(['status' => 'error', 'message' => 'The Excel file has no data to import.'], 422);
 }
 
+LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Import Clinical Impression Reference');
 clinicalImpressionReferenceJson([
     'status'  => 'success',
     'message' => 'Import selesai: ' . $successCount . ' berhasil, ' . $failedCount . ' gagal.',

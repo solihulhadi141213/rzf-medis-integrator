@@ -95,6 +95,7 @@ try {
     }
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Account Level');
     accountLevelJson(['status' => 'success', 'message' => 'The account level was updated successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

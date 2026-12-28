@@ -84,6 +84,7 @@ try {
     ]);
 
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Medical Personel');
     medicalPersonelJson(['status' => 'success', 'message' => 'Medical personel was added successfully.']);
 } catch (InvalidArgumentException $exception) {
     if ($Conn->inTransaction()) {

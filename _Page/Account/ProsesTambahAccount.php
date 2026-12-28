@@ -105,6 +105,7 @@ try {
 
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Account');
     accountJson(['status' => 'success', 'message' => 'The account was created successfully.', 'data' => ['accountId' => $id]], 201);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

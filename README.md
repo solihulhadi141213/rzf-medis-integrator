@@ -665,6 +665,16 @@ Jika instalasi berhasil maka aplikasi siap digunakan.
 - Setiap request API dan proxy yang memuat helper dicatat pada `Logs/DD-MM-YYYY.json` dalam UTC. Catatan memuat request ID, endpoint, method, IP, status HTTP, durasi, dan ringkasan error fatal. Kredensial dan isi request tidak dicatat. Pastikan folder `Logs/` dapat ditulis oleh web server; akses HTTP langsung diblokir.
 - Rate limit dihitung per alamat IP, endpoint, dan jendela waktu.
 
+### Log Aktivitas Pengguna (tabel `log`)
+
+- Aktivitas pengguna di halaman aplikasi (`_Page`) dicatat ke tabel `log` melalui helper `LogFeatureActivity()` dan `SaveActivityLog()` di `_Config/Helper.php`.
+- Isi log: `accountId` pengguna yang melakukan proses, `logCategory` dari `feature_category`, dan `logDescription` dari `feature_description` milik izin akses (`service_feature.feature_name`) yang melindungi proses. Bila deskripsi kosong, yang dipakai `feature_name`. Waktu `logDatetime` dicatat dalam UTC.
+- Yang dicatat hanya proses yang berhasil: tambah, edit, hapus, pulihkan, kirim ke SATUSEHAT, impor/unggah, ekspor, keputusan pengajuan akses, kelola izin akun, dan kirim email uji. Bila data lokal tersimpan tetapi pengiriman ke SATUSEHAT gagal, aktivitas tetap dicatat.
+- Yang tidak dicatat: proses yang ditolak (validasi gagal atau tanpa izin), proses baca (tabel, detail, Select2, cek duplikat, generate kode, pencarian), serta proses yang tidak dilindungi izin akses (Profil, Reset Password, Pengajuan Akses, dan ekspor Kunjungan yang saat ini hanya memeriksa login).
+- Izin yang belum terdaftar di `service_feature` tidak menghasilkan log. Log akan tercatat otomatis setelah izin tersebut ditambahkan.
+- Login (email/password maupun Google) dicatat dengan kategori `Login`, dan logout dengan kategori `Logout`. Logout hanya dicatat bila token sesi valid dan berhasil dihapus.
+- Kegagalan menulis log hanya dicatat ke `error_log` dan tidak menggagalkan proses utama.
+
 ---
 
 # API Endpoint

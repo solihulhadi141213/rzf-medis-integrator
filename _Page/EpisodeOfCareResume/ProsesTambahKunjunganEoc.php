@@ -52,6 +52,7 @@ try {
         ->execute([':episodeId' => $episodeOfCareId, ':encounterId' => $encounterId]);
     $Conn->commit();
     eocResumeReleaseLock($lockName);
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Episode Of Care');
     eocResumeJson(['status' => 'success', 'message' => 'Visit added to the episode of care.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

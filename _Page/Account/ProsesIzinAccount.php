@@ -46,6 +46,7 @@ try {
     $update->execute([':actor' => (int) $SessionIdAkses, ':updated' => gmdate('Y-m-d H:i:s'), ':id' => (int) $id]);
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Account Permission');
     accountJson(['status' => 'success', 'message' => 'The account permissions were updated successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

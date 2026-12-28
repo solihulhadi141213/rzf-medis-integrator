@@ -80,6 +80,7 @@ imunisasiReleaseLock($lockName);
 // ---------- Kirim ke SATUSEHAT (opsional) ----------
 // Data lokal tetap tersimpan bila pengiriman gagal; pengguna dapat mengirim ulang melalui badge Kirim atau form edit.
 if (!$sendSatusehat) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Tambah Imunisasi');
     imunisasiJson(['status' => 'success', 'message' => 'Immunization saved successfully.']);
 }
 try {
@@ -89,8 +90,10 @@ try {
     $result = ['ok' => false, 'message' => 'Unable to send the data to SATUSEHAT right now.'];
 }
 if ($result['ok']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Tambah Imunisasi');
     imunisasiJson(['status' => 'success', 'message' => 'Immunization saved and sent to SATUSEHAT (ID ' . $result['id'] . ').']);
 }
+LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Tambah Imunisasi');
 imunisasiJson([
     'status'    => 'success',
     'warning'   => true,

@@ -42,6 +42,7 @@ try {
     if ($action === 'delete') {
         $Conn->prepare('DELETE FROM observation_reference_coded WHERE observationReferenceCodedId = :id AND observationReferenceId = :observationId')
             ->execute([':id' => $codedId, ':observationId' => $observationId]);
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, $permissions[$action]);
         observationJson(['status' => 'success', 'message' => 'Coded value deleted successfully.']);
     }
     if ($parent['InterpretationType'] !== 'Coded') {
@@ -102,6 +103,7 @@ try {
                 (observationReferenceId, observationReferenceAgeId, groupGender, valueResult, labelResult, displayResult, codeResult, systemResult, normalResult)
              VALUES (:observationId, :ageId, :gender, :value, :label, :display, :code, :system, :normal)'
         )->execute($parameters);
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, $permissions[$action]);
         observationJson(['status' => 'success', 'message' => 'Coded value added successfully.']);
     }
     $Conn->prepare(
@@ -110,6 +112,7 @@ try {
              displayResult = :display, codeResult = :code, systemResult = :system, normalResult = :normal
          WHERE observationReferenceCodedId = :id AND observationReferenceId = :observationId'
     )->execute($parameters + [':id' => $codedId]);
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, $permissions[$action]);
     observationJson(['status' => 'success', 'message' => 'Coded value updated successfully.']);
 } catch (Throwable $exception) {
     error_log('[Observation coded] ' . $exception->getMessage());

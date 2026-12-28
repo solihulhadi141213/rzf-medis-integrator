@@ -87,6 +87,7 @@ try {
             ? 'Permintaan akses ditolak dan notifikasi email berhasil dikirim.'
             : 'Permintaan akses ditolak, namun email gagal dikirim (' . $mailResult['message'] . ').';
 
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Account');
         accountRequestJson(['status' => 'success', 'message' => $message]);
     }
 
@@ -175,6 +176,7 @@ try {
         ? 'Permintaan akses diterima, akun berhasil dibuat, dan rincian akses telah dikirim ke email.'
         : 'Permintaan akses diterima dan akun berhasil dibuat, namun email gagal dikirim (' . $mailResult['message'] . ').';
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Account');
     accountRequestJson(['status' => 'success', 'message' => $message]);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

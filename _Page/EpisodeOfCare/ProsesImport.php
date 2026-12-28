@@ -160,6 +160,7 @@ if ($results === []) {
 }
 
 // ---------- Respons Hasil Import ----------
+LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Episode Of Care Reference');
 episodeJson([
     'status'  => 'success',
     'message' => 'Import selesai: ' . $successCount . ' berhasil, ' . $failedCount . ' gagal.',

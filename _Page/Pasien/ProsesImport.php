@@ -175,6 +175,7 @@ try {
         }
     }
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Import Patient');
     patientJson([
         'status'  => 'success',
         'message' => 'Import finished. Success: ' . $success . ', failed: ' . $failed . '.',

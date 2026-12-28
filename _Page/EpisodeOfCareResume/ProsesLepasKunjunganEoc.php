@@ -41,6 +41,7 @@ try {
         eocResumeJson(['status' => 'error', 'message' => 'The visit is not linked to this episode of care.'], 404);
     }
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Episode Of Care');
     eocResumeJson(['status' => 'success', 'message' => 'Visit removed from the episode of care.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

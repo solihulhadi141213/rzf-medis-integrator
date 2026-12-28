@@ -48,6 +48,7 @@ try {
         $stmt->execute([':name' => $name, ':url' => $baseUrl, ':organization' => $organizationId, ':client' => $clientKey, ':secret' => $secretKey, ':status' => (int) $statusValue, ':created' => $now, ':updated' => $now]);
     }
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, $isUpdate ? 'Update Credential Satusehat' : 'Create Credential Satusehat');
     satuSehatJson(['status' => 'success', 'message' => 'Credential saved successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) $Conn->rollBack();

@@ -26,6 +26,7 @@ try {
         polyclinicJson(['status' => 'error', 'message' => 'Data poliklinik tidak ditemukan.']);
     }
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Polyclinic');
     polyclinicJson(['status' => 'success', 'message' => 'Referensi poliklinik berhasil dihapus.']);
 } catch (PDOException $exception) {
     error_log('[Polyclinic delete] ' . $exception->getMessage());

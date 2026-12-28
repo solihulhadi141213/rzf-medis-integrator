@@ -52,6 +52,7 @@ try {
         ':id'       => $id,
     ]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Edit Clinical Impression Reference');
     clinicalImpressionReferenceJson(['status' => 'success', 'message' => 'Referensi evaluasi klinis berhasil diperbarui.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

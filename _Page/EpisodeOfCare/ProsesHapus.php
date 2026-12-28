@@ -26,6 +26,7 @@ try {
         episodeJson(['status' => 'error', 'message' => 'Data referensi episode perawatan tidak ditemukan.']);
     }
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Episode Of Care Reference');
     episodeJson(['status' => 'success', 'message' => 'Referensi episode perawatan berhasil dihapus.']);
 } catch (PDOException $exception) {
     error_log('[Episode delete] ' . $exception->getMessage());

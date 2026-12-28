@@ -9,6 +9,7 @@ try {
     $stmt = $Conn->prepare('DELETE FROM satusehat WHERE credentialId = :id');
     $stmt->execute([':id' => (int) $id]);
     if ($stmt->rowCount() < 1) satuSehatJson(['status' => 'error', 'message' => 'The credential was not found.']);
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Credential Satusehat');
     satuSehatJson(['status' => 'success', 'message' => 'Credential deleted successfully.']);
 } catch (Throwable $exception) {
     error_log('[SATUSEHAT credential delete] ' . $exception->getMessage());

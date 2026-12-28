@@ -55,6 +55,7 @@ try {
         ':id'       => $id,
     ]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Edit Imunisasi Reference');
     imunisasiReferenceJson(['status' => 'success', 'message' => 'Referensi imunisasi berhasil diperbarui.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

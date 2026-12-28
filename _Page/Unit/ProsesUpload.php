@@ -89,6 +89,7 @@ try {
         }
     }
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Unit Reference');
     unitJson([
         'status'  => 'success',
         'message' => "Import selesai. Berhasil: $success, gagal: $failed.",

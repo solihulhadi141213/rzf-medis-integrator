@@ -38,6 +38,7 @@ if ($timezoneUser === '' || strlen($timezoneUser) > 255) {
 
 try {
     require __DIR__ . '/../../_Config/Connection.php';
+    require_once __DIR__ . '/../../_Config/Helper.php';
 
     $stmt = $Conn->prepare('SELECT accountId, id_account_level, name, email, password, status FROM account WHERE email = :email LIMIT 1');
     $stmt->execute([':email' => $email]);
@@ -80,6 +81,9 @@ try {
     ];
     setcookie('accountId', (string) $account['accountId'], $cookieOptions);
     setcookie('account_token', $accountToken, $cookieOptions);
+
+    // ---------- Log aktivitas login ----------
+    SaveActivityLog($Conn, (int) $account['accountId'], 'Login', 'Login ke aplikasi menggunakan email dan password');
 
     $_SESSION['NotifikasiSwal'] = 'Login Berhasil';
     loginResponse('success', 'Login berhasil.');

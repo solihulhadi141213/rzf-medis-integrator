@@ -120,6 +120,7 @@ try {
         }
         $stmt->execute([':id' => $id]);
         $Conn->commit();
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, $deleteFeature);
         inpatientJson(['status' => 'success', 'message' => 'Data berhasil dihapus.']);
     }
 
@@ -314,6 +315,7 @@ try {
     }
 
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, ($action === 'create' ? 'Create ' : 'Update ') . ucfirst($level));
     inpatientJson([
         'status' => 'success',
         'message' => isset($_POST['id']) ? 'Data berhasil diperbarui.' : 'Data berhasil ditambahkan.'

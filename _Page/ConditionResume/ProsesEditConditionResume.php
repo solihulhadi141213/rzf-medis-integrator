@@ -112,6 +112,7 @@ conditionReleaseLock($lockName);
 // ---------- Kirim ke SATUSEHAT (opsional) ----------
 // Perubahan lokal tetap tersimpan bila pengiriman gagal.
 if (!$sendSatusehat) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Condition');
     conditionJson(['status' => 'success', 'message' => 'Diagnosis updated successfully.']);
 }
 try {
@@ -121,8 +122,10 @@ try {
     $result = ['ok' => false, 'message' => 'Unable to send the data to SATUSEHAT right now.'];
 }
 if ($result['ok']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Condition');
     conditionJson(['status' => 'success', 'message' => 'Diagnosis updated and sent to SATUSEHAT (ID ' . $result['id'] . ').']);
 }
+LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Condition');
 conditionJson([
     'status'    => 'success',
     'warning'   => true,

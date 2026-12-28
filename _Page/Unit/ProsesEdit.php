@@ -52,6 +52,7 @@ try {
         ':id'       => (int)$id,
     ]);
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Unit Reference');
     unitJson(['status' => 'success', 'message' => 'Referensi unit/satuan berhasil diperbarui.']);
 } catch (Throwable $exception) {
     error_log('[Unit update] ' . $exception->getMessage());

@@ -65,6 +65,7 @@ carePlanResumeReleaseLock($lockName);
 // Data lokal tetap tersimpan bila data belum lengkap atau pengiriman gagal; pengguna dapat mengirim ulang
 // melalui badge Kirim atau form edit (bagian F rencana).
 if (!$sendSatusehat) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Care Plan');
     carePlanResumeJson(['status' => 'success', 'message' => 'Care plan saved successfully.']);
 }
 try {
@@ -74,8 +75,10 @@ try {
     $result = ['ok' => false, 'message' => 'Unable to send the data to SATUSEHAT right now.'];
 }
 if ($result['ok']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Care Plan');
     carePlanResumeJson(['status' => 'success', 'message' => 'Care plan saved and sent to SATUSEHAT (ID ' . $result['id'] . ').']);
 }
+LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Care Plan');
 carePlanResumeJson([
     'status'    => 'success',
     'warning'   => true,

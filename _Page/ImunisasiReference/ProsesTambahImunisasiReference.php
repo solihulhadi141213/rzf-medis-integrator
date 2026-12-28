@@ -26,6 +26,7 @@ try {
         imunisasiReferenceJson(['status' => 'error', 'message' => $duplicate], 409);
     }
     $id = imunisasiReferenceInsert($data, imunisasiReferenceAccountId());
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Tambah Imunisasi Reference');
     imunisasiReferenceJson(['status' => 'success', 'message' => 'Referensi imunisasi berhasil ditambahkan.', 'id' => $id]);
 } catch (Throwable $exception) {
     if (imunisasiReferenceIsDuplicateError($exception)) {

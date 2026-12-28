@@ -271,6 +271,9 @@ function encounterResumeProcessSend(bool $isUpdate): void
         patientJson(['status' => 'error', 'message' => 'The visit data could not be saved.'], 500);
     }
 
+    // ---------- Log aktivitas (data lokal sudah tersimpan) ----------
+    LogFeatureActivity($Conn, $accountId, $isUpdate ? 'Update Encounter Resume' : 'Send Encounter Resume');
+
     // ---------- Kirim ke SATUSEHAT memakai fungsi fitur Kunjungan ----------
     try {
         $encounterIhs = encounterSendSatusehat($encounterId);

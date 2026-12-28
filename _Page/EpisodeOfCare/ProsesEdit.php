@@ -52,6 +52,7 @@ try {
         ':id'       => (int)$id,
     ]);
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Episode Of Care Reference');
     episodeJson(['status' => 'success', 'message' => 'Referensi episode perawatan berhasil diperbarui.']);
 } catch (Throwable $exception) {
     error_log('[Episode update] ' . $exception->getMessage());

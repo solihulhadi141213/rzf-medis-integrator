@@ -54,6 +54,7 @@ $accountToken = trim((string) ($_COOKIE['account_token'] ?? ''));
 try {
     if ($accountId !== false && $accountId !== null && $accountId > 0 && $accountToken !== '') {
         require __DIR__ . '/../../_Config/Connection.php';
+        require_once __DIR__ . '/../../_Config/Helper.php';
 
         $stmt = $Conn->prepare(
             'DELETE FROM account_token WHERE accountId = :accountId AND account_token = :account_token'
@@ -62,6 +63,11 @@ try {
             ':accountId' => $accountId,
             ':account_token' => $accountToken,
         ]);
+
+        // ---------- Log aktivitas logout (hanya bila token valid dan terhapus) ----------
+        if ($stmt->rowCount() > 0) {
+            SaveActivityLog($Conn, (int) $accountId, 'Logout', 'Logout dari aplikasi');
+        }
     }
 
     clearLogoutState();

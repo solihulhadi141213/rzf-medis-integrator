@@ -65,6 +65,7 @@ try {
     // ---------- Hapus data lokal (kunjungan terikat lepas otomatis) ----------
     $Conn->prepare('DELETE FROM episode_of_care WHERE episodeOfCareId = :id')->execute([':id' => $recordId]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Episode Of Care');
     eocResumeJson([
         'status'  => 'success',
         'message' => $episodeId !== ''

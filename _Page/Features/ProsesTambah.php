@@ -57,6 +57,7 @@ try {
     $id = (int) $Conn->lastInsertId();
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Kode Fitur');
     featureJson([
         'status' => 'success',
         'message' => 'The feature code was created successfully.',

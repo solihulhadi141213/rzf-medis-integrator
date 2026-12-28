@@ -26,6 +26,7 @@ try {
         clinicalImpressionReferenceJson(['status' => 'error', 'message' => $duplicate], 409);
     }
     $id = clinicalImpressionReferenceInsert($data, clinicalImpressionReferenceAccountId());
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Tambah Clinical Impression Reference');
     clinicalImpressionReferenceJson(['status' => 'success', 'message' => 'Referensi evaluasi klinis berhasil ditambahkan.', 'id' => $id]);
 } catch (Throwable $exception) {
     error_log('[ClinicalImpressionReference create] ' . $exception->getMessage());

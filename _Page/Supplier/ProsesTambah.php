@@ -62,6 +62,7 @@ try {
     ]);
 
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Supplier');
     supplierJson(['status' => 'success', 'message' => 'Master supplier berhasil ditambahkan.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

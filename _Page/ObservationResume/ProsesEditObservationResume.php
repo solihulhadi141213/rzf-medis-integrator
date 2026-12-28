@@ -82,6 +82,7 @@ try {
 // ---------- Kirim ke SATUSEHAT (opsional) ----------
 // Perubahan lokal tetap tersimpan bila pengiriman gagal; pengguna dapat mengirim ulang melalui form edit.
 if (!$sendSatusehat) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Edit Observation Resume');
     observationJson(['status' => 'success', 'message' => 'Observation result updated successfully.']);
 }
 try {
@@ -91,8 +92,10 @@ try {
     $result = ['ok' => false, 'message' => 'Unable to send the data to SATUSEHAT right now.'];
 }
 if ($result['ok']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Edit Observation Resume');
     observationJson(['status' => 'success', 'message' => 'Observation result updated and sent to SATUSEHAT (ID ' . $result['id'] . ').']);
 }
+LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Edit Observation Resume');
 observationJson([
     'status'    => 'success',
     'warning'   => true,

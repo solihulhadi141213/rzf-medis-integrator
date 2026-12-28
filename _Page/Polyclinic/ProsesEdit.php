@@ -89,6 +89,7 @@ try {
         ':id'            => (int)$id,
     ]);
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Polyclinic');
     polyclinicJson(['status' => 'success', 'message' => 'Referensi poliklinik berhasil diperbarui.']);
 } catch (Throwable $exception) {
     error_log('[Polyclinic update] ' . $exception->getMessage());

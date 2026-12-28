@@ -65,6 +65,7 @@ try {
     }
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Account Level');
     accountLevelJson([
         'status' => 'success',
         'message' => 'The account level was created successfully.',

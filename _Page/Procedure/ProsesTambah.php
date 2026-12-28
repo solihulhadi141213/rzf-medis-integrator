@@ -82,6 +82,7 @@
             ':createBy'                    => (int)$SessionIdAkses,
             ':updateBy'                    => (int)$SessionIdAkses,
         ]);
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Procedure Reference');
         procedureJson(['status' => 'success', 'message' => 'Referensi tindakan berhasil ditambahkan.']);
     } catch (Throwable $exception) {
         error_log('[Procedure create] ' . $exception->getMessage());

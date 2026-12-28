@@ -74,6 +74,7 @@ try {
         }
     }
     $successCount = count(array_filter($results, static fn($item): bool => $item['status'] === 'success'));
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Import Region');
     wilayahJson(['status' => 'success', 'message' => 'Import selesai: ' . $successCount . ' berhasil, ' . (count($results) - $successCount) . ' gagal.', 'summary' => ['success' => $successCount, 'failed' => count($results) - $successCount], 'results' => $results]);
 } catch (Throwable $exception) {
     error_log('[Wilayah import] ' . $exception->getMessage());

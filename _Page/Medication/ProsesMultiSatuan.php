@@ -39,6 +39,7 @@ try {
     if ($action === 'delete') {
         $Conn->prepare('DELETE FROM medication_multi_form WHERE medicationMultiFormId = :id AND medicationId = :medicationId')
             ->execute([':id' => $multiFormId, ':medicationId' => $medicationId]);
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Medication');
         medicationJson(['status' => 'success', 'message' => 'Unit deleted successfully.']);
     }
 
@@ -104,6 +105,7 @@ try {
             'INSERT INTO medication_multi_form (medicationId, medicationFormName, medicationFormCode, medicationFormDisplay, medicationFormSystem, conversionFactor)
              VALUES (:medicationId, :name, :code, :display, :system, :factor)'
         )->execute($parameters);
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Medication');
         medicationJson(['status' => 'success', 'message' => 'Unit added successfully.']);
     }
 
@@ -113,6 +115,7 @@ try {
              medicationFormSystem = :system, conversionFactor = :factor
          WHERE medicationMultiFormId = :id AND medicationId = :medicationId'
     )->execute($parameters + [':id' => $multiFormId]);
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Medication');
     medicationJson(['status' => 'success', 'message' => 'Unit updated successfully.']);
 } catch (Throwable $exception) {
     error_log('[Medication multi form] ' . $exception->getMessage());

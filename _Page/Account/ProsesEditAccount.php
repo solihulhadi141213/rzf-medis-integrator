@@ -122,6 +122,7 @@ try {
     if (($newPhoto || $deletePhoto) && !empty($record['photo'])) {
         accountDeletePhotoFile((string) $record['photo']);
     }
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Account');
     accountJson(['status' => 'success', 'message' => 'The account was updated successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

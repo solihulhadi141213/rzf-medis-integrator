@@ -91,6 +91,7 @@ clinicalImpressionResumeReleaseLock($lockName);
 // ---------- Kirim ke SATUSEHAT (opsional) ----------
 // Perubahan lokal tetap tersimpan bila data belum lengkap atau pengiriman gagal.
 if (!$sendSatusehat) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Edit Clinical Impression Resume');
     clinicalImpressionResumeJson(['status' => 'success', 'message' => 'Clinical impression updated successfully.']);
 }
 try {
@@ -100,8 +101,10 @@ try {
     $result = ['ok' => false, 'message' => 'Unable to send the data to SATUSEHAT right now.'];
 }
 if ($result['ok']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Edit Clinical Impression Resume');
     clinicalImpressionResumeJson(['status' => 'success', 'message' => 'Clinical impression updated and sent to SATUSEHAT (ID ' . $result['id'] . ').']);
 }
+LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Edit Clinical Impression Resume');
 clinicalImpressionResumeJson([
     'status'    => 'success',
     'warning'   => true,

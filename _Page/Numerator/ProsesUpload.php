@@ -146,6 +146,7 @@ try {
 
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Medication Numerator');
     numeratorJson([
         'status'  => 'success',
         'message' => "Import selesai. Berhasil: $success, gagal: $failed.",

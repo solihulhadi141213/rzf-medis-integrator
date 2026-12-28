@@ -61,6 +61,7 @@ try {
     $stmt->bindValue(':updateBy', $accountId, $accountId !== null ? PDO::PARAM_INT : PDO::PARAM_NULL);
     $stmt->execute();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Medication Denominator');
     denominatorJson(['status' => 'success', 'message' => 'Referensi denominator berhasil ditambahkan.']);
 } catch (Throwable $exception) {
     error_log('[Denominator create] ' . $exception->getMessage());

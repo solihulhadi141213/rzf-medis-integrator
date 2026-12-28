@@ -116,6 +116,7 @@ try {
     if ($oldPhotoName !== null && $oldPhotoName !== '') {
         medicalPersonelRemovePhoto($oldPhotoName);
     }
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Medical Personel');
     medicalPersonelJson(['status' => 'success', 'message' => 'Medical personel was updated successfully.']);
 } catch (InvalidArgumentException $exception) {
     if ($Conn->inTransaction()) {

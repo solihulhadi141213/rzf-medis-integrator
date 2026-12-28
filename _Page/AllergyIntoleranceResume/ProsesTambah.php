@@ -47,12 +47,15 @@ try {
 // ---------- Kirim ke SATUSEHAT (opsional) ----------
 // Data lokal tetap tersimpan bila pengiriman gagal; pengguna dapat mengirim ulang melalui form edit.
 if (!$sendSatusehat) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Allergy');
     allergyJson(['status' => 'success', 'message' => 'Allergy data saved successfully.']);
 }
 try {
     $satusehatId = allergySendSatusehat($allergyId);
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Allergy');
     allergyJson(['status' => 'success', 'message' => 'Allergy data saved and sent to SATUSEHAT (ID ' . $satusehatId . ').']);
 } catch (UnexpectedValueException $exception) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Allergy');
     allergyJson([
         'status'  => 'success',
         'warning' => true,
@@ -60,6 +63,7 @@ try {
     ]);
 } catch (Throwable $exception) {
     error_log('[Allergy create SATUSEHAT] ' . $exception->getMessage());
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Allergy');
     allergyJson([
         'status'  => 'success',
         'warning' => true,

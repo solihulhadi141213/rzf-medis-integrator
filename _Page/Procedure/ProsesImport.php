@@ -205,6 +205,7 @@
         procedureJson(['status' => 'error', 'message' => 'File Excel tidak berisi data untuk diimpor.']);
     }
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Procedure Reference');
     procedureJson([
         'status' => 'success',
         'message' => 'Import selesai: ' . $successCount . ' berhasil, ' . $failedCount . ' gagal.',

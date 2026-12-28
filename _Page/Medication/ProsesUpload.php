@@ -115,6 +115,7 @@ try {
     }
 
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Medication (Non Racikan)');
     medicationJson([
         'status'  => 'success',
         'message' => 'Import finished. Succeeded: ' . $success . ', failed: ' . $failed . '.',

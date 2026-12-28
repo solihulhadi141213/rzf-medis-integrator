@@ -42,6 +42,7 @@ try {
         ':icd' => $version,
         ':id' => (int) $id,
     ]);
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update ICD');
     icdJson(['status' => 'success', 'message' => 'Referensi ICD berhasil diperbarui.']);
 } catch (PDOException $exception) {
     if ($exception->getCode() === '23000') {

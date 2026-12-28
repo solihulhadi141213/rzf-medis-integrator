@@ -146,6 +146,7 @@ try {
 
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Medication Denominator');
     denominatorJson([
         'status'  => 'success',
         'message' => "Import selesai. Berhasil: $success, gagal: $failed.",

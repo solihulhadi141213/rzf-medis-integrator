@@ -18,6 +18,7 @@ try {
     $delete = $Conn->prepare('DELETE FROM api_key WHERE id_api_key = :id');
     $delete->execute([':id' => (int) $id]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Credential');
     apiKeyJson(['status' => 'success', 'message' => 'API key deleted successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) $Conn->rollBack();

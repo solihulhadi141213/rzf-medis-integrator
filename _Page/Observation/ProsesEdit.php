@@ -56,6 +56,7 @@ try {
     ]);
     $seeded = observationSeedBooleanCoded($id);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Observation Reference');
     observationJson([
         'status'  => 'success',
         'message' => $seeded

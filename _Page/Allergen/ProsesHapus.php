@@ -27,6 +27,7 @@ try {
         allergenJson(['status' => 'error', 'message' => 'Data alergen tidak ditemukan.']);
     }
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Allergen');
     allergenJson(['status' => 'success', 'message' => 'Referensi alergen berhasil dihapus.']);
 } catch (PDOException $exception) {
     error_log('[Allergen delete] ' . $exception->getMessage());

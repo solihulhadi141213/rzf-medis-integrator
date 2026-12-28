@@ -26,6 +26,7 @@ try {
         carePlanReferenceJson(['status' => 'error', 'message' => $duplicate], 409);
     }
     $id = carePlanReferenceInsert($data, carePlanReferenceAccountId());
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Care Plan Reference');
     carePlanReferenceJson(['status' => 'success', 'message' => 'Referensi rencana perawatan berhasil ditambahkan.', 'id' => $id]);
 } catch (Throwable $exception) {
     error_log('[CarePlanReference create] ' . $exception->getMessage());

@@ -59,6 +59,7 @@ try {
         ':id'        => (int)$id,
     ]);
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Allergen');
     allergenJson(['status' => 'success', 'message' => 'Referensi alergen berhasil diperbarui.']);
 } catch (Throwable $exception) {
     error_log('[Allergen update] ' . $exception->getMessage());

@@ -77,6 +77,7 @@ try {
     ]);
 
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Supplier');
     supplierJson(['status' => 'success', 'message' => 'Master supplier berhasil diperbarui.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

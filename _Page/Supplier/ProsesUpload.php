@@ -149,6 +149,7 @@ try {
 // Bersihkan file temporer setelah proses selesai.
 @unlink($tmpFile);
 
+LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Supplier');
 supplierJson([
     'status'  => 'success',
     'message' => "Import selesai. Berhasil: $success, gagal: $failed.",

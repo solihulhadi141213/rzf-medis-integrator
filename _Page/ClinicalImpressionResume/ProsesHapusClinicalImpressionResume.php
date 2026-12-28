@@ -64,6 +64,7 @@ try {
     // ---------- Hapus data lokal ----------
     $Conn->prepare('DELETE FROM clinical_impression WHERE id_clinical_impression = :id')->execute([':id' => $recordId]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Hapus Clinical Impression Resume');
     clinicalImpressionResumeJson([
         'status'  => 'success',
         'message' => $satusehatId !== ''

@@ -92,6 +92,7 @@
             ':updateBy'                    => (int)$SessionIdAkses,
             ':id'                          => (int)$id,
         ]);
+        LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Procedure Reference');
         procedureJson(['status' => 'success', 'message' => 'Referensi tindakan berhasil diperbarui.']);
     } catch (Throwable $exception) {
         error_log('[Procedure update] ' . $exception->getMessage());

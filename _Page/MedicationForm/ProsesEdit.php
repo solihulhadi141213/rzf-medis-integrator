@@ -95,6 +95,7 @@ try {
 
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Medication Form');
     medicationFormJson(['status' => 'success', 'message' => 'Referensi medication form berhasil diperbarui.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

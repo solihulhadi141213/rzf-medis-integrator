@@ -57,6 +57,7 @@ try {
         ':id'           => (int)$id,
     ]);
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Body Site');
     bodySiteJson(['status' => 'success', 'message' => 'Referensi body site berhasil diperbarui.']);
 } catch (Throwable $exception) {
     error_log('[BodySite update] ' . $exception->getMessage());

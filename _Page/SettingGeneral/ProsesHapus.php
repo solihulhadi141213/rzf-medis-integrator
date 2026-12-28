@@ -30,6 +30,7 @@ try {
         error_log('[General setting logo cleanup] ' . $exception->getMessage());
     }
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Pengaturan Umum');
     settingGeneralJson(['status' => 'success', 'message' => 'The setting was deleted successfully.']);
 } catch (Throwable $exception) {
     error_log('[General setting delete] ' . $exception->getMessage());

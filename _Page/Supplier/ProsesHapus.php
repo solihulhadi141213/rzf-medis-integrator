@@ -27,6 +27,7 @@ try {
         supplierJson(['status' => 'error', 'message' => 'Data supplier tidak ditemukan.']);
     }
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Supplier');
     supplierJson(['status' => 'success', 'message' => 'Master supplier berhasil dihapus.']);
 } catch (Throwable $exception) {
     error_log('[Supplier delete] ' . $exception->getMessage());

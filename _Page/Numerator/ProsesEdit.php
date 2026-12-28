@@ -85,6 +85,7 @@ try {
 
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Medication Numerator');
     numeratorJson(['status' => 'success', 'message' => 'Referensi numerator berhasil diperbarui.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

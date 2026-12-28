@@ -70,6 +70,7 @@ try {
         ':updatedDate'   => $now,
     ]);
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Polyclinic');
     polyclinicJson(['status' => 'success', 'message' => 'Referensi poliklinik berhasil ditambahkan.']);
 } catch (Throwable $exception) {
     error_log('[Polyclinic create] ' . $exception->getMessage());

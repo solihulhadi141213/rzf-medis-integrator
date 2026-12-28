@@ -69,6 +69,7 @@ try {
     $Conn->prepare('UPDATE general_consent SET id_consent = :consentId WHERE id_general_consent = :id')
         ->execute([':consentId' => $consentId, ':id' => $id]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update General Consent Resume');
     patientJson(['status' => 'success', 'message' => 'Consent sent to SATUSEHAT. ID: ' . $consentId, 'id_consent' => $consentId]);
 } catch (UnexpectedValueException $exception) {
     if ($Conn->inTransaction()) {

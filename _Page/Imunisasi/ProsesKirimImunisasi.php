@@ -49,6 +49,7 @@ try {
 }
 
 if ($result['ok']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Edit Imunisasi');
     imunisasiJson(['status' => 'success', 'message' => 'Immunization sent to SATUSEHAT (ID ' . $result['id'] . ').']);
 }
 imunisasiJson([

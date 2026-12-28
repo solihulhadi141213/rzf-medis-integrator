@@ -52,6 +52,7 @@ try {
     ]);
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Kode Fitur');
     featureJson(['status' => 'success', 'message' => 'The feature code was updated successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

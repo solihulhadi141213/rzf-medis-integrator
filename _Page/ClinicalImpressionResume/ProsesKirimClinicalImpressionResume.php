@@ -42,6 +42,7 @@ try {
 }
 
 if ($result['ok']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Edit Clinical Impression Resume');
     clinicalImpressionResumeJson(['status' => 'success', 'message' => 'Clinical impression sent to SATUSEHAT (ID ' . $result['id'] . ').']);
 }
 clinicalImpressionResumeJson([

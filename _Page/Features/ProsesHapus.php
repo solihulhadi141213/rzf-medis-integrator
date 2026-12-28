@@ -58,6 +58,7 @@ try {
     }
 
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Kode Fitur');
     featureJson(['status' => 'success', 'message' => 'The feature code was deleted successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

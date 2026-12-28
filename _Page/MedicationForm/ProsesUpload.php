@@ -167,6 +167,7 @@ try {
 
     $Conn->commit();
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Medication Form');
     medicationFormJson([
         'status'  => 'success',
         'message' => "Import selesai. Berhasil: $success, gagal: $failed.",

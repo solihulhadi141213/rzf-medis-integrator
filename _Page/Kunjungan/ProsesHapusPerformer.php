@@ -54,6 +54,7 @@ try {
     $Conn->prepare('UPDATE encounter SET updateAt = :updateAt, updateBy = :updateBy WHERE encounterId = :id')
         ->execute([':updateAt' => gmdate('Y-m-d H:i:s'), ':updateBy' => (int)$SessionIdAkses, ':id' => $encounterId]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Encounter');
     patientJson(['status' => 'success', 'message' => 'Performer was deleted successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

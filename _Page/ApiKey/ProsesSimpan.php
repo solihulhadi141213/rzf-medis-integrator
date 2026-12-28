@@ -76,6 +76,7 @@ try {
         $oneTimeClientKey = $clientKey;
     }
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, $isUpdate ? 'Update Credential' : 'Create Credential');
     apiKeyJson(['status' => 'success', 'message' => 'API key saved successfully.', 'id_api_key' => $savedId, 'client_key' => $oneTimeClientKey]);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) $Conn->rollBack();

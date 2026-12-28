@@ -52,6 +52,7 @@ try {
         ':id'       => $id,
     ]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Care Plan Reference');
     carePlanReferenceJson(['status' => 'success', 'message' => 'Referensi rencana perawatan berhasil diperbarui.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

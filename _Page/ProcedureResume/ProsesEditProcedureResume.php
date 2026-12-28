@@ -111,6 +111,7 @@ procedureResumeReleaseLock($lockName);
 // ---------- Kirim ke SATUSEHAT (opsional) ----------
 // Perubahan lokal tetap tersimpan bila pengiriman gagal.
 if (!$sendSatusehat) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Procedure');
     procedureResumeJson(['status' => 'success', 'message' => 'Procedure updated successfully.']);
 }
 try {
@@ -120,8 +121,10 @@ try {
     $result = ['ok' => false, 'message' => 'Unable to send the data to SATUSEHAT right now.'];
 }
 if ($result['ok']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Procedure');
     procedureResumeJson(['status' => 'success', 'message' => 'Procedure updated and sent to SATUSEHAT (ID ' . $result['id'] . ').']);
 }
+LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Procedure');
 procedureResumeJson([
     'status'    => 'success',
     'warning'   => true,

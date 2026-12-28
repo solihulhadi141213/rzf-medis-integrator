@@ -29,6 +29,7 @@ try {
     $stmt = $Conn->prepare('DELETE FROM clinical_impression_reference WHERE id_clinical_impression_reference = :id');
     $stmt->execute([':id' => $id]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Hapus Clinical Impression Reference');
     clinicalImpressionReferenceJson(['status' => 'success', 'message' => 'Referensi evaluasi klinis berhasil dihapus.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

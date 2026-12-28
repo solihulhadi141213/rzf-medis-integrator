@@ -39,6 +39,7 @@ try {
 
     // Hapus file foto setelah record berhasil dihapus
     patientRemovePhoto($existing['photo'] ?? null);
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Delete Patient');
     patientJson(['status' => 'success', 'message' => 'Patient was deleted successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {

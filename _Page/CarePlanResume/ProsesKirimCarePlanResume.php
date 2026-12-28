@@ -42,6 +42,7 @@ try {
 }
 
 if ($result['ok']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Care Plan');
     carePlanResumeJson(['status' => 'success', 'message' => 'Care plan sent to SATUSEHAT (ID ' . $result['id'] . ').']);
 }
 carePlanResumeJson([

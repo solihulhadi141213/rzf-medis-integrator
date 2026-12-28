@@ -51,6 +51,7 @@ try {
         ':createdByName' => $_SESSION['SessionNama'] ?? null,
     ]);
 
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Create Body Site');
     bodySiteJson(['status' => 'success', 'message' => 'Referensi body site berhasil ditambahkan.']);
 } catch (Throwable $exception) {
     error_log('[BodySite create] ' . $exception->getMessage());

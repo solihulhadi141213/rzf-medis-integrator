@@ -42,6 +42,7 @@ try {
 }
 
 if ($result['ok']) {
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Episode Of Care');
     eocResumeJson(['status' => 'success', 'message' => 'Episode of care sent to SATUSEHAT (ID ' . $result['id'] . ').']);
 }
 eocResumeJson([

@@ -50,6 +50,7 @@ try {
             ':id'       => $patientId,
         ]);
     $Conn->commit();
+    LogFeatureActivity($Conn, (int) $SessionIdAkses, 'Update Patient');
     patientJson(['status' => 'success', 'message' => 'Patient IHS ID saved successfully.']);
 } catch (Throwable $exception) {
     if ($Conn->inTransaction()) {
