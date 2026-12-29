@@ -17,8 +17,8 @@
         echo $scriptTag('_Page/Dashboard/Dashboard.js');
     }
 
-    // Select2 (diperlukan oleh halaman Procedure, EpisodeOfCare, MedicationForm, Supplier, Schedule, Pasien, Kunjungan, Medication, Observation, AllergyIntoleranceResume, EncounterResume, ObservationResume, ConditionResume, ProcedureResume, Imunisasi, EpisodeOfCareResume, CarePlanResume, ClinicalImpressionResume, dan Features).
-    if (in_array($activePage, ['Procedure', 'EpisodeOfCare', 'MedicationForm', 'Supplier', 'Schedule', 'Pasien', 'Kunjungan', 'Medication', 'Observation', 'AllergyIntoleranceResume', 'EncounterResume', 'ObservationResume', 'ConditionResume', 'ProcedureResume', 'Imunisasi', 'EpisodeOfCareResume', 'CarePlanResume', 'ClinicalImpressionResume', 'Features'], true)) {
+    // Select2 (diperlukan oleh halaman Procedure, EpisodeOfCare, MedicationForm, Supplier, Schedule, Pasien, Kunjungan, Medication, Observation, AllergyIntoleranceResume, EncounterResume, ObservationResume, ConditionResume, ProcedureResume, Imunisasi, EpisodeOfCareResume, CarePlanResume, ClinicalImpressionResume, MedicationStatementResume, QuestionnaireResponseResume, dan Features).
+    if (in_array($activePage, ['Procedure', 'EpisodeOfCare', 'MedicationForm', 'Supplier', 'Schedule', 'Pasien', 'Kunjungan', 'Medication', 'Observation', 'AllergyIntoleranceResume', 'EncounterResume', 'ObservationResume', 'ConditionResume', 'ProcedureResume', 'Imunisasi', 'EpisodeOfCareResume', 'CarePlanResume', 'ClinicalImpressionResume', 'MedicationStatementResume', 'QuestionnaireResponseResume', 'Features'], true)) {
         echo $scriptTag('node_modules/select2/dist/js/select2.min.js');
     }
 
@@ -39,6 +39,7 @@
         'ImunisasiReference' => '_Page/ImunisasiReference/ImunisasiReference.js',
         'CarePlanReference' => '_Page/CarePlanReference/CarePlanReference.js',
         'ClinicalImpressionReference' => '_Page/ClinicalImpressionReference/ClinicalImpressionReference.js',
+        'QuestionnaireReference' => '_Page/QuestionnaireReference/QuestionnaireReference.js',
         'icd'      => '_Page/Icd/Icd.js',
         'Supplier' => '_Page/Supplier/Supplier.js',
         'MedicalPersonel' => '_Page/MedicalPersonel/MedicalPersonel.js',
@@ -57,6 +58,8 @@
         'EpisodeOfCareResume' => '_Page/EpisodeOfCareResume/EpisodeOfCareResume.js',
         'CarePlanResume' => '_Page/CarePlanResume/CarePlanResume.js',
         'ClinicalImpressionResume' => '_Page/ClinicalImpressionResume/ClinicalImpressionResume.js',
+        'MedicationStatementResume' => '_Page/MedicationStatementResume/MedicationStatementResume.js',
+        'QuestionnaireResponseResume' => '_Page/QuestionnaireResponseResume/QuestionnaireResponseResume.js',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.js',

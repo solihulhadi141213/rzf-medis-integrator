@@ -19,6 +19,7 @@
         'ImunisasiReference'          => '_Page/ImunisasiReference/ImunisasiReference.php',
         'CarePlanReference'           => '_Page/CarePlanReference/CarePlanReference.php',
         'ClinicalImpressionReference' => '_Page/ClinicalImpressionReference/ClinicalImpressionReference.php',
+        'QuestionnaireReference'      => '_Page/QuestionnaireReference/QuestionnaireReference.php',
         'icd'                         => '_Page/Icd/Icd.php',
         'Supplier'                    => '_Page/Supplier/Supplier.php',
         'MedicalPersonel'             => '_Page/MedicalPersonel/MedicalPersonel.php',
@@ -37,6 +38,8 @@
         'EpisodeOfCareResume'         => '_Page/EpisodeOfCareResume/EpisodeOfCareResume.php',
         'CarePlanResume'              => '_Page/CarePlanResume/CarePlanResume.php',
         'ClinicalImpressionResume'    => '_Page/ClinicalImpressionResume/ClinicalImpressionResume.php',
+        'MedicationStatementResume'   => '_Page/MedicationStatementResume/MedicationStatementResume.php',
+        'QuestionnaireResponseResume' => '_Page/QuestionnaireResponseResume/QuestionnaireResponseResume.php',
 
         // Setting
         'SettingGeneral' => '_Page/SettingGeneral/SettingGeneral.php',

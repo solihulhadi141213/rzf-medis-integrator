@@ -1753,5 +1753,134 @@
                 "permission_access"  : true
             }
         ]
+    },
+    {
+        "feature_category": "Medication Statement",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Medication Statement",
+                "feature_description": "Menampilkan Tabel Medication Statement Resume Pada Halaman Utama",
+                "endpoint"           : "_Page/MedicationStatementResume/TabelMedicationStatementResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Tambah Medication Statement",
+                "feature_description": "Menambah Medication Statement Resume",
+                "endpoint"           : "_Page/MedicationStatementResume/ProsesTambah.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Medication Statement",
+                "feature_description": "Menampilkan Detail Medication Statement Resume",
+                "endpoint"           : "_Page/MedicationStatementResume/DetailMedicationStatementResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Edit Medication Statement",
+                "feature_description": "Mengubah Data Medication Statement",
+                "endpoint"           : "_Page/MedicationStatementResume/ProsesEdit.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Hapus Medication Statement",
+                "feature_description": "Menghapus Data Medication Statement",
+                "endpoint"           : "_Page/MedicationStatementResume/ProsesHapus.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Medication Statement",
+                "feature_description": "Export Data Medication Statement",
+                "endpoint"           : "_Page/MedicationStatementResume/ProsesExport.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Questionnaire Reference",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Questionnaire Reference",
+                "feature_description": "Menampilkan Questionnaire Reference Pada Halaman Utama",
+                "endpoint"           : "_Page/QuestionnaireReference/TabelQuestionnaireReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Tambah Questionnaire Reference",
+                "feature_description": "Menambah record Questionnaire Reference",
+                "endpoint"           : "_Page/QuestionnaireReference/ProsesTambahQuestionnaireReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Questionnaire Reference",
+                "feature_description": "Menampilkan Detail Questionnaire Reference",
+                "endpoint"           : "_Page/QuestionnaireReference/DetailQuestionnaireReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Edit Questionnaire Reference",
+                "feature_description": "Mengubah Data Questionnaire Reference beserta pertanyaan dan pilihan jawabannya",
+                "endpoint"           : "_Page/QuestionnaireReference/ProsesEditQuestionnaireReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Hapus Questionnaire Reference",
+                "feature_description": "Menghapus Data Questionnaire Reference",
+                "endpoint"           : "_Page/QuestionnaireReference/ProsesHapusQuestionnaireReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Questionnaire Reference",
+                "feature_description": "Export Data Questionnaire Reference",
+                "endpoint"           : "_Page/QuestionnaireReference/ProsesExportQuestionnaireReference.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Import Questionnaire Reference",
+                "feature_description": "Import Data Questionnaire Reference",
+                "endpoint"           : "_Page/QuestionnaireReference/ProsesImportQuestionnaireReference.php",
+                "permission_access"  : true
+            }
+        ]
+    },
+    {
+        "feature_category": "Questionnaire Response",
+        "service_feature" : [
+            {
+                "feature_name"       : "List Questionnaire Response",
+                "feature_description": "Menampilkan Tabel Questionnaire Response Pada Halaman Utama",
+                "endpoint"           : "_Page/QuestionnaireResponseResume/TabelQuestionnaireResponseResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Tambah Questionnaire Response",
+                "feature_description": "Menambah Questionnaire Response",
+                "endpoint"           : "_Page/QuestionnaireResponseResume/ProsesTambahQuestionnaireResponseResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Detail Questionnaire Response",
+                "feature_description": "Menampilkan Detail Questionnaire Response",
+                "endpoint"           : "_Page/QuestionnaireResponseResume/DetailQuestionnaireResponseResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Edit Questionnaire Response",
+                "feature_description": "Mengubah Data Questionnaire Response",
+                "endpoint"           : "_Page/QuestionnaireResponseResume/ProsesEditQuestionnaireResponseResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Hapus Questionnaire Response",
+                "feature_description": "Menghapus Data Questionnaire Response",
+                "endpoint"           : "_Page/QuestionnaireResponseResume/ProsesHapusQuestionnaireResponseResume.php",
+                "permission_access"  : true
+            },
+            {
+                "feature_name"       : "Export Questionnaire Response",
+                "feature_description": "Export Data Questionnaire Response",
+                "endpoint"           : "_Page/QuestionnaireResponseResume/ProsesExportQuestionnaireResponseResume.php",
+                "permission_access"  : true
+            }
+        ]
     }
 ]

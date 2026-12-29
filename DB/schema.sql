@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 28, 2026 at 07:45 PM
+-- Generation Time: Dec 29, 2026 at 05:48 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.5.0
 
@@ -987,6 +987,46 @@ CREATE TABLE IF NOT EXISTS `medication_selling_price` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `medication_statement`
+--
+
+DROP TABLE IF EXISTS `medication_statement`;
+CREATE TABLE IF NOT EXISTS `medication_statement` (
+  `id_medication_statement` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Primary MS',
+  `MedicationStatementCode` varchar(255) NOT NULL COMMENT 'Kode Lokal MS',
+  `SatuSehatCode` varchar(255) NOT NULL COMMENT 'ID medication statement Satusehat',
+  `patientId` int UNSIGNED NOT NULL COMMENT 'ID patient dari tabel patient',
+  `encounterId` int UNSIGNED NOT NULL COMMENT 'ID Kunjungan dari tabel encounter',
+  `medicalPersonelId` int UNSIGNED DEFAULT NULL COMMENT 'ID Nakes dari tabel medical_personel',
+  `medicalPersonelName` varchar(255) NOT NULL COMMENT 'Nama nakes dari medical personel',
+  `MedicationStatementCategoryName` varchar(255) NOT NULL COMMENT 'Kategori dengan nama lokal',
+  `MedicationStatementCategoryDisplay` varchar(255) NOT NULL COMMENT 'Kategori dengan display FHIR',
+  `MedicationStatementCategoryCode` varchar(255) NOT NULL COMMENT 'Kategori dengan kode FHIR',
+  `MedicationStatementCategorySystem` varchar(255) NOT NULL COMMENT 'Kategori dengan system FHIR',
+  `KfaObatDisplay` varchar(255) DEFAULT NULL COMMENT 'Display obat KFA',
+  `KfaObatCode` varchar(255) DEFAULT NULL COMMENT 'Kode obat KFA',
+  `KfaObatSystem` varchar(255) DEFAULT NULL COMMENT 'System obat KFA (http://sys-ids.kemkes.go.id/kfa)',
+  `effectivePeriodStart` date DEFAULT NULL COMMENT 'Tanggal awal konsumsi',
+  `effectivePeriodEnd` date DEFAULT NULL COMMENT 'Tanggal akhir konsumsi',
+  `dateAsserted` datetime NOT NULL COMMENT 'Tanggal dan jam pernyataan',
+  `dosis` text NOT NULL COMMENT 'Dosis penggunaan',
+  `Keterangan` text COMMENT 'Keterangan penggunaan obat',
+  `status` enum('active','completed','entered-in-error','intended','stopped','on-hold','unknown','not-taken') NOT NULL,
+  `CreateAt` datetime NOT NULL COMMENT 'Tanggal & Jam Create',
+  `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'Account Creator',
+  `UpdateAt` datetime DEFAULT NULL COMMENT 'Tanggal & Jam Update',
+  `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'Account Updater',
+  PRIMARY KEY (`id_medication_statement`),
+  KEY `ms_to_patient` (`patientId`),
+  KEY `ms_to_encounter` (`encounterId`),
+  KEY `ms_to_mp` (`medicalPersonelId`),
+  KEY `ms_to_account1` (`CreateBy`),
+  KEY `ms_to_account2` (`UpdateBy`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Mencatat informasi mengenai penggunaan obat oleh pasien.';
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `observation_reference`
 --
 
@@ -1286,6 +1326,150 @@ CREATE TABLE IF NOT EXISTS `procedure_reference` (
   KEY `procedure_reference_to_account_1` (`createBy`),
   KEY `procedure_reference_to_account_2` (`updateBy`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Mencatat referensi tindakan';
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `questionnaire`
+--
+
+DROP TABLE IF EXISTS `questionnaire`;
+CREATE TABLE IF NOT EXISTS `questionnaire` (
+  `id_questionnaire` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Primary Questionnaire',
+  `questionnaireSource` enum('Kemenkes','Internal') NOT NULL COMMENT 'Sumber kuesioner',
+  `questionnaireCode` varchar(50) NOT NULL COMMENT 'Kode Kemenkes (mis. Q0013) atau kode internal otomatis',
+  `questionnaireUrl` varchar(255) DEFAULT NULL COMMENT 'URL kanonik Kemenkes (NULL untuk internal)',
+  `questionnaireTitle` varchar(255) NOT NULL COMMENT 'Judul kuesioner',
+  `questionnaireVersion` varchar(50) DEFAULT NULL COMMENT 'Versi panduan',
+  `description` text COMMENT 'Keterangan penggunaan',
+  `status` enum('draft','active','retired') NOT NULL DEFAULT 'active' COMMENT 'Status kuesioner',
+  `CreateAt` datetime NOT NULL COMMENT 'Tanggal & Jam Create',
+  `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'Account Creator',
+  `UpdateAt` datetime DEFAULT NULL COMMENT 'Tanggal & Jam Update',
+  `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'Account Updater',
+  PRIMARY KEY (`id_questionnaire`),
+  UNIQUE KEY `questionnaire_code_unique` (`questionnaireCode`),
+  UNIQUE KEY `questionnaire_url_unique` (`questionnaireUrl`),
+  KEY `questionnaire_source_status` (`questionnaireSource`,`status`),
+  KEY `q_to_account1` (`CreateBy`),
+  KEY `q_to_account2` (`UpdateBy`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Master kuesioner Kemenkes dan internal';
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `questionnaire_item`
+--
+
+DROP TABLE IF EXISTS `questionnaire_item`;
+CREATE TABLE IF NOT EXISTS `questionnaire_item` (
+  `id_questionnaire_item` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Primary Item',
+  `id_questionnaire` int UNSIGNED NOT NULL COMMENT 'ID dari tabel questionnaire',
+  `parent_item_id` int UNSIGNED DEFAULT NULL COMMENT 'ID item induk (NULL = tingkat atas)',
+  `linkId` varchar(100) NOT NULL COMMENT 'linkId item (1, 1.1, ...)',
+  `itemText` varchar(1000) NOT NULL COMMENT 'Teks pertanyaan / nama grup',
+  `itemType` enum('group','display','boolean','decimal','integer','date','dateTime','time','string','text','url','choice','open-choice','reference','quantity') NOT NULL COMMENT 'Tipe item FHIR',
+  `isRequired` tinyint(1) NOT NULL DEFAULT '0' COMMENT 'Wajib dijawab',
+  `isRepeats` tinyint(1) NOT NULL DEFAULT '0' COMMENT 'Boleh lebih dari satu jawaban',
+  `maxLength` int UNSIGNED DEFAULT NULL COMMENT 'Panjang maksimal (string/text)',
+  `referenceResource` varchar(50) DEFAULT NULL COMMENT 'Resource tujuan tipe reference (mis. Observation)',
+  `quantityUnit` varchar(100) DEFAULT NULL COMMENT 'Satuan default tipe quantity',
+  `quantityUnitCode` varchar(50) DEFAULT NULL COMMENT 'Kode satuan default',
+  `quantityUnitSystem` varchar(255) DEFAULT NULL COMMENT 'System satuan default (mis. UCUM)',
+  `sortOrder` int UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Urutan tampil',
+  PRIMARY KEY (`id_questionnaire_item`),
+  UNIQUE KEY `questionnaire_item_linkid_unique` (`id_questionnaire`,`linkId`),
+  KEY `qi_to_parent` (`parent_item_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Pertanyaan kuesioner (bertingkat)';
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `questionnaire_item_option`
+--
+
+DROP TABLE IF EXISTS `questionnaire_item_option`;
+CREATE TABLE IF NOT EXISTS `questionnaire_item_option` (
+  `id_questionnaire_item_option` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Primary Option',
+  `id_questionnaire_item` int UNSIGNED NOT NULL COMMENT 'ID dari tabel questionnaire_item',
+  `optionSystem` varchar(255) DEFAULT NULL COMMENT 'System coding',
+  `optionCode` varchar(100) NOT NULL COMMENT 'Kode pilihan',
+  `optionDisplay` varchar(255) NOT NULL COMMENT 'Display pilihan (dikirim)',
+  `optionLabel` varchar(255) DEFAULT NULL COMMENT 'Label lokal untuk form',
+  `sortOrder` int UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Urutan tampil',
+  PRIMARY KEY (`id_questionnaire_item_option`),
+  UNIQUE KEY `questionnaire_item_option_unique` (`id_questionnaire_item`,`optionSystem`,`optionCode`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Pilihan jawaban item kuesioner (answerOption)';
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `questionnaire_response`
+--
+
+DROP TABLE IF EXISTS `questionnaire_response`;
+CREATE TABLE IF NOT EXISTS `questionnaire_response` (
+  `id_questionnaire_response` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Primary Response',
+  `QuestionnaireResponseCode` varchar(255) NOT NULL COMMENT 'Kode lokal (UUID)',
+  `SatuSehatCode` varchar(255) NOT NULL DEFAULT '' COMMENT 'ID QuestionnaireResponse Satusehat',
+  `id_questionnaire` int UNSIGNED NOT NULL COMMENT 'ID dari tabel questionnaire',
+  `questionnaireUrl` varchar(255) DEFAULT NULL COMMENT 'Salinan URL kanonik saat pengisian (NULL untuk internal)',
+  `patientId` int UNSIGNED NOT NULL COMMENT 'ID patient dari tabel patient',
+  `encounterId` int UNSIGNED NOT NULL COMMENT 'ID Kunjungan dari tabel encounter',
+  `medicalPersonelId` int UNSIGNED DEFAULT NULL COMMENT 'ID Nakes dari tabel medical_personel (author)',
+  `medicalPersonelName` varchar(255) NOT NULL COMMENT 'Nama nakes dari medical personel',
+  `sourceType` enum('Patient','Practitioner','RelatedPerson') NOT NULL DEFAULT 'Patient' COMMENT 'Sumber jawaban',
+  `authored` datetime NOT NULL COMMENT 'Waktu pengisian (UTC)',
+  `status` enum('in-progress','completed','amended','entered-in-error','stopped') NOT NULL COMMENT 'Status FHIR questionnaire-answers-status',
+  `note` text COMMENT 'Catatan lokal (tidak dikirim)',
+  `CreateAt` datetime NOT NULL COMMENT 'Tanggal & Jam Create',
+  `CreateBy` int UNSIGNED DEFAULT NULL COMMENT 'Account Creator',
+  `UpdateAt` datetime DEFAULT NULL COMMENT 'Tanggal & Jam Update',
+  `UpdateBy` int UNSIGNED DEFAULT NULL COMMENT 'Account Updater',
+  PRIMARY KEY (`id_questionnaire_response`),
+  UNIQUE KEY `qr_code_unique` (`QuestionnaireResponseCode`),
+  UNIQUE KEY `qr_once_per_encounter` (`id_questionnaire`,`patientId`,`encounterId`),
+  KEY `qr_to_patient` (`patientId`),
+  KEY `qr_to_encounter` (`encounterId`),
+  KEY `qr_to_mp` (`medicalPersonelId`),
+  KEY `qr_to_account1` (`CreateBy`),
+  KEY `qr_to_account2` (`UpdateBy`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Pengisian kuesioner per pasien dan kunjungan';
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `questionnaire_response_answer`
+--
+
+DROP TABLE IF EXISTS `questionnaire_response_answer`;
+CREATE TABLE IF NOT EXISTS `questionnaire_response_answer` (
+  `id_questionnaire_response_answer` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID Primary Answer',
+  `id_questionnaire_response` int UNSIGNED NOT NULL COMMENT 'ID dari tabel questionnaire_response',
+  `id_questionnaire_item` int UNSIGNED NOT NULL COMMENT 'ID dari tabel questionnaire_item',
+  `linkId` varchar(100) NOT NULL COMMENT 'Salinan linkId',
+  `itemText` varchar(1000) NOT NULL COMMENT 'Salinan teks pertanyaan saat dijawab',
+  `answerIndex` smallint UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Urutan jawaban (pertanyaan berulang)',
+  `valueType` enum('boolean','decimal','integer','date','dateTime','time','string','uri','coding','quantity','reference') NOT NULL COMMENT 'Tipe value[x]',
+  `valueBoolean` tinyint(1) DEFAULT NULL COMMENT 'valueBoolean',
+  `valueInteger` bigint DEFAULT NULL COMMENT 'valueInteger',
+  `valueDecimal` decimal(18,6) DEFAULT NULL COMMENT 'valueDecimal',
+  `valueDate` date DEFAULT NULL COMMENT 'valueDate',
+  `valueDateTime` datetime DEFAULT NULL COMMENT 'valueDateTime (UTC)',
+  `valueTime` time DEFAULT NULL COMMENT 'valueTime',
+  `valueString` text COMMENT 'valueString / valueUri',
+  `valueCodingSystem` varchar(255) DEFAULT NULL COMMENT 'valueCoding.system',
+  `valueCodingCode` varchar(100) DEFAULT NULL COMMENT 'valueCoding.code',
+  `valueCodingDisplay` varchar(255) DEFAULT NULL COMMENT 'valueCoding.display',
+  `valueQuantity` decimal(18,6) DEFAULT NULL COMMENT 'valueQuantity.value',
+  `valueQuantityUnit` varchar(100) DEFAULT NULL COMMENT 'valueQuantity.unit',
+  `valueQuantityCode` varchar(50) DEFAULT NULL COMMENT 'valueQuantity.code',
+  `valueQuantitySystem` varchar(255) DEFAULT NULL COMMENT 'valueQuantity.system',
+  `valueReference` varchar(255) DEFAULT NULL COMMENT 'valueReference (mis. Observation/{id})',
+  PRIMARY KEY (`id_questionnaire_response_answer`),
+  UNIQUE KEY `qra_answer_unique` (`id_questionnaire_response`,`id_questionnaire_item`,`answerIndex`),
+  KEY `qra_to_item` (`id_questionnaire_item`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Jawaban per pertanyaan kuesioner';
 
 -- --------------------------------------------------------
 
@@ -1813,6 +1997,16 @@ ALTER TABLE `medication_selling_price`
   ADD CONSTRAINT `selling_price_to_medication` FOREIGN KEY (`medicationId`) REFERENCES `medication` (`medicationId`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
+-- Constraints for table `medication_statement`
+--
+ALTER TABLE `medication_statement`
+  ADD CONSTRAINT `ms_to_account1` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `ms_to_account2` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `ms_to_encounter` FOREIGN KEY (`encounterId`) REFERENCES `encounter` (`encounterId`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `ms_to_mp` FOREIGN KEY (`medicalPersonelId`) REFERENCES `medical_personel` (`medicalPersonelId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `ms_to_patient` FOREIGN KEY (`patientId`) REFERENCES `patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
 -- Constraints for table `observation_reference`
 --
 ALTER TABLE `observation_reference`
@@ -1894,6 +2088,44 @@ ALTER TABLE `procedure_performer`
 ALTER TABLE `procedure_reference`
   ADD CONSTRAINT `procedure_reference_to_account_1` FOREIGN KEY (`createBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
   ADD CONSTRAINT `procedure_reference_to_account_2` FOREIGN KEY (`updateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
+
+--
+-- Constraints for table `questionnaire`
+--
+ALTER TABLE `questionnaire`
+  ADD CONSTRAINT `q_to_account1` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `q_to_account2` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT;
+
+--
+-- Constraints for table `questionnaire_item`
+--
+ALTER TABLE `questionnaire_item`
+  ADD CONSTRAINT `qi_to_parent` FOREIGN KEY (`parent_item_id`) REFERENCES `questionnaire_item` (`id_questionnaire_item`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `qi_to_questionnaire` FOREIGN KEY (`id_questionnaire`) REFERENCES `questionnaire` (`id_questionnaire`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `questionnaire_item_option`
+--
+ALTER TABLE `questionnaire_item_option`
+  ADD CONSTRAINT `qio_to_item` FOREIGN KEY (`id_questionnaire_item`) REFERENCES `questionnaire_item` (`id_questionnaire_item`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `questionnaire_response`
+--
+ALTER TABLE `questionnaire_response`
+  ADD CONSTRAINT `qr_to_account1` FOREIGN KEY (`CreateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `qr_to_account2` FOREIGN KEY (`UpdateBy`) REFERENCES `account` (`accountId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `qr_to_encounter` FOREIGN KEY (`encounterId`) REFERENCES `encounter` (`encounterId`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `qr_to_mp` FOREIGN KEY (`medicalPersonelId`) REFERENCES `medical_personel` (`medicalPersonelId`) ON DELETE SET NULL ON UPDATE RESTRICT,
+  ADD CONSTRAINT `qr_to_patient` FOREIGN KEY (`patientId`) REFERENCES `patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `qr_to_questionnaire` FOREIGN KEY (`id_questionnaire`) REFERENCES `questionnaire` (`id_questionnaire`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+--
+-- Constraints for table `questionnaire_response_answer`
+--
+ALTER TABLE `questionnaire_response_answer`
+  ADD CONSTRAINT `qra_to_item` FOREIGN KEY (`id_questionnaire_item`) REFERENCES `questionnaire_item` (`id_questionnaire_item`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  ADD CONSTRAINT `qra_to_response` FOREIGN KEY (`id_questionnaire_response`) REFERENCES `questionnaire_response` (`id_questionnaire_response`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `region_city`

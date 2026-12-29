@@ -2315,7 +2315,7 @@ body.sidebar-collapsed .main-wrapper {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
-/* Select2 pada fitur Obat & Alkes, Referensi Pemeriksaan, Allergy Intolerance, Encounter Resume, Observation Resume, Condition Resume, Procedure Resume, Imunisasi, Episode Of Care, dan Care Plan: tinggi, border, dan radius disamakan dengan .form-select di dalam modal. */
+/* Select2 pada fitur Obat & Alkes, Referensi Pemeriksaan, Allergy Intolerance, Encounter Resume, Observation Resume, Condition Resume, Procedure Resume, Imunisasi, Episode Of Care, dan Care Plan, Clinical Impression, Medication Statement, dan Questionnaire Response: tinggi, border, dan radius disamakan dengan .form-select di dalam modal. */
 .medication-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .observation-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .allergy-select2 .select2-container--bootstrap-5 .select2-selection--single,
@@ -2327,6 +2327,8 @@ body.sidebar-collapsed .main-wrapper {
 .eoc-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .care-plan-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .ci-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
+.ms-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
+.qr-resume-select2 .select2-container--bootstrap-5 .select2-selection--single,
 .features-select2 .select2-container--bootstrap-5 .select2-selection--single {
   display: flex;
   align-items: center;
@@ -2357,10 +2359,36 @@ body.sidebar-collapsed .main-wrapper {
 .care-plan-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
 .ci-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
 .ci-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
+.ms-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.ms-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
+.qr-resume-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.qr-resume-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection,
 .features-select2 .select2-container--bootstrap-5.select2-container--focus .select2-selection,
 .features-select2 .select2-container--bootstrap-5.select2-container--open .select2-selection {
   border-color: var(--brand-green);
   box-shadow: none;
+}
+
+/* Referensi Kuesioner dan Questionnaire Response: pertanyaan bertingkat diberi indentasi sesuai induknya. */
+.qn-ref-tree-child,
+.qr-resume-answer-tree-child {
+  margin-top: 8px;
+  margin-left: 16px;
+}
+
+/* Questionnaire Response: kelompok pertanyaan (group) pada form jawaban. */
+.qr-resume-group {
+  padding: 12px 16px 4px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.qr-resume-group-title {
+  float: none;
+  width: auto;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 /* Kelola Kunjungan Episode Of Care: Select2 dan tombol Tambahkan dalam satu input group dengan tinggi yang sama. */

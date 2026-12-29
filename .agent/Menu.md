@@ -23,6 +23,7 @@ Pada saat fitur mengarah pada Page=Fitur maka menu aktif
 - Imunisasi (index.php?Page=ImunisasiReference)
 - Rencana Perawatan (index.php?Page=CarePlanReference)
 - Evaluasi Klinis (index.php?Page=ClinicalImpressionReference)
+- Kuesioner (index.php?Page=QuestionnaireReference)
 - Sediaan Obat (index.php?Page=MedicationForm)
 - Denominator (index.php?Page=Denominator)
 - Numerator (index.php?Page=Numerator)
@@ -54,6 +55,7 @@ Pada saat fitur mengarah pada Page=Fitur maka menu aktif
 - Medication Statement (index.php?Page=MedicationStatementResume)
 - Medication Request (index.php?Page=MedicationRequestResume)
 - Medication Dispense (index.php?Page=MedicationDispenseResume)
+- Questionnaire Response (index.php?Page=QuestionnaireResponseResume)
 - Composition (index.php?Page=CompositionResume)
 
 ### Apotek
